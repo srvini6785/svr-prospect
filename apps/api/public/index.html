@@ -211,11 +211,19 @@ tbody tr:hover td{background:#181820}
     <p>Acesso restrito. Cadastro público desativado.</p>
     <div class="field"><label>E-mail corporativo</label><input id="email" value="occ@srv.dev"/></div>
     <div class="field"><label>Senha</label><input type="password" value="········"/></div>
+    <div id="mfaBox" style="display:none;margin-top:4px">
+      <p style="margin-bottom:10px;font-size:12px;color:var(--gray);font-weight:600">Código MFA (TOTP-6)</p>
+      <div class="mfa" id="mfa">
+        <input maxlength="1" value="4"/><input maxlength="1" value="8"/><input maxlength="1" value="2"/><input maxlength="1" value="1"/><input maxlength="1" value="9"/><input maxlength="1" value="6"/>
+      </div>
+      <input id="mfaCode" style="width:100%;margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:#fff;font-size:16px;letter-spacing:6px;text-align:center;font-family:'JetBrains Mono',monospace" placeholder="••••••"/>
+    </div>
     <p style="margin:16px 0 8px;font-size:12px;color:var(--gray);font-weight:600">Verificação em 2 etapas (MFA)</p>
     <div class="mfa" id="mfa">
       <input maxlength="1" value="4"/><input maxlength="1" value="8"/><input maxlength="1" value="2"/><input maxlength="1" value="1"/><input maxlength="1" value="9"/><input maxlength="1" value="6"/>
     </div>
-    <button class="btn" onclick="doLogin()">Continuar</button>
+    <button class="btn" onclick="nextStep()">Continuar</button>
+    <button class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="verifyMfa()">Verificar MFA</button>
     <div class="login-foot">Protótipo · dados fictícios · sem integrações reais</div>
   </div>
 </div>
@@ -516,7 +524,16 @@ tbody tr:hover td{background:#181820}
 <div class="toast" id="toast"><span class="ti">✓</span><span id="toastMsg"></span></div>
 
 <script>
-function doLogin(){document.getElementById('login').classList.add('hide');toast('Bem-vindo de volta, Occds')}
+function nextStep(){doLogin()}
+function hideLogin(){document.getElementById('login').classList.add('hide');toast('Login concluido')}
+function verifyMfa(){
+  const code=document.getElementById('mfaCode').value;
+  if(!code){toast('Informe o codigo MFA');return}
+  fetch('/api/auth/mfa/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:'NLYNYRE4MFRM', code})})
+   .then(r=>r.json())
+   .then(d=>{ if(d && d.mfa_verified){ hideLogin(); } else { toast('MFA_INVALID'); } })
+   .catch(()=>toast('Falha na verificacao MFA'));
+}
 document.querySelectorAll('#mfa input').forEach((inp,i,arr)=>{inp.addEventListener('input',()=>{if(inp.value&&arr[i+1])arr[i+1].focus()})});
 document.querySelectorAll('#nav a').forEach(a=>{a.addEventListener('click',()=>{document.querySelectorAll('#nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on');document.querySelectorAll('.views').forEach(v=>v.classList.remove('on'));const t=document.getElementById('v-'+a.dataset.v);if(t)t.classList.add('on');document.querySelector('.content').scrollTop=0})});
 document.querySelectorAll('.spark').forEach(sp=>{const data=sp.dataset.h.split(',').map(Number);const mx=Math.max(...data);data.forEach((h,i)=>{const b=document.createElement('i');b.style.height=(h/mx*100)+'%';if(i>=data.length-3)b.className='hi';sp.appendChild(b)})});

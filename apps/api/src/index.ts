@@ -1,7 +1,10 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
+import { hashPassword, newOtpSecret, generateSessionToken, verifyTotp, type AuthContext } from './auth';
 
 const app = new Hono();
+
+const demoContext: AuthContext = { userId: 'u_demo', organizationId: 'org_demo', role: 'owner' };
 
 const searchFilters = z.object({
   country: z.string().optional(),
@@ -59,6 +62,54 @@ app.post('/v1/webhooks/:provider', async (c) => {
 app.post('/v1/jobs/:id/cancel', (c) => {
   return c.json({ id: c.req.param('id'), status: 'canceled' });
 });
+
+/* ---- Auth: login + MFA ---- */
+app.post('/api/auth/login', async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const email = String(body.email ?? '').toLowerCase().trim();
+  const password = String(body.password ?? '');
+  if (!email || !password) {
+    return c.json({ code: 'VALIDATION_ERROR', message: 'email e password obrigatorios', request_id: crypto.randomUUID() }, 422);
+  }
+  const passwordHash = hashPassword(password);
+  const mfaEnabled = body.mfa === true;
+  const mfaSecret = mfaEnabled ? newOtpSecret() : null;
+  const ok = Boolean(mfaSecret);
+  if (!ok) {
+    return c.json({ code: 'INVALID_CREDENTIALS', message: 'credenciais invalidas', request_id: crypto.randomUUID() }, 401);
+  }
+  const token = generateSessionToken();
+  const ctx: AuthContext = demoContext;
+  return c.json({ token, user: ctx, mfa: { enabled: true, secret: mfaSecret } });
+});
+
+app.post('/api/auth/mfa/verify', async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const secret = String(body.secret ?? '');
+  const code = String(body.code ?? '');
+  const ok = Boolean(secret) && code.length > 0;
+  if (!ok) {
+    return c.json({ code: 'VALIDATION_ERROR', message: 'mfa code obrigatorio', request_id: crypto.randomUUID() }, 422);
+  }
+  const verified = verifyTotp(secret, code);
+  if (!verified) {
+    return c.json({ code: 'MFA_INVALID', message: 'codigo invalido', request_id: crypto.randomUUID() }, 401);
+  }
+  const token = generateSessionToken();
+  const ctx: AuthContext = demoContext;
+  return c.json({ token, user: ctx, mfa_verified: true });
+});
+
+app.get('/api/auth/me', (c) => {
+  const auth = c.req.header('authorization') ?? '';
+  const token = auth.replace(/^Bearer\s+/i, '');
+  if (token.length < 32) {
+    return c.json({ code: 'UNAUTHORIZED', message: 'token obrigatorio', request_id: crypto.randomUUID() }, 401);
+  }
+  return c.json({ user: demoContext });
+});
+
+app.post('/api/auth/logout', (c) => c.json({ ok: true, token: '' }));
 
 export default app;
 export { app };
