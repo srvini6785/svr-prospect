@@ -10,7 +10,9 @@
     "build": "npm run build:api && npm run build:web",
     "build:api": "npm --workspace @svr/api run build",
     "build:web": "npm --workspace @svr/web run build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy:api": "wrangler deploy --config apps/api/wrangler.toml",
+    "deploy:pages": "wrangler pages deploy apps/web/dist --project-name svr-prospect"
   },
   "devDependencies": {
     "concurrently": "^9.0.0",

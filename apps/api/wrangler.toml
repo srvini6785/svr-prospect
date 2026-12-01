@@ -1,0 +1,12 @@
+name = "svr-prospect-api"
+main = "src/worker.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+ENVIRONMENT = "production"
+
+[observability]
+enabled = true
+
+# Secrets are set with `wrangler secret put` — never here.
+# SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY

@@ -53,18 +53,15 @@ npm i -D wrangler @cloudflare/workers-types
 
 ### 2.2 `wrangler.toml`
 
-Crie `apps/api/wrangler.toml`:
+Já existe na raiz do repositório apontando para `apps/api/src/worker.ts`. **Não rode `wrangler deploy` na raiz de um workspace sem esse arquivo** — o Wrangler reclama "run in the root of a workspace". O `wrangler.toml` da raiz resolve isso:
 
 ```toml
 name = "svr-prospect-api"
-main = "src/worker.ts"
+main = "apps/api/src/worker.ts"
 compatibility_date = "2026-01-01"
-
-[vars]
-ENVIRONMENT = "production"
-
-# Secrets NÃO vão aqui. Use `wrangler secret put`.
 ```
+
+Cópia alternativa por app fica em `apps/api/wrangler.toml` — use com `--config apps/api/wrangler.toml`.
 
 ### 2.3 `src/worker.ts`
 

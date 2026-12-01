@@ -1,0 +1,17 @@
+# Root Wrangler config so `npx wrangler deploy` from the repo root targets the API worker.
+# Do not place a deploy at the workspace root without this file.
+name = "svr-prospect-api"
+main = "apps/api/src/worker.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "production"
+
+[observability]
+enabled = true
+
+# Secrets (set with `wrangler secret put`, never here):
+#   SUPABASE_URL
+#   SUPABASE_ANON_KEY
+#   SUPABASE_SERVICE_ROLE_KEY
