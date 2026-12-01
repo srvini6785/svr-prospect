@@ -19,6 +19,15 @@ const searchFilters = z.object({
 
 app.get('/health', (c) => c.json({ ok: true, service: 'svr-prospect-api' }));
 
+app.get('/', (c) =>
+  c.json({
+    service: 'svr-prospect-api',
+    status: 'ok',
+    docs: '/v1',
+    health: '/health',
+  })
+);
+
 app.post('/v1/searches', async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const parsed = searchFilters.safeParse(body);

@@ -100,6 +100,13 @@ Esperado: `{"ok":true,"service":"svr-prospect-api"}`.
 
 ## 3. Frontend — Cloudflare Pages
 
+> **404 ao abrir o site?** Quase sempre é uma destas três:
+> 1. Root directory errado (deve ser `apps/web`, não a raiz do repo).
+> 2. Output directory errado (deve ser `dist`, relativo ao root acima).
+> 3. Projeto Pages vazio — o deploy do Worker não publica frontend.
+>
+> Se o 404 for em `*.workers.dev` na raiz `/`, é o Worker: ele responde JSON em `/`, não HTML. O site é o Pages.
+
 ### 3.1 Build
 
 ```bash
