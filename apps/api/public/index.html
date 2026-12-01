@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SVR Prospect — Produto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0C0F; --panel:#131317; --panel2:#1B1B20;
+  --orange:#F97316; --orange2:#FB923C; --white:#FAFAFA; --gray:#8B8B94; --gray2:#5A5A63;
+  --line:#232329; --line2:#2E2E36; --green:#22C55E; --red:#EF4444; --blue:#3B82F6; --amber:#F59E0B;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--white);font-size:14px;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#2a2a32;border-radius:9px;border:2px solid var(--bg)}
+.mono{font-family:'JetBrains Mono',monospace}
+.app{display:grid;grid-template-columns:248px 1fr;height:100vh}
+.side{background:#0F0F13;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:16px}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(140deg,#F97316,#B4410B);display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;box-shadow:0 4px 14px rgba(249,115,22,.35)}
+.brand b{font-size:14.5px;display:block}
+.brand small{color:var(--gray2);font-size:10.5px}
+.org-switch{margin:6px 12px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;align-items:center;gap:9px;cursor:pointer}
+.org-switch .oav{width:22px;height:22px;border-radius:6px;background:linear-gradient(140deg,#F97316,#B4410B);display:grid;place-items:center;font-size:10px;font-weight:800}
+.org-switch b{font-size:12px;display:block}.org-switch small{color:var(--gray2);font-size:9.5px}
+.nav{padding:4px 10px;flex:1;overflow-y:auto}
+.nav .sec{color:var(--gray2);font-size:10px;text-transform:uppercase;letter-spacing:.9px;font-weight:700;padding:14px 10px 6px}
+.nav a{display:flex;align-items:center;gap:11px;padding:8px 11px;border-radius:8px;color:#A0A0AA;font-weight:500;margin-bottom:1px;font-size:13px;position:relative;transition:.12s;cursor:pointer}
+.nav a svg{width:17px;height:17px;stroke-width:1.8;flex:none;opacity:.85}
+.nav a:hover{background:#181820;color:#E4E4E7}
+.nav a.on{background:linear-gradient(90deg,rgba(249,115,22,.16),rgba(249,115,22,.03));color:var(--orange2)}
+.nav a.on::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--orange)}
+.nav a .badge{margin-left:auto;background:var(--orange);color:#fff;font-size:9.5px;font-weight:800;border-radius:20px;padding:1px 6px}
+.side-foot{padding:10px 12px;border-top:1px solid var(--line)}
+.status{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--gray);padding:5px 4px}
+.status .led{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.user{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:9px;margin-top:4px}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(140deg,#3f3f46,#27272a);display:grid;place-items:center;font-size:11px;font-weight:700;border:1px solid var(--line2)}
+.user b{font-size:12px;display:block}.user small{color:var(--gray2);font-size:10px}
+.main{display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(1200px 400px at 70% -10%,rgba(249,115,22,.05),transparent 70%),var(--bg)}
+.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 22px;flex:none;background:rgba(12,12,15,.7);backdrop-filter:blur(10px)}
+.search{flex:1;max-width:440px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 13px;color:var(--gray);font-size:13px;display:flex;gap:9px;align-items:center}
+.search svg{width:15px;height:15px;stroke:var(--gray2)}
+.search kbd{margin-left:auto;background:#26262d;border:1px solid var(--line2);border-radius:5px;padding:1px 6px;font-size:10px;color:#9a9aa3;font-family:'JetBrains Mono',monospace}
+.topright{margin-left:auto;display:flex;gap:9px;align-items:center}
+.chip{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:11.5px;color:var(--gray);font-weight:500}
+.chip .led{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
+.btn{background:var(--orange);color:#fff;border:none;border-radius:9px;padding:9px 15px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.14s;font-family:inherit;box-shadow:0 2px 10px rgba(249,115,22,.25)}
+.btn:hover{background:var(--orange2);transform:translateY(-1px)}
+.btn svg{width:15px;height:15px;stroke-width:2.2}
+.btn.ghost{background:var(--panel2);color:#d4d4d8;border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:#202027;transform:none}
+.btn.sm{padding:6px 11px;font-size:12px}
+.btn.danger{background:#B91C1C;box-shadow:0 2px 10px rgba(185,28,28,.3)}
+.btn.danger:hover{background:#DC2626}
+.icon-btn{width:34px;height:34px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;color:var(--gray);position:relative}
+.icon-btn:hover{color:#fff}
+.icon-btn svg{width:16px;height:16px}
+.icon-btn .ding{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.content{padding:24px 26px;overflow-y:auto;flex:1}
+.page-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+.page-head h1{font-size:22px;font-weight:700;letter-spacing:-.5px}
+.page-head p{color:var(--gray);font-size:12.5px;margin-top:3px}
+.page-head .actions{margin-left:auto;display:flex;gap:9px;align-items:center}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.grid32{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:20px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:17px;position:relative;overflow:hidden}
+.card .k{color:var(--gray);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+.card .k .dot{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.card .v{font-size:30px;font-weight:800;margin-top:8px;letter-spacing:-1px;line-height:1}
+.card .v small{font-size:12px;font-weight:600;margin-left:7px}
+.card .delta{font-size:11.5px;font-weight:600;margin-top:7px}
+.delta.up{color:var(--green)}.delta.down{color:var(--red)}
+.card .spark{height:38px;margin-top:12px;display:flex;align-items:flex-end;gap:3px}
+.card .spark i{flex:1;background:#2a2a32;border-radius:2px}
+.card .spark i.hi{background:linear-gradient(180deg,var(--orange2),var(--orange))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:16px}
+.panel .ph{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}
+.panel .ph b{font-size:13.5px;font-weight:600}
+.panel .ph .r{margin-left:auto;color:var(--gray);font-size:12px;display:flex;align-items:center;gap:8px}
+.panel .ph .seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.panel .ph .seg span{padding:4px 10px;font-size:11px;color:var(--gray);cursor:pointer;font-weight:600}
+.panel .ph .seg span.on{background:#2a2a32;color:#fff}
+.chart{padding:22px 18px 14px;height:230px;display:flex;align-items:flex-end;gap:9px}
+.chart .col{flex:1;border-radius:5px 5px 0 0;position:relative;background:linear-gradient(180deg,#2a2a32,#1a1a20);cursor:pointer}
+.chart .col.hi{background:linear-gradient(180deg,var(--orange2),var(--orange))}
+.chart .col span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--gray2);font-weight:600}
+.chart .col em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;background:#000;color:#fff;font-size:10px;padding:2px 7px;border-radius:4px;opacity:0;transition:.15s;white-space:nowrap;font-style:normal;font-weight:600}
+.chart .col:hover em{opacity:1}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--gray);padding:11px 18px;border-bottom:1px solid var(--line);font-weight:700;background:#101014;white-space:nowrap}
+td{padding:12px 18px;border-bottom:1px solid #1c1c22;font-size:13px;white-space:nowrap}
+tbody tr{cursor:pointer;transition:.1s}
+tbody tr:hover td{background:#181820}
+.co{display:flex;align-items:center;gap:11px}
+.co .cav{width:28px;height:28px;border-radius:8px;background:linear-gradient(140deg,#2a2a32,#202027);display:grid;place-items:center;font-size:11px;font-weight:700;color:#c4c4cc;border:1px solid var(--line2)}
+.co b{font-weight:600;font-size:13px;display:block;line-height:1.2}
+.co small{color:var(--gray2);font-size:11px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid transparent}
+.tag .td{width:5px;height:5px;border-radius:50%}
+.tag.g{background:rgba(34,197,94,.12);color:#4ade80;border-color:rgba(34,197,94,.2)}
+.tag.o{background:rgba(249,115,22,.12);color:#fb923c;border-color:rgba(249,115,22,.22)}
+.tag.r{background:rgba(239,68,68,.12);color:#f87171;border-color:rgba(239,68,68,.2)}
+.tag.b{background:rgba(59,130,246,.12);color:#60a5fa;border-color:rgba(59,130,246,.2)}
+.tag.a{background:rgba(245,158,11,.12);color:#fbbf24;border-color:rgba(245,158,11,.2)}
+.tag.n{background:#1f1f26;color:#9a9aa3;border-color:var(--line2)}
+.score{font-weight:800;font-family:'JetBrains Mono',monospace}
+.score.h{color:var(--orange2)}.score.m{color:var(--amber)}.score.l{color:var(--gray2)}
+.conf{display:flex;align-items:center;gap:7px}
+.conf .b{width:52px;height:4px;border-radius:2px;background:#2a2a32;overflow:hidden}
+.conf .b i{display:block;height:100%;background:var(--blue)}
+.conf small{color:var(--gray2);font-size:11px;font-family:'JetBrains Mono',monospace}
+.views{display:none;animation:fade .25s}
+.views.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}
+.col-k{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px;min-height:220px}
+.col-k .kh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-bottom:11px;color:#d4d4d8}
+.col-k .kh .cdot{width:8px;height:8px;border-radius:50%}
+.col-k .kh .n{margin-left:auto;background:#232329;border-radius:20px;padding:1px 8px;font-size:10.5px;color:var(--gray);font-weight:700}
+.leadc{background:linear-gradient(180deg,#202028,#1a1a20);border:1px solid #2d2d36;border-radius:10px;padding:11px;margin-bottom:8px;cursor:grab;transition:.14s}
+.leadc:hover{border-color:var(--orange);transform:translateY(-1px)}
+.leadc .top{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.leadc .lav{width:22px;height:22px;border-radius:6px;background:#2a2a32;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:#c4c4cc}
+.leadc b{font-size:12.5px;flex:1}
+.leadc .meta{font-size:10.5px;color:var(--gray2);margin-bottom:8px}
+.leadc .bar{height:3px;border-radius:2px;background:#2a2a32;overflow:hidden}
+.leadc .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2))}
+.leadc .foot{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:10px;color:var(--gray2)}
+.leadc .foot .v{color:var(--green);font-weight:700}
+.inbox{display:grid;grid-template-columns:300px 1fr;min-height:480px}
+.inbox .list{border-right:1px solid var(--line);overflow-y:auto}
+.inbox .lh{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.conv{padding:12px 16px;border-bottom:1px solid #1a1a20;cursor:pointer;display:flex;gap:10px}
+.conv:hover{background:#181820}
+.conv.on{background:#202028;border-left:2px solid var(--orange)}
+.conv .cav{width:34px;height:34px;border-radius:50%;background:#202027;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.conv .info{flex:1;min-width:0}
+.conv .info b{font-size:12.5px;display:flex;justify-content:space-between;gap:6px}
+.conv .info b span{color:var(--gray2);font-size:10px;font-weight:500}
+.conv .info small{color:var(--gray);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.conv .unread{width:7px;height:7px;border-radius:50%;background:var(--orange);align-self:center}
+.chat{padding:18px;display:flex;flex-direction:column;gap:11px;min-height:480px}
+.chat-h{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.bubble{max-width:72%;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.5}
+.bubble.in{background:#202028;border-radius:12px 12px 12px 3px;align-self:flex-start}
+.bubble.out{background:linear-gradient(140deg,#2a1a10,#241609);border-radius:12px 12px 3px 12px;align-self:flex-end;color:#fed7aa;border:1px solid rgba(249,115,22,.18)}
+.bubble .t{font-size:10px;color:var(--gray2);margin-top:5px;display:block}
+.composer{margin-top:auto;display:flex;gap:9px;padding-top:12px;border-top:1px solid var(--line)}
+.composer .inp{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 14px;color:var(--gray);font-size:13px}
+.flow{padding:26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.node{background:linear-gradient(180deg,#1f1f26,#181820);border:1px solid var(--line2);border-radius:11px;padding:11px 15px;display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;cursor:grab}
+.node .ni{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px}
+.node.trigger .ni{background:rgba(59,130,246,.15);color:#60a5fa}
+.node.cond .ni{background:rgba(245,158,11,.15);color:#fbbf24}
+.node.action .ni{background:rgba(34,197,94,.15);color:#4ade80}
+.node.approve .ni{background:rgba(249,115,22,.15);color:#fb923c}
+.node b{font-size:12.5px}.node small{display:block;color:var(--gray2);font-size:10px;font-weight:500}
+.arrow{color:var(--gray2);font-size:16px}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.25s;z-index:50}
+.drawer-bg.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:480px;max-width:92vw;background:#0F0F13;border-left:1px solid var(--line);transform:translateX(100%);transition:.3s cubic-bezier(.4,0,.2,1);z-index:51;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+.drawer.on{transform:none}
+.drawer-h{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.drawer-h .cav{width:42px;height:42px;border-radius:11px;background:linear-gradient(140deg,#2a1a10,#1a1a20);display:grid;place-items:center;font-weight:800;font-size:16px;color:var(--orange2);border:1px solid rgba(249,115,22,.2)}
+.drawer-h b{font-size:16px;display:block}.drawer-h small{color:var(--gray);font-size:12px}
+.drawer-b{padding:20px;overflow-y:auto;flex:1}
+.kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1a1a20;font-size:13px}
+.kv .kk{color:var(--gray)}.kv .vv{font-weight:500;text-align:right}
+.sect-title{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--gray2);font-weight:700;margin:20px 0 10px}
+.drawer-f{padding:16px 20px;border-top:1px solid var(--line);display:flex;gap:9px}
+.evidence{background:#151519;border:1px solid var(--line);border-radius:9px;padding:12px;font-size:12px;color:var(--gray);display:flex;gap:10px;margin-bottom:9px}
+.evidence .ei{width:26px;height:26px;border-radius:7px;background:#202028;display:grid;place-items:center;flex:none}
+.toast{position:fixed;bottom:22px;right:22px;background:#1B1B20;border:1px solid var(--line2);border-left:3px solid var(--orange);border-radius:10px;padding:13px 17px;font-size:13px;color:#d4d4d8;box-shadow:0 14px 40px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);transition:.3s;z-index:60;display:flex;align-items:center;gap:10px;max-width:340px}
+.toast.on{opacity:1;transform:none}
+.toast .ti{width:22px;height:22px;border-radius:50%;background:rgba(34,197,94,.15);color:var(--green);display:grid;place-items:center;flex:none;font-size:13px;font-weight:800}
+.login{position:fixed;inset:0;z-index:100;background:radial-gradient(1000px 600px at 50% -5%,rgba(249,115,22,.1),transparent 60%),var(--bg);display:grid;place-items:center;transition:.4s}
+.login.hide{opacity:0;visibility:hidden}
+.login-card{width:380px;max-width:92vw;background:linear-gradient(180deg,#151519,#0F0F13);border:1px solid var(--line);border-radius:18px;padding:30px 28px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.login-card .logo{width:46px;height:46px;font-size:20px;border-radius:12px;margin-bottom:18px}
+.login-card h2{font-size:20px;margin-bottom:5px}
+.login-card p{color:var(--gray);font-size:12.5px;margin-bottom:22px}
+.field{margin-bottom:14px}
+.field label{font-size:12px;color:var(--gray);font-weight:600;display:block;margin-bottom:6px}
+.field input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:#fff;font-size:13.5px;font-family:inherit}
+.field input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+.mfa{display:flex;gap:9px;justify-content:center;margin-bottom:18px}
+.mfa input{width:44px;height:52px;text-align:center;font-size:20px;font-weight:700;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:#fff;font-family:'JetBrains Mono',monospace}
+.mfa input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+.login-card .btn{width:100%;justify-content:center;margin-top:6px}
+.login-foot{text-align:center;font-size:11px;color:var(--gray2);margin-top:18px}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,1fr)}.grid32,.grid2{grid-template-columns:1fr}.kanban{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}.inbox{grid-template-columns:1fr}.grid4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <div class="login-card">
+    <div class="logo">S</div>
+    <h2>Entrar na SVR Prospect</h2>
+    <p>Acesso restrito. Cadastro público desativado.</p>
+    <div class="field"><label>E-mail corporativo</label><input id="email" value="occ@srv.dev"/></div>
+    <div class="field"><label>Senha</label><input type="password" value="········"/></div>
+    <p style="margin:16px 0 8px;font-size:12px;color:var(--gray);font-weight:600">Verificação em 2 etapas (MFA)</p>
+    <div class="mfa" id="mfa">
+      <input maxlength="1" value="4"/><input maxlength="1" value="8"/><input maxlength="1" value="2"/><input maxlength="1" value="1"/><input maxlength="1" value="9"/><input maxlength="1" value="6"/>
+    </div>
+    <button class="btn" onclick="doLogin()">Continuar</button>
+    <div class="login-foot">Protótipo · dados fictícios · sem integrações reais</div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">S</div><div><b>SVR Prospect</b><small>Inteligência comercial</small></div></div>
+    <div class="org-switch"><div class="oav">S</div><div style="flex:1"><b>SVR Agência</b><small>Plano Agency</small></div><span style="color:var(--gray2);font-size:9px">▼</span></div>
+    <nav class="nav" id="nav">
+      <div class="sec">Operação</div>
+      <a class="on" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Visão geral</a>
+      <a data-v="companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>Empresas<span class="badge">486</span></a>
+      <a data-v="crm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>CRM</a>
+      <a data-v="campaigns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 11l18-8-8 18-2.5-7.5L3 11z"/></svg>Campanhas</a>
+      <a data-v="conversations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.4 8.4 0 01-9 8.4L3 21l1.1-4.6A8.4 8.4 0 0121 11.5z"/></svg>Conversas<span class="badge">3</span></a>
+      <div class="sec">Inteligência</div>
+      <a data-v="automations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>Automações</a>
+      <a data-v="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18M7 16l4-6 3 3 5-8"/></svg>Analytics</a>
+      <div class="sec">Sistema</div>
+      <a data-v="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>Segurança</a>
+      <a data-v="integrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 12h8M4 8h4v8H4zM16 8h4v8h-4z"/></svg>Integrações</a>
+      <a data-v="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Faturamento</a>
+    </nav>
+    <div class="side-foot">
+      <div class="status"><span class="led"></span> Orçamento zero · worker online</div>
+      <div class="user"><div class="av">OS</div><div><b>Occds Santos</b><small>Owner · SVR</small></div></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Buscar empresas, leads, conversas…<kbd>⌘K</kbd></div>
+      <div class="topright">
+        <div class="chip"><span class="led"></span>Online</div>
+        <div class="icon-btn" onclick="toast('Nenhuma notificação nova')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><span class="ding"></span></div>
+        <button class="btn ghost" onclick="toast('Nova pesquisa criada — job enfileirado')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+        <button class="btn" onclick="toast('Campanha criada em rascunho')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>Nova campanha</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <section class="views on" id="v-overview">
+        <div class="page-head"><div><h1>Visão geral</h1><p>Dados fictícios · nenhuma integração real conectada</p></div></div>
+        <div class="grid4">
+          <div class="card"><div class="k"><span class="dot"></span>Empresas</div><div class="v">1.284</div><div class="delta up">▲ 8,2% vs mês anterior</div><div class="spark" data-h="30,40,35,50,45,60,55,70,65,80,75,88"></div></div>
+          <div class="card"><div class="k" style="color:var(--orange2)">Sem site</div><div class="v" style="color:var(--orange2)">486</div><div class="delta up">▲ 11,4% vs mês anterior</div><div class="spark" data-h="50,55,48,62,60,70,66,75,72,85,80,92"></div></div>
+          <div class="card"><div class="k" style="color:#4ade80">Interessados</div><div class="v">32 <small style="color:var(--green)">+12%</small></div><div class="delta up">▲ 4 novos esta semana</div><div class="spark" data-h="10,20,18,30,28,40,36,48,44,55,52,62"></div></div>
+          <div class="card"><div class="k" style="color:#60a5fa">Pipeline</div><div class="v">R$ 24,5k</div><div class="delta up">▲ 6 propostas ativas</div><div class="spark" data-h="20,30,45,40,55,60,58,72,68,90,85,98"></div></div>
+        </div>
+        <div class="grid32">
+          <div class="panel"><div class="ph"><b>Oportunidades por período</b><div class="r"><div class="seg"><span class="on">12m</span><span>6m</span><span>30d</span></div></div></div><div class="chart" id="bigchart"></div></div>
+          <div class="panel"><div class="ph"><b>Funil de conversão</b><span class="r">todos os canais</span></div><div style="padding:20px 18px" id="funnel"></div></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><div class="ph"><b>Temperatura dos leads</b><span class="r">score &amp; confiança</span></div><div class="tbl-wrap"><table><thead><tr><th>Empresa</th><th>Status</th><th>Score</th></tr></thead><tbody id="tempLeads"></tbody></table></div></div>
+          <div class="panel"><div class="ph"><b>Atividade recente</b><span class="r">tempo real</span></div><div style="padding:8px 18px" id="activity"></div></div>
+        </div>
+      </section>
+
+      <section class="views" id="v-companies">
+        <div class="page-head"><div><h1>Empresas</h1><p>Colombo · todos os segmentos · sem site localizado</p></div><div class="actions"><button class="btn ghost sm" onclick="toast('Filtros salvos')">Salvar filtro</button><button class="btn sm" onclick="toast('Importação CSV enfileirada')">Importar</button></div></div>
+        <div class="grid4">
+          <div class="card"><div class="k">Total</div><div class="v">1.284</div></div>
+          <div class="card"><div class="k" style="color:var(--orange2)">Sem site</div><div class="v" style="color:var(--orange2)">486</div></div>
+          <div class="card"><div class="k" style="color:var(--amber)">Em verificação</div><div class="v">94</div></div>
+          <div class="card"><div class="k" style="color:#4ade80">Contatáveis</div><div class="v">312</div></div>
+        </div>
+        <div class="panel"><div class="ph"><b>Resultados</b><span class="r">cursor · 100/página · clique para detalhe</span></div>
+          <div class="tbl-wrap"><table id="companiesTable"><thead><tr><th>Empresa</th><th>Segmento</th><th>Cidade</th><th>Status do site</th><th>Confiança</th><th>Score</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="views" id="v-crm">
+        <div class="page-head"><div><h1>CRM</h1><p>Movimentos registrados com ator e data</p></div></div>
+        <div class="kanban" id="kanban"></div>
+      </section>
+
+      <section class="views" id="v-campaigns">
+        <div class="page-head"><div><h1>Campanhas</h1><p>Somente contatos elegíveis e autorizados · idempotência ativa</p></div><div class="actions"><button class="btn sm" onclick="toast('Campanha criada em rascunho')">+ Nova</button></div></div>
+        <div class="grid4">
+          <div class="card"><div class="k">Rascunhos</div><div class="v">7</div></div>
+          <div class="card"><div class="k" style="color:#60a5fa">Na fila</div><div class="v">2</div></div>
+          <div class="card"><div class="k">Enviadas</div><div class="v">148</div></div>
+          <div class="card"><div class="k" style="color:#4ade80">Respostas +</div><div class="v">23</div></div>
+        </div>
+        <div class="panel"><div class="ph"><b>Campanhas</b><span class="r">canal · status</span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Canal</th><th>Estado</th><th>Entregues</th><th>Respostas</th><th>Taxa</th></tr></thead><tbody>
+            <tr><td><b>Colombo · Barbearias</b></td><td><span class="tag n">WhatsApp</span></td><td><span class="tag g">Enviada</span></td><td>42</td><td>9</td><td><span class="score h">21%</span></td></tr>
+            <tr><td><b>Curitiba · Academias</b></td><td><span class="tag n">Gmail</span></td><td><span class="tag b">Na fila</span></td><td>0</td><td>0</td><td>—</td></tr>
+            <tr><td><b>Automotivo · Sul</b></td><td><span class="tag n">Instagram</span></td><td><span class="tag a">Revisão</span></td><td>0</td><td>0</td><td>—</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="views" id="v-conversations">
+        <div class="page-head"><div><h1>Conversas</h1><p>Smart Inbox · respostas dentro das regras de cada canal</p></div></div>
+        <div class="panel" style="margin:0"><div class="inbox">
+          <div class="list">
+            <div class="lh">Inbox <span class="tag o" style="margin-left:auto">3 novas</span></div>
+            <div class="conv on"><div class="cav" style="color:#fb923c">BN</div><div class="info"><b>Barbearia Nobre<span>2 min</span></b><small>“Podemos ver a demonstração 👀”</small></div><span class="unread"></span></div>
+            <div class="conv"><div class="cav">SF</div><div class="info"><b>Studio Forma<span>18 min</span></b><small>“Quanto custa o site?”</small></div><span class="unread"></span></div>
+            <div class="conv"><div class="cav">OP</div><div class="info"><b>Oficina Prime<span>1h</span></b><small>“Manda mais exemplos”</small></div><span class="unread"></span></div>
+            <div class="conv"><div class="cav">PT</div><div class="info"><b>Padaria Trigo<span>3h</span></b><small>“Já temos site, obrigado.”</small></div></div>
+          </div>
+          <div class="chat">
+            <div class="chat-h"><div class="cav" style="width:36px;height:36px;border-radius:10px">BN</div><div><b>Barbearia Nobre</b><br><small style="color:var(--gray)">WhatsApp · Colombo</small></div><span class="tag o" style="margin-left:auto">Interessado</span></div>
+            <div class="bubble in">Oi! Vi que vocês não têm site. Podemos ver a demonstração? <span class="t">14:22</span></div>
+            <div class="bubble out">Claro! Segue o link privado, sem compromisso. 🙂 <span class="t">14:24</span></div>
+            <div class="bubble in">Gostei muito do layout. Quanto fica pra colocar no ar? <span class="t">14:31</span></div>
+            <div class="composer"><div class="inp">Responder…</div><button class="btn" onclick="toast('Rascunho salvo para revisão')">Enviar</button></div>
+          </div>
+        </div></div>
+      </section>
+
+      <section class="views" id="v-automations">
+        <div class="page-head"><div><h1>Automações</h1><p>Construtor visual · validação de grafo · execução idempotente</p></div><div class="actions"><button class="btn ghost sm" onclick="toast('Simulação rodou em dry-run')">▶ Simular</button><button class="btn sm" onclick="toast('Novo fluxo em rascunho')">+ Fluxo</button></div></div>
+        <div class="grid4">
+          <div class="card"><div class="k"><span class="dot"></span>Fluxos ativos</div><div class="v">3</div><div class="delta up">2 pausados</div></div>
+          <div class="card"><div class="k" style="color:#4ade80">Runs hoje</div><div class="v">18</div><div class="delta up">94% sucesso</div></div>
+          <div class="card"><div class="k" style="color:var(--amber)">Aguardando</div><div class="v">1</div><div class="delta down">ação crítica pendente</div></div>
+          <div class="card"><div class="k" style="color:#f87171">Falhas 24h</div><div class="v" style="color:#f87171">2</div><div class="delta down">retry automático</div></div>
+        </div>
+        <div class="grid32">
+          <div class="panel">
+            <div class="ph"><b>Prospecção diária</b><span class="tag g" style="margin-left:10px">v3 · ativo</span><span class="r">última run há 4h</span></div>
+            <div class="flow">
+              <div class="node trigger"><span class="ni">⏰</span><div><b>Agendar</b><small>diário · 9h</small></div></div><span class="arrow">→</span>
+              <div class="node action"><span class="ni">🔍</span><div><b>Pesquisar</b><small>colombo · sem site</small></div></div><span class="arrow">→</span>
+              <div class="node cond"><span class="ni">⚖</span><div><b>Score &gt; 80</b><small>condição</small></div></div><span class="arrow">→</span>
+              <div class="node approve"><span class="ni">✅</span><div><b>Validar</b><small>elegibilidade</small></div></div><span class="arrow">→</span>
+              <div class="node action"><span class="ni">📨</span><div><b>Preparar</b><small>abordagem</small></div></div><span class="arrow">→</span>
+              <div class="node action"><span class="ni">📝</span><div><b>Registrar</b><small>CRM</small></div></div>
+            </div>
+            <div style="padding:0 20px 18px;display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn ghost sm" onclick="toast('Nó de condição adicionado')">+ Condição</button>
+              <button class="btn ghost sm" onclick="toast('Nó de ação adicionado')">+ Ação</button>
+              <button class="btn ghost sm" onclick="toast('Nó de aprovação adicionado')">+ Aprovação</button>
+              <span style="margin-left:auto;color:var(--gray2);font-size:11px;align-self:center">grafo válido · sem ciclos</span>
+            </div>
+          </div>
+          <div class="panel"><div class="ph"><b>Configuração</b><span class="r">nó: Validar</span></div>
+            <div style="padding:16px 18px">
+              <div class="sect-title" style="margin-top:0">Gatilho</div>
+              <div class="kv"><span class="kk">Tipo</span><span class="vv">Horário</span></div>
+              <div class="kv"><span class="kk">Cron</span><span class="vv mono">0 9 * * *</span></div>
+              <div class="kv"><span class="kk">Fuso</span><span class="vv">America/Sao_Paulo</span></div>
+              <div class="sect-title">Limites</div>
+              <div class="kv"><span class="kk">Máx./execução</span><span class="vv">50 leads</span></div>
+              <div class="kv"><span class="kk">Quota msg/dia</span><span class="vv">30</span></div>
+              <div class="kv"><span class="kk">Timeout/nó</span><span class="vv">30s</span></div>
+              <div class="kv"><span class="kk">Retries</span><span class="vv">3 · backoff</span></div>
+              <div class="sect-title">Aprovação humana</div>
+              <div class="kv"><span class="kk">Obrigatória</span><span class="vv"><span class="tag g">sim</span></span></div>
+              <div class="kv"><span class="kk">Aprovador</span><span class="vv">Owner</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel"><div class="ph"><b>Execuções</b><div class="r"><div class="seg"><span class="on">Todas</span><span>Sucesso</span><span>Falhas</span></div></div></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Run</th><th>Fluxo</th><th>Estado</th><th>Início</th><th>Duração</th><th>Tentativas</th><th>Detalhe</th></tr></thead><tbody>
+            <tr onclick="toast('Abrindo trace')"><td class="mono">wf_a91f</td><td>Prospecção diária</td><td><span class="tag g">succeeded</span></td><td>hoje 09:00</td><td>2,4s</td><td>1</td><td style="color:var(--gray2)">12 leads · 8 elegíveis</td></tr>
+            <tr onclick="toast('Abrindo trace')"><td class="mono">wf_a91e</td><td>Prospecção diária</td><td><span class="tag g">succeeded</span></td><td>ontem 09:00</td><td>2,1s</td><td>1</td><td style="color:var(--gray2)">9 leads · 5 elegíveis</td></tr>
+            <tr onclick="toast('Aprovação aberta')"><td class="mono">wf_a91d</td><td>Prospecção diária</td><td><span class="tag a">waiting_approval</span></td><td>ontem 09:00</td><td>—</td><td>1</td><td style="color:var(--gray2)">1 ação aguardando owner</td></tr>
+            <tr onclick="toast('Trace de falha')"><td class="mono">wf_a91c</td><td>Reavaliação semanal</td><td><span class="tag r">failed</span></td><td>2 dias</td><td>0,3s</td><td>3</td><td style="color:var(--gray2)">provedor indisponível</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><div class="ph"><b>Modo simulação</b><span class="tag b" style="margin-left:auto">dry-run</span></div>
+            <div style="padding:16px 18px;display:flex;align-items:center;gap:14px">
+              <span style="color:var(--gray);font-size:12.5px;flex:1">Executa sem chamar provedores reais nem consumir quota.</span>
+              <button class="btn sm" onclick="toast('Dry-run concluído — 12 leads simulados')">Rodar simulação</button>
+            </div>
+          </div>
+          <div class="panel"><div class="ph"><b>Estados</b></div>
+            <div style="padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px">
+              <span class="tag g">succeeded</span><span class="tag b">running</span><span class="tag n">pending</span><span class="tag a">waiting_approval</span><span class="tag r">failed</span><span class="tag n">canceled</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="views" id="v-analytics">
+        <div class="page-head"><div><h1>Analytics</h1><p>Encontrados → elegíveis → entregues → respostas → vendas</p></div></div>
+        <div class="grid4">
+          <div class="card"><div class="k">Encontrados</div><div class="v">1.284</div></div>
+          <div class="card"><div class="k">Elegíveis</div><div class="v">660</div></div>
+          <div class="card"><div class="k" style="color:var(--green)">Vendas</div><div class="v" style="color:var(--green)">13</div></div>
+          <div class="card"><div class="k">CAC</div><div class="v">R$ 42</div></div>
+        </div>
+        <div class="panel"><div class="ph"><b>Projeção financeira</b><span class="r">hipotética · não é resultado real</span></div>
+          <div style="padding:20px 18px;font-size:13px;line-height:2;color:var(--gray)">
+            30 contatos/dia × 22 dias = <b style="color:#fff">660</b><br>
+            conversão 2% = <b style="color:#fff">13,2 vendas</b> esperadas<br>
+            ticket R$ 797 = <b style="color:var(--orange2)">R$ 10.520,40</b> brutos<br>
+            manutenção R$ 79,90 = <b style="color:var(--green)">R$ 1.054,68/mês</b> recorrente
+          </div>
+        </div>
+      </section>
+
+      <section class="views" id="v-security">
+        <div class="page-head"><div><h1>Segurança</h1><p>Security Center · OWASP ASVS 5.0 L2 · RLS deny-by-default</p></div><div class="actions"><button class="btn ghost sm" onclick="toast('Relatório exportado')">Exportar log</button></div></div>
+        <div class="grid32">
+          <div class="panel"><div class="ph"><b>Postura de segurança</b><span class="r">categorias ASVS</span></div><div style="padding:18px" id="asvsGrid"></div></div>
+          <div class="panel" style="border-color:rgba(239,68,68,.3)"><div class="ph"><b style="color:#f87171">Modo emergência</b><span class="tag r" style="margin-left:auto">kill-switch</span></div>
+            <div style="padding:18px">
+              <p style="color:var(--gray);font-size:12.5px;line-height:1.7;margin-bottom:14px">Pausa campanhas e workers, revoga sessões e tokens, bloqueia novos envios. Auditado.</p>
+              <button class="btn danger" style="width:100%;justify-content:center" onclick="toast('MODO EMERGÊNCIA ativado')">Acionar kill-switch</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid4">
+          <div class="card"><div class="k">Sessões ativas</div><div class="v">4</div><div class="delta up">todas com MFA</div></div>
+          <div class="card"><div class="k">Logins 24h</div><div class="v">12</div><div class="delta up">3 dispositivos</div></div>
+          <div class="card"><div class="k" style="color:#f87171">Falhas auth</div><div class="v" style="color:#f87171">2</div><div class="delta down">rate-limit ativo</div></div>
+          <div class="card"><div class="k" style="color:var(--amber)">Bloqueios RLS</div><div class="v" style="color:var(--amber)">7</div><div class="delta up">isolamento ok</div></div>
+        </div>
+        <div class="panel"><div class="ph"><b>Eventos de segurança</b><div class="r"><div class="seg"><span class="on">24h</span><span>7d</span><span>30d</span></div></div></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Tipo</th><th>Severidade</th><th>Detalhe</th><th>Ator</th><th>Quando</th></tr></thead><tbody>
+            <tr><td class="mono">login_success</td><td><span class="tag g">info</span></td><td>MFA validado · 191.xxx</td><td>Occds Santos</td><td>há 12 min</td></tr>
+            <tr><td class="mono">auth_failure</td><td><span class="tag a">medium</span></td><td>senha incorreta · 3 tentativas</td><td>desconhecido</td><td>há 40 min</td></tr>
+            <tr><td class="mono">rls_denied</td><td><span class="tag a">medium</span></td><td>acesso cross-org bloqueado</td><td>user·b2c1</td><td>há 1h</td></tr>
+            <tr><td class="mono">session_revoked</td><td><span class="tag b">info</span></td><td>dispositivo removido</td><td>Occds Santos</td><td>há 2h</td></tr>
+            <tr><td class="mono">permission_change</td><td><span class="tag a">medium</span></td><td>role: viewer → operator</td><td>admin</td><td>há 3h</td></tr>
+            <tr><td class="mono">webhook_replay_blocked</td><td><span class="tag g">info</span></td><td>evento duplicado descartado</td><td>sistema</td><td>há 5h</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><div class="ph"><b>Controles ativos</b><span class="r">ASVS L2/L3</span></div><div style="padding:8px 18px" id="controls"></div></div>
+          <div class="panel"><div class="ph"><b>Isolamento multi-tenant</b><span class="tag g" style="margin-left:auto">testado</span></div>
+            <div style="padding:16px 18px;color:var(--gray);font-size:12.5px;line-height:1.9">
+              <div>✓ RLS deny-by-default em 30 tabelas</div>
+              <div>✓ organization_id derivado da sessão</div>
+              <div>✓ FKs compostas (organization_id, id)</div>
+              <div>✓ service_role nunca no client</div>
+              <div>✓ Testes de IDOR/BOLA por papel</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="views" id="v-integrations">
+        <div class="page-head"><div><h1>Integrações</h1><p>OAuth oficial · escopos mínimos · tokens criptografados</p></div></div>
+        <div class="grid2">
+          <div class="panel"><div class="ph"><b>WhatsApp Business</b><span class="tag g" style="margin-left:auto">Conectado</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px">Webhooks ativos · modelos aprovados · janela de atendimento ok.</div></div>
+          <div class="panel"><div class="ph"><b>Gmail</b><span class="tag g" style="margin-left:auto">Conectado</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px">Escopo: gmail.send · refresh token rotativo.</div></div>
+          <div class="panel"><div class="ph"><b>Instagram Profissional</b><span class="tag a" style="margin-left:auto">Pendente</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px">Aguardando aprovação de permissões Meta.</div></div>
+          <div class="panel"><div class="ph"><b>Supabase</b><span class="tag g" style="margin-left:auto">Conectado</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px">RLS ativo · 30 tabelas · backup diário.</div></div>
+        </div>
+      </section>
+
+      <section class="views" id="v-billing">
+        <div class="page-head"><div><h1>Faturamento</h1><p>Plano Agency · preços hipotéticos</p></div></div>
+        <div class="grid4">
+          <div class="card"><div class="k">Plano atual</div><div class="v" style="font-size:22px">Agency</div><div class="delta up">R$ 249,90/mês</div></div>
+          <div class="card"><div class="k">Próxima cobrança</div><div class="v" style="font-size:20px">01 jan</div></div>
+          <div class="card"><div class="k">Uso — buscas</div><div class="v">4.2k</div></div>
+          <div class="card"><div class="k">Uso — mensagens</div><div class="v">148</div></div>
+        </div>
+        <div class="panel"><div class="ph"><b>Planos</b><span class="r">valores hipotéticos</span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Plano</th><th>Preço</th><th>Perfil</th><th>Estado</th></tr></thead><tbody>
+            <tr><td>Free</td><td>R$ 0</td><td>avaliação limitada</td><td><span class="tag n">disponível</span></td></tr>
+            <tr><td>Starter</td><td>R$ 39,90</td><td>freelancer</td><td><span class="tag n">disponível</span></td></tr>
+            <tr><td>Professional</td><td>R$ 99,90</td><td>automações</td><td><span class="tag n">disponível</span></td></tr>
+            <tr><td>Agency</td><td>R$ 249,90</td><td>equipes</td><td><span class="tag g">atual</span></td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-h">
+    <div class="cav" id="dAv">BN</div>
+    <div style="flex:1"><b id="dName">Barbearia Nobre</b><small id="dSeg">Beleza · Colombo</small></div>
+    <div class="icon-btn" onclick="closeDrawer()">✕</div>
+  </div>
+  <div class="drawer-b">
+    <div class="sect-title">Diagnóstico</div>
+    <div class="kv"><span class="kk">Status do site</span><span class="vv" id="dStatus">Não localizado</span></div>
+    <div class="kv"><span class="kk">Score comercial</span><span class="vv"><span class="score h" id="dScore">95</span> /100</span></div>
+    <div class="kv"><span class="kk">Confiança</span><span class="vv" id="dConf">94%</span></div>
+    <div class="kv"><span class="kk">Fonte</span><span class="vv">CNPJ aberto · 01/12</span></div>
+    <div class="sect-title">Evidências</div>
+    <div class="evidence"><span class="ei">🌐</span><div>Sem domínio em 3 fontes autorizadas</div></div>
+    <div class="evidence"><span class="ei">📱</span><div>Instagram ativo · 2.4k seguidores</div></div>
+    <div class="evidence"><span class="ei">📍</span><div>Endereço confirmado · Colombo/PR</div></div>
+    <div class="sect-title">Contatos</div>
+    <div class="kv"><span class="kk">Telefone</span><span class="vv mono">(41) 9xxxx-xxxx</span></div>
+    <div class="kv"><span class="kk">WhatsApp</span><span class="vv"><span class="tag g">válido</span></span></div>
+  </div>
+  <div class="drawer-f">
+    <button class="btn ghost" style="flex:1" onclick="toast('Lead arquivado')">Arquivar</button>
+    <button class="btn" style="flex:1" onclick="toast('Lead movido para Contatados');closeDrawer()">Criar abordagem</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="ti">✓</span><span id="toastMsg"></span></div>
+
+<script>
+function doLogin(){document.getElementById('login').classList.add('hide');toast('Bem-vindo de volta, Occds')}
+document.querySelectorAll('#mfa input').forEach((inp,i,arr)=>{inp.addEventListener('input',()=>{if(inp.value&&arr[i+1])arr[i+1].focus()})});
+document.querySelectorAll('#nav a').forEach(a=>{a.addEventListener('click',()=>{document.querySelectorAll('#nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on');document.querySelectorAll('.views').forEach(v=>v.classList.remove('on'));const t=document.getElementById('v-'+a.dataset.v);if(t)t.classList.add('on');document.querySelector('.content').scrollTop=0})});
+document.querySelectorAll('.spark').forEach(sp=>{const data=sp.dataset.h.split(',').map(Number);const mx=Math.max(...data);data.forEach((h,i)=>{const b=document.createElement('i');b.style.height=(h/mx*100)+'%';if(i>=data.length-3)b.className='hi';sp.appendChild(b)})});
+const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const vals=[40,52,38,65,58,72,68,85,79,92,88,100];
+const chart=document.getElementById('bigchart');
+vals.forEach((v,i)=>{const c=document.createElement('div');c.className='col'+(i>=10?' hi':'');c.style.height=v+'%';c.innerHTML=`<span>${months[i]}</span><em>${Math.round(v*1.3)}</em>`;chart.appendChild(c)});
+const funnel=[['Descobertos',1284,'#3f3f46'],['Contatados',660,'#52525b'],['Interessados',148,'#71717a'],['Propostas',42,'#a1a1aa'],['Fechados',13,'#F97316']];
+const fEl=document.getElementById('funnel');
+funnel.forEach(([n,v,c])=>{const w=(v/funnel[0][1])*100;const row=document.createElement('div');row.style.cssText='margin-bottom:9px';row.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="color:var(--gray)">${n}</span><b class="mono" style="font-size:12px">${v}</b></div><div style="height:9px;background:#1a1a20;border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.max(w,4)}%;background:${c};border-radius:5px"></div></div>`;fEl.appendChild(row)});
+const temps=[['Barbearia Nobre','Sem site','95','h'],['Studio Forma','Fora do ar','91','h'],['Oficina Prime','Redes sociais','87','m'],['Clínica Vida','Sem site','93','h']];
+const tl=document.getElementById('tempLeads');
+temps.forEach(t=>{const tr=document.createElement('tr');tr.innerHTML=`<td><div class="co"><div class="cav">${t[0].slice(0,2).toUpperCase()}</div><b>${t[0]}</b></div></td><td><span class="tag o">${t[1]}</span></td><td class="score ${t[3]}">${t[2]}</td>`;tl.appendChild(tr)});
+const acts=[['Lead contatado','Studio Forma · há 2 min','📤'],['Resposta recebida','Oficina Prime · há 18 min','💬'],['Score atualizado','Clínica Vida · 93','⚖'],['Campanha enviada','Colombo · 42 entregas','✉']];
+const af=document.getElementById('activity');
+acts.forEach(a=>{const d=document.createElement('div');d.style.cssText='display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #1a1a20';d.innerHTML=`<div style="width:30px;height:30px;border-radius:8px;background:#202028;display:grid;place-items:center;flex:none">${a[2]}</div><div><b style="font-size:12.5px">${a[0]}</b><br><small style="color:var(--gray2);font-size:11px">${a[1]}</small></div>`;af.appendChild(d)});
+const companies=[
+  ['Barbearia Nobre','Beleza','Colombo','Sem site','94','95','h'],
+  ['Studio Forma','Academia','Curitiba','Fora do ar','88','91','h'],
+  ['Oficina Prime','Automotivo','Colombo','Redes sociais','81','87','m'],
+  ['Padaria Trigo','Alimentação','Curitiba','Site ok','97','18','l'],
+  ['Clínica Vida','Saúde','Colombo','Sem site','76','93','h'],
+  ['Pet Amigo','Pet shop','Curitiba','Desatualizado','69','62','m'],
+  ['Auto Center Sul','Automotivo','São José','Fora do ar','83','90','h'],
+  ['Café Aroma','Alimentação','Colombo','Redes sociais','72','85','m'],
+  ['Studio Pilates','Fitness','Curitiba','Sem site','80','89','m'],
+  ['Mecânica Rápida','Automotivo','Colombo','Fora do ar','66','88','m'],
+];
+const stMap={'Sem site':'o','Fora do ar':'o','Redes sociais':'b','Site ok':'g','Desatualizado':'a'};
+const tb=document.querySelector('#companiesTable tbody');
+companies.forEach(c=>{const tr=document.createElement('tr');tr.onclick=()=>openDrawer(c);
+  tr.innerHTML=`<td><div class="co"><div class="cav">${c[0].slice(0,2).toUpperCase()}</div><div><b>${c[0]}</b><small>${c[1]}</small></div></div></td><td>${c[1]}</td><td>${c[2]}</td><td><span class="tag ${stMap[c[3]]||'n'}">${c[3]}</span></td><td><div class="conf"><div class="b"><i style="width:${c[4]}%"></i></div><small>${c[4]}%</small></div></td><td class="score ${c[6]}">${c[5]}</td>`;tb.appendChild(tr)});
+const kb=[
+  ['Descobertos','#71717a',[['Barbearia Nobre','95','Beleza'],['Clínica Vida','93','Saúde'],['Pet Amigo','62','Pet shop']]],
+  ['Contatados','#60a5fa',[['Studio Forma','91','Academia'],['Café Aroma','85','Alimentação']]],
+  ['Interessados','#fbbf24',[['Oficina Prime','87','Automotivo'],['Studio Pilates','89','Fitness']]],
+  ['Propostas','#fb923c',[['Auto Center Sul','90','Automotivo']]],
+  ['Fechados','#22C55E',[['Padaria Trigo','18','Alimentação']]],
+];
+const kan=document.getElementById('kanban');
+kb.forEach(col=>{const d=document.createElement('div');d.className='col-k';d.innerHTML=`<div class="kh"><span class="cdot" style="background:${col[1]}"></span>${col[0]}<span class="n">${col[2].length}</span></div>`;
+  col[2].forEach(l=>{const c=document.createElement('div');c.className='leadc';c.innerHTML=`<div class="top"><div class="lav">${l[0].slice(0,2).toUpperCase()}</div><b>${l[0]}</b></div><div class="meta">${l[2]} · score ${l[1]}</div><div class="bar"><i style="width:${l[1]}%"></i></div><div class="foot"><span>💬 2</span><span style="margin-left:auto" class="v">${l[1]}</span></div>`;d.appendChild(c)});kan.appendChild(d)});
+function openDrawer(c){document.getElementById('dAv').textContent=c[0].slice(0,2).toUpperCase();document.getElementById('dName').textContent=c[0];document.getElementById('dSeg').textContent=`${c[1]} · ${c[2]}`;document.getElementById('dStatus').textContent=c[3];document.getElementById('dScore').textContent=c[5];document.getElementById('dConf').textContent=c[4]+'%';document.getElementById('drawer').classList.add('on');document.getElementById('drawerBg').classList.add('on')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('on');document.getElementById('drawerBg').classList.remove('on')}
+let ttd;
+function toast(msg){const el=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;el.classList.add('on');clearTimeout(ttd);ttd=setTimeout(()=>el.classList.remove('on'),2800)}
+const asvs=[['Autenticação','A',95],['Autorização','A',100],['Sessões','A',92],['Validação de entrada','A',88],['Criptografia','B',90],['Erros & logs','B',86],['Dados','B',94],['Comunicação','A',97],['Lógica de negócio','C',80],['Arquivos','C',85],['API','B',89],['Configuração','B',91]];
+const ag=document.getElementById('asvsGrid');
+if(ag){asvs.forEach(a=>{const color=a[2]>=90?'var(--green)':a[2]>=82?'var(--amber)':'#f87171';const d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #1a1a20;font-size:12.5px';d.innerHTML=`<span style="color:var(--gray2);font-size:10px;font-weight:700;width:14px">${a[1]}</span><span style="flex:1;color:#c4c4cc">${a[0]}</span><span style="width:120px;height:5px;border-radius:3px;background:#1a1a20;overflow:hidden"><i style="display:block;height:100%;width:${a[2]}%;background:${color};border-radius:3px"></i></span><b class="mono" style="width:34px;text-align:right;color:${color};font-size:11.5px">${a[2]}</b>`;ag.appendChild(d)})}
+const controls=[['MFA admin','on'],['Rate limiting','on'],['CSRF + CSP','on'],['RLS ativo','on'],['Segredos fora do banco','on'],['Webhooks assinados','on'],['SSRF guard','on'],['Backup criptografado','on'],['SBOM + lockfiles','on'],['Turnstile','off']];
+const cEl=document.getElementById('controls');
+if(cEl){controls.forEach(c=>{const d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1a1a20;font-size:12.5px';d.innerHTML=`<span style="color:#c4c4cc">${c[0]}</span><span class="tag ${c[1]==='on'?'g':'n'}">${c[1]==='on'?'ativo':'inativo'}</span>`;cEl.appendChild(d)})}
+setTimeout(()=>toast('Protótipo carregado · dados fictícios'),700);
+</script>
+</body>
+</html>

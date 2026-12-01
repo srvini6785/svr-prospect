@@ -19,7 +19,7 @@ const searchFilters = z.object({
 
 app.get('/health', (c) => c.json({ ok: true, service: 'svr-prospect-api' }));
 
-app.get('/', (c) =>
+app.get('/api', (c) =>
   c.json({
     service: 'svr-prospect-api',
     status: 'ok',
