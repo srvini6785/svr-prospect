@@ -1,6 +1,11 @@
 name = "svr-prospect-api"
 main = "src/worker.ts"
 compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
 
 [vars]
 ENVIRONMENT = "production"
@@ -8,5 +13,8 @@ ENVIRONMENT = "production"
 [observability]
 enabled = true
 
-# Secrets are set with `wrangler secret put` — never here.
-# SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
+# Secrets (set with `wrangler secret put`, never here):
+#   AUTH_SECRET
+#   SUPABASE_URL
+#   SUPABASE_ANON_KEY
+#   SUPABASE_SERVICE_ROLE_KEY

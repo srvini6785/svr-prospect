@@ -16,6 +16,8 @@ ENVIRONMENT = "production"
 enabled = true
 
 # Secrets (set with `wrangler secret put`, never here):
+#   AUTH_SECRET
 #   SUPABASE_URL
 #   SUPABASE_ANON_KEY
 #   SUPABASE_SERVICE_ROLE_KEY
+
