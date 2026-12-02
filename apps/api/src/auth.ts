@@ -24,14 +24,15 @@ export function hashPassword(password: string): string {
   return createHash('sha256').update(password).digest('hex');
 }
 
+const B32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
 function base32Decode(input: string): Uint8Array {
-  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
   const clean = input.toUpperCase().replace(/[^A-Z2-7]/g, '');
   let bits = 0;
   let value = 0;
   const bytes: number[] = [];
   for (const ch of clean) {
-    const idx = alphabet.indexOf(ch);
+    const idx = B32_ALPHABET.indexOf(ch);
     if (idx === -1) continue;
     value = (value << 5) | idx;
     bits += 5;
@@ -41,6 +42,22 @@ function base32Decode(input: string): Uint8Array {
     }
   }
   return new Uint8Array(bytes);
+}
+
+function base32Encode(bytes: Uint8Array): string {
+  let bits = 0;
+  let value = 0;
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) {
+    value = (value << 8) | bytes[i]!;
+    bits += 8;
+    while (bits >= 5) {
+      out += B32_ALPHABET[(value >>> (bits - 5)) & 31]!;
+      bits -= 5;
+    }
+  }
+  if (bits > 0) out += B32_ALPHABET[(value << (5 - bits)) & 31]!;
+  return out;
 }
 
 function hmacSha1(key: Uint8Array, msg: Uint8Array): Uint8Array {
@@ -150,4 +167,24 @@ export function verifyToken(token: string, envSecret?: string): TokenPayload | n
 
 export function randomNonce(): string {
   return randomBytes(16).toString('hex');
+}
+
+export function generateTotpSecret(bytes = 20): string {
+  return base32Encode(new Uint8Array(randomBytes(bytes)));
+}
+
+export function buildOtpAuthUri(secret: string, account: string, issuer = 'SVR Prospect'): string {
+  const label = encodeURIComponent(`${issuer}:${account}`);
+  const params = new URLSearchParams({ secret, issuer, algorithm: 'SHA1', digits: '6', period: '30' });
+  return `otpauth://totp/${label}?${params.toString()}`;
+}
+
+export function generateBackupCodes(count = 8): string[] {
+  const codes: string[] = [];
+  for (let i = 0; i < count; i++) {
+    // 6-digit numeric codes
+    const n = randomBytes(4).readUInt32BE(0) % 1_000_000;
+    codes.push(String(n).padStart(6, '0'));
+  }
+  return codes;
 }

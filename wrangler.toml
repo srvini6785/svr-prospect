@@ -1,6 +1,6 @@
 # Root Wrangler config so `npx wrangler deploy` from the repo root targets the API worker.
 # The UI is served by Workers Static Assets from apps/api/public (index.html).
-name = "svr-prospect-api"
+name = "svr-prospect"
 main = "apps/api/src/worker.ts"
 compatibility_date = "2026-01-01"
 compatibility_flags = ["nodejs_compat"]

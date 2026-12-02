@@ -9,6 +9,9 @@ import {
   signToken,
   verifyToken,
   randomNonce,
+  generateTotpSecret,
+  buildOtpAuthUri,
+  generateBackupCodes,
   type AuthContext,
   type TokenPayload,
 } from './auth';
@@ -211,6 +214,59 @@ app.post('/api/auth/change-password', async (c) => {
   return c.json({ ok: true });
 });
 
+app.get('/api/auth/mfa/status', (c) => {
+  const ctx = requireAuth(c); if (ctx instanceof Response) return ctx;
+  const user = store.getUserById(ctx.userId);
+  if (!user) return c.json({ code: 'NOT_FOUND', message: 'Usuário não encontrado.', request_id: rid(c) }, 404);
+  return c.json({
+    mfaEnabled: true,
+    hasPending: !!user.pendingMfaSecret,
+    backupCodesRemaining: user.backupCodes.length,
+  });
+});
+
+app.post('/api/auth/mfa/setup', async (c) => {
+  const ctx = requireAuth(c); if (ctx instanceof Response) return ctx;
+  const body = await c.req.json().catch(() => ({}));
+  const current = String(body.currentPassword || '');
+  if (!current) return c.json({ code: 'VALIDATION_ERROR', message: 'Informe sua senha atual.', request_id: rid(c) }, 422);
+  const user = store.getUserById(ctx.userId);
+  if (!user) return c.json({ code: 'NOT_FOUND', message: 'Usuário não encontrado.', request_id: rid(c) }, 404);
+  if (!safeEqual(hashPassword(current), user.passwordHash)) {
+    store.addSecurityEvent({ type: 'auth_failure', severity: 'medium', detail: 'senha incorreta ao iniciar redefinição de 2FA', actor: user.username });
+    return c.json({ code: 'INVALID_CREDENTIALS', message: 'Senha atual incorreta.', request_id: rid(c) }, 401);
+  }
+  const secret = generateTotpSecret(20);
+  const backupCodes = generateBackupCodes(8);
+  user.pendingMfaSecret = secret;
+  user.pendingBackupCodes = backupCodes;
+  const otpauth = buildOtpAuthUri(secret, user.email || user.username, 'SVR Prospect');
+  store.addSecurityEvent({ type: 'mfa_setup_started', severity: 'info', detail: 'redefinição de 2FA iniciada (aguardando confirmação)', actor: user.username });
+  store.addAudit(user.username, 'auth.mfa_setup_start', 'user', 'Início de redefinição 2FA');
+  return c.json({ secret, otpauth, backupCodes });
+});
+
+app.post('/api/auth/mfa/confirm', async (c) => {
+  const ctx = requireAuth(c); if (ctx instanceof Response) return ctx;
+  const body = await c.req.json().catch(() => ({}));
+  const code = String(body.code || '').replace(/\D/g, '').slice(0, 6);
+  if (!code) return c.json({ code: 'VALIDATION_ERROR', message: 'Informe o código de 6 dígitos.', request_id: rid(c) }, 422);
+  const user = store.getUserById(ctx.userId);
+  if (!user) return c.json({ code: 'NOT_FOUND', message: 'Usuário não encontrado.', request_id: rid(c) }, 404);
+  if (!user.pendingMfaSecret) return c.json({ code: 'MFA_NO_PENDING', message: 'Nenhuma redefinição de 2FA pendente. Inicie novamente.', request_id: rid(c) }, 400);
+  if (!verifyTotp(user.pendingMfaSecret, code, 1)) {
+    store.addSecurityEvent({ type: 'mfa_failure', severity: 'medium', detail: 'código inválido ao confirmar novo 2FA', actor: user.username });
+    return c.json({ code: 'MFA_INVALID', message: 'Código inválido. Verifique o autenticador e tente novamente.', request_id: rid(c) }, 401);
+  }
+  user.mfaSecret = user.pendingMfaSecret;
+  user.backupCodes = user.pendingBackupCodes && user.pendingBackupCodes.length ? user.pendingBackupCodes : user.backupCodes;
+  delete user.pendingMfaSecret;
+  delete user.pendingBackupCodes;
+  store.addSecurityEvent({ type: 'mfa_reset', severity: 'info', detail: '2FA redefinido com sucesso', actor: user.username });
+  store.addAudit(user.username, 'auth.mfa_reset', 'user', '2FA redefinido');
+  return c.json({ ok: true });
+});
+
 /* ---------- Dashboard ---------- */
 
 app.get('/api/dashboard', (c) => {
@@ -340,9 +396,16 @@ app.patch('/api/campaigns/:id', async (c) => {
 app.post('/api/campaigns/:id/start', (c) => {
   const ctx = requireAuth(c); if (ctx instanceof Response) return ctx;
   const id = c.req.param('id');
-  const cp = store.updateCampaign(id, { status: 'sent', delivered: (store.campaigns.find(x=>x.id===id)?.delivered || 0) || 24, replies: (store.campaigns.find(x=>x.id===id)?.replies || 0) || 3, rate: (store.campaigns.find(x=>x.id===id)?.rate || 0) || 12 });
+  const existing = store.campaigns.find(x => x.id === id);
+  if (!existing) return c.json({ code: 'NOT_FOUND', message: 'Campanha não encontrada.', request_id: rid(c) }, 404);
+  const ch = (existing.channel || '').toLowerCase();
+  const integ = store.integrations.find(i => (ch.includes('whatsapp') && i.name.toLowerCase().includes('whatsapp')) || (ch.includes('gmail') && i.name.toLowerCase().includes('gmail')) || (ch.includes('instagram') && i.name.toLowerCase().includes('instagram')));
+  if (!integ || integ.status !== 'connected') {
+    return c.json({ code: 'INTEGRATION_REQUIRED', message: `Conecte a integração ${existing.channel} antes de iniciar a campanha.`, request_id: rid(c) }, 409);
+  }
+  const cp = store.updateCampaign(id, { status: 'sent', delivered: existing.delivered || 0, replies: existing.replies || 0, rate: existing.rate });
   if (!cp) return c.json({ code: 'NOT_FOUND', message: 'Campanha não encontrada.', request_id: rid(c) }, 404);
-  store.addSecurityEvent({ type: 'campaign_started', severity: 'info', detail: `Campanha iniciada: ${cp.name}`, actor: eventActor(ctx) });
+  store.addSecurityEvent({ type: 'campaign_started', severity: 'info', detail: `Campanha iniciada: ${cp.name} (canal ${cp.channel})`, actor: eventActor(ctx) });
   store.addAudit(eventActor(ctx), 'campaign.start', id, cp.name);
   return c.json({ item: cp });
 });

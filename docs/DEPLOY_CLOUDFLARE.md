@@ -13,15 +13,15 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-Saída esperada: `https://svr-prospect-api.<seu-subdominio>.workers.dev`
+Saída esperada: `https://svr-prospect.<seu-subdominio>.workers.dev`
 
 ## Verificação
 
 ```bash
-curl https://svr-prospect-api.<seu-subdominio>.workers.dev/health
+curl https://svr-prospect.<seu-subdominio>.workers.dev/health
 # {"ok":true,"service":"svr-prospect-api"}
 
-curl https://svr-prospect-api.<seu-subdominio>.workers.dev/api
+curl https://svr-prospect.<seu-subdominio>.workers.dev/api
 # {"service":"svr-prospect-api","status":"ok","version":"1.0.0","health":"/health"}
 ```
 
@@ -67,7 +67,7 @@ npm run -w @svr/web build
 npx wrangler pages deploy apps/web/dist --project-name svr-prospect
 ```
 
-Env: `VITE_API_URL=https://svr-prospect-api.<seu-subdominio>.workers.dev`
+Env: `VITE_API_URL=https://svr-prospect.<seu-subdominio>.workers.dev`
 
 ## O que está funcional
 

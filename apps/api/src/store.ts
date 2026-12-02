@@ -12,6 +12,8 @@ export interface UserRecord {
   passwordHash: string;
   mfaSecret: string;
   backupCodes: string[];
+  pendingMfaSecret?: string;
+  pendingBackupCodes?: string[];
 }
 
 export interface Company {
@@ -121,24 +123,21 @@ function isoNow() { return new Date().toISOString(); }
 function uid(prefix: string) { return `${prefix}_${randomUUID().slice(0, 8)}`; }
 
 const DEFAULT_COMPANIES: Company[] = [
-  { id: 'c1', name: 'Barbearia Nobre', segment: 'Beleza', city: 'Colombo', state: 'PR', status: 'Sem site', confidence: 94, score: 95, phone: '(41) 99812-3344', hasWhatsapp: true, source: 'CNPJ aberto', createdAt: isoNow() },
-  { id: 'c2', name: 'Studio Forma', segment: 'Academia', city: 'Curitiba', state: 'PR', status: 'Fora do ar', confidence: 88, score: 91, phone: '(41) 99722-1100', hasWhatsapp: true, source: 'OSM', createdAt: isoNow() },
-  { id: 'c3', name: 'Oficina Prime', segment: 'Automotivo', city: 'Colombo', state: 'PR', status: 'Redes sociais', confidence: 81, score: 87, phone: '(41) 99601-7788', hasWhatsapp: true, source: 'CNPJ aberto', createdAt: isoNow() },
-  { id: 'c4', name: 'Padaria Trigo', segment: 'Alimentação', city: 'Curitiba', state: 'PR', status: 'Site ok', confidence: 97, score: 18, phone: '(41) 3333-2200', hasWhatsapp: false, source: 'OSM', createdAt: isoNow() },
-  { id: 'c5', name: 'Clínica Vida', segment: 'Saúde', city: 'Colombo', state: 'PR', status: 'Sem site', confidence: 76, score: 93, phone: '(41) 99550-1234', hasWhatsapp: true, source: 'CNPJ aberto', createdAt: isoNow() },
-  { id: 'c6', name: 'Pet Amigo', segment: 'Pet shop', city: 'Curitiba', state: 'PR', status: 'Desatualizado', confidence: 69, score: 62, phone: '(41) 99444-5678', hasWhatsapp: true, source: 'OSM', createdAt: isoNow() },
-  { id: 'c7', name: 'Auto Center Sul', segment: 'Automotivo', city: 'São José dos Pinhais', state: 'PR', status: 'Fora do ar', confidence: 83, score: 90, phone: '(41) 99333-9012', hasWhatsapp: true, source: 'CNPJ aberto', createdAt: isoNow() },
-  { id: 'c8', name: 'Café Aroma', segment: 'Alimentação', city: 'Colombo', state: 'PR', status: 'Redes sociais', confidence: 72, score: 85, phone: '(41) 99222-3456', hasWhatsapp: true, source: 'OSM', createdAt: isoNow() },
-  { id: 'c9', name: 'Studio Pilates', segment: 'Fitness', city: 'Curitiba', state: 'PR', status: 'Sem site', confidence: 80, score: 89, phone: '(41) 99111-7890', hasWhatsapp: true, source: 'CNPJ aberto', createdAt: isoNow() },
-  { id: 'c10', name: 'Mecânica Rápida', segment: 'Automotivo', city: 'Colombo', state: 'PR', status: 'Fora do ar', confidence: 66, score: 88, phone: '(41) 3344-5566', hasWhatsapp: false, source: 'CNPJ aberto', createdAt: isoNow() },
+  { id: 'c1', name: 'Empresa Exemplo A', segment: 'Beleza', city: 'Colombo', state: 'PR', status: 'Sem site', confidence: 90, score: 92, phone: '(41) 90000-0001', hasWhatsapp: true, source: 'Exemplo', createdAt: isoNow() },
+  { id: 'c2', name: 'Empresa Exemplo B', segment: 'Alimentação', city: 'Curitiba', state: 'PR', status: 'Fora do ar', confidence: 85, score: 88, phone: '(41) 90000-0002', hasWhatsapp: true, source: 'Exemplo', createdAt: isoNow() },
+  { id: 'c3', name: 'Empresa Exemplo C', segment: 'Automotivo', city: 'Colombo', state: 'PR', status: 'Redes sociais', confidence: 78, score: 74, phone: '(41) 90000-0003', hasWhatsapp: false, source: 'Exemplo', createdAt: isoNow() },
 ];
 
 const DEFAULT_KANBAN: KanbanColumn[] = [
-  { id: 'discovered', label: 'Descobertos', color: '#71717a', items: [{ id: 'k1', companyId: 'c1', name: 'Barbearia Nobre', score: 95, segment: 'Beleza' }, { id: 'k2', companyId: 'c5', name: 'Clínica Vida', score: 93, segment: 'Saúde' }, { id: 'k3', companyId: 'c6', name: 'Pet Amigo', score: 62, segment: 'Pet shop' }] },
-  { id: 'contacted', label: 'Contatados', color: '#60a5fa', items: [{ id: 'k4', companyId: 'c2', name: 'Studio Forma', score: 91, segment: 'Academia' }, { id: 'k5', companyId: 'c8', name: 'Café Aroma', score: 85, segment: 'Alimentação' }] },
-  { id: 'interested', label: 'Interessados', color: '#fbbf24', items: [{ id: 'k6', companyId: 'c3', name: 'Oficina Prime', score: 87, segment: 'Automotivo' }, { id: 'k7', companyId: 'c9', name: 'Studio Pilates', score: 89, segment: 'Fitness' }] },
-  { id: 'proposal', label: 'Propostas', color: '#fb923c', items: [{ id: 'k8', companyId: 'c7', name: 'Auto Center Sul', score: 90, segment: 'Automotivo' }] },
-  { id: 'closed', label: 'Fechados', color: '#22C55E', items: [{ id: 'k9', companyId: 'c4', name: 'Padaria Trigo', score: 18, segment: 'Alimentação' }] },
+  { id: 'discovered', label: 'Descobertos', color: '#71717a', items: [
+    { id: 'k1', companyId: 'c1', name: 'Empresa Exemplo A', score: 92, segment: 'Beleza' },
+    { id: 'k2', companyId: 'c2', name: 'Empresa Exemplo B', score: 88, segment: 'Alimentação' },
+    { id: 'k3', companyId: 'c3', name: 'Empresa Exemplo C', score: 74, segment: 'Automotivo' },
+  ] },
+  { id: 'contacted', label: 'Contatados', color: '#60a5fa', items: [] },
+  { id: 'interested', label: 'Interessados', color: '#fbbf24', items: [] },
+  { id: 'proposal', label: 'Propostas', color: '#fb923c', items: [] },
+  { id: 'closed', label: 'Fechados', color: '#22C55E', items: [] },
 ];
 
 function clone<T>(v: T): T { return JSON.parse(JSON.stringify(v)); }
@@ -147,39 +146,13 @@ class Store {
   users: UserRecord[] = [];
   companies: Company[] = clone(DEFAULT_COMPANIES);
   kanban: KanbanColumn[] = clone(DEFAULT_KANBAN);
-  campaigns: Campaign[] = [
-    { id: 'cp1', name: 'Colombo · Barbearias', channel: 'WhatsApp', status: 'sent', delivered: 42, replies: 9, rate: 21, createdAt: isoNow() },
-    { id: 'cp2', name: 'Curitiba · Academias', channel: 'Gmail', status: 'queued', delivered: 0, replies: 0, rate: null, createdAt: isoNow() },
-    { id: 'cp3', name: 'Automotivo · Sul', channel: 'Instagram', status: 'review', delivered: 0, replies: 0, rate: null, createdAt: isoNow() },
-  ];
-  conversations: Conversation[] = [
-    { id: 'cv1', companyId: 'c1', name: 'Barbearia Nobre', channel: 'WhatsApp', preview: 'Podemos ver a demonstração?', unread: true, stage: 'Interessado', updatedAt: isoNow(), messages: [
-      { id: 'm1', from: 'them', text: 'Oi! Vi que vocês não têm site. Podemos ver a demonstração?', at: '14:22' },
-      { id: 'm2', from: 'us', text: 'Claro! Segue o link privado, sem compromisso.', at: '14:24' },
-      { id: 'm3', from: 'them', text: 'Gostei muito do layout. Quanto fica pra colocar no ar?', at: '14:31' },
-    ]},
-    { id: 'cv2', companyId: 'c2', name: 'Studio Forma', channel: 'Gmail', preview: 'Quanto custa o site?', unread: true, stage: 'Contatado', updatedAt: isoNow(), messages: [
-      { id: 'm4', from: 'them', text: 'Quanto custa o site?', at: '13:10' },
-    ]},
-    { id: 'cv3', companyId: 'c3', name: 'Oficina Prime', channel: 'WhatsApp', preview: 'Manda mais exemplos', unread: true, stage: 'Interessado', updatedAt: isoNow(), messages: [
-      { id: 'm5', from: 'them', text: 'Manda mais exemplos', at: '12:40' },
-    ]},
-    { id: 'cv4', companyId: 'c4', name: 'Padaria Trigo', channel: 'WhatsApp', preview: 'Já temos site, obrigado.', unread: false, stage: 'Fechado', updatedAt: isoNow(), messages: [
-      { id: 'm6', from: 'them', text: 'Já temos site, obrigado.', at: '11:02' },
-    ]},
-  ];
-  securityEvents: SecurityEvent[] = [
-    { id: 'se_1', type: 'login_success', severity: 'info', detail: 'MFA validado · sessão iniciada', actor: 'marcos', at: '2026-12-01T10:00:00.000Z' },
-    { id: 'se_2', type: 'auth_failure', severity: 'medium', detail: 'senha incorreta · 3 tentativas', actor: 'desconhecido', at: '2026-12-01T09:30:00.000Z' },
-    { id: 'se_3', type: 'rls_denied', severity: 'medium', detail: 'acesso cross-org bloqueado', actor: 'sistema', at: '2026-12-01T09:00:00.000Z' },
-    { id: 'se_4', type: 'session_revoked', severity: 'info', detail: 'dispositivo removido', actor: 'marcos', at: '2026-12-01T08:00:00.000Z' },
-    { id: 'se_5', type: 'permission_change', severity: 'medium', detail: 'role: viewer → operator', actor: 'admin', at: '2026-12-01T07:00:00.000Z' },
-    { id: 'se_6', type: 'webhook_replay_blocked', severity: 'info', detail: 'evento duplicado descartado', actor: 'sistema', at: '2026-12-01T05:00:00.000Z' },
-  ];
+  campaigns: Campaign[] = [];
+  conversations: Conversation[] = [];
+  securityEvents: SecurityEvent[] = [];
   automations: Automation[] = [
-    { id: 'a1', name: 'Prospecção diária', status: 'active', lastRun: 'há 4h', runsToday: 18, successRate: 94 },
-    { id: 'a2', name: 'Reavaliação semanal', status: 'paused', lastRun: 'há 2 dias', runsToday: 0, successRate: 88 },
-    { id: 'a3', name: 'Follow-up interessado', status: 'active', lastRun: 'há 1h', runsToday: 6, successRate: 100 },
+    { id: 'a1', name: 'Prospecção diária', status: 'paused', lastRun: 'nunca', runsToday: 0, successRate: 0 },
+    { id: 'a2', name: 'Reavaliação semanal', status: 'paused', lastRun: 'nunca', runsToday: 0, successRate: 0 },
+    { id: 'a3', name: 'Follow-up interessado', status: 'paused', lastRun: 'nunca', runsToday: 0, successRate: 0 },
   ];
   integrations: Integration[] = [
     { id: 'i1', name: 'WhatsApp Business', status: 'pending', detail: 'Aguardando configuração — conecte via Meta Business (OAuth oficial)' },
