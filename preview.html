@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
@@ -278,6 +278,7 @@ tbody tr:hover td{background:#181820}
       <a data-v="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>Segurança</a>
       <a data-v="integrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 12h8M4 8h4v8H4zM16 8h4v8h-4z"/></svg>Integrações</a>
       <a data-v="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Faturamento</a>
+      <a data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1.7 1.7 0 001.8.3h.1A1.7 1.7 0 009 3.1V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8v.1a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Configurações</a>
     </nav>
     <div class="side-foot">
       <div class="status"><span class="led"></span> Worker online</div>
@@ -296,7 +297,7 @@ tbody tr:hover td{background:#181820}
         <div class="chip"><span class="led"></span>Online</div>
         <div class="icon-btn" onclick="toast('Nenhuma notificação crítica')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><span class="ding"></span></div>
         <button class="btn ghost" onclick="openModal('searchModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
-        <button class="btn" onclick="toast('Campanha criada em rascunho')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>Nova campanha</button>
+        <button class="btn" onclick="createCampaignQuick()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>Nova campanha</button>
       </div>
     </div>
 
@@ -305,10 +306,10 @@ tbody tr:hover td{background:#181820}
       <section class="views on" id="v-overview">
         <div class="page-head"><div><h1>Visão geral</h1><p>Painel operacional da SVR Prospect</p></div></div>
         <div class="grid4">
-          <div class="card"><div class="k"><span class="dot"></span>Empresas</div><div class="v" id="kCompanies">1.284</div><div class="delta up">▲ 8,2% vs mês anterior</div><div class="spark" data-h="30,40,35,50,45,60,55,70,65,80,75,88"></div></div>
-          <div class="card"><div class="k" style="color:var(--orange2)">Sem site</div><div class="v" style="color:var(--orange2)" id="kNoSite">486</div><div class="delta up">▲ 11,4% vs mês anterior</div><div class="spark" data-h="50,55,48,62,60,70,66,75,72,85,80,92"></div></div>
-          <div class="card"><div class="k" style="color:#4ade80">Interessados</div><div class="v" id="kInterested">32</div><div class="delta up">▲ 4 novos esta semana</div><div class="spark" data-h="10,20,18,30,28,40,36,48,44,55,52,62"></div></div>
-          <div class="card"><div class="k" style="color:#60a5fa">Pipeline</div><div class="v" id="kPipeline">R$ 24,5k</div><div class="delta up">▲ 6 propostas ativas</div><div class="spark" data-h="20,30,45,40,55,60,58,72,68,90,85,98"></div></div>
+          <div class="card"><div class="k"><span class="dot"></span>Empresas</div><div class="v" id="kCompanies">1.284</div><div class="delta up">total no CRM</div><div class="spark" data-h="30,40,35,50,45,60,55,70,65,80,75,88"></div></div>
+          <div class="card"><div class="k" style="color:var(--orange2)">Sem site</div><div class="v" style="color:var(--orange2)" id="kNoSite">486</div><div class="delta up">sem presença web verificada</div><div class="spark" data-h="50,55,48,62,60,70,66,75,72,85,80,92"></div></div>
+          <div class="card"><div class="k" style="color:#4ade80">Interessados</div><div class="v" id="kInterested">32</div><div class="delta up">no funil atual</div><div class="spark" data-h="10,20,18,30,28,40,36,48,44,55,52,62"></div></div>
+          <div class="card"><div class="k" style="color:#60a5fa">Pipeline</div><div class="v" id="kPipeline">R$ 24,5k</div><div class="delta up">estimativa por propostas</div><div class="spark" data-h="20,30,45,40,55,60,58,72,68,90,85,98"></div></div>
         </div>
         <div class="grid32">
           <div class="panel"><div class="ph"><b>Oportunidades por período</b><div class="r"><div class="seg"><span class="on">12m</span><span>6m</span><span>30d</span></div></div></div><div class="chart" id="bigchart"></div></div>
@@ -322,7 +323,7 @@ tbody tr:hover td{background:#181820}
 
       <!-- COMPANIES -->
       <section class="views" id="v-companies">
-        <div class="page-head"><div><h1>Empresas</h1><p id="companiesSub">Leads qualificados para prospecção</p></div><div class="actions"><button class="btn ghost sm" onclick="exportCompanies()">Exportar</button><button class="btn sm" onclick="openModal('searchModal')">Nova pesquisa</button></div></div>
+        <div class="page-head"><div><h1>Empresas</h1><p id="companiesSub">Leads qualificados para prospecção</p></div><div class="actions"><button class="btn ghost sm" onclick="exportCompanies()">Exportar</button><button class="btn ghost sm" onclick="openAddCompany()">+ Empresa</button><button class="btn sm" onclick="openModal('searchModal')">Nova pesquisa</button></div></div>
         <div class="grid4">
           <div class="card"><div class="k">Total</div><div class="v" id="cTotal">1.284</div></div>
           <div class="card"><div class="k" style="color:var(--orange2)">Sem site</div><div class="v" style="color:var(--orange2)" id="cNoSite">486</div></div>
@@ -342,7 +343,7 @@ tbody tr:hover td{background:#181820}
 
       <!-- CAMPAIGNS -->
       <section class="views" id="v-campaigns">
-        <div class="page-head"><div><h1>Campanhas</h1><p>Somente contatos elegíveis e autorizados · idempotência ativa</p></div><div class="actions"><button class="btn sm" onclick="toast('Campanha criada em rascunho')">+ Nova</button></div></div>
+        <div class="page-head"><div><h1>Campanhas</h1><p>Somente contatos elegíveis e autorizados · idempotência ativa</p></div><div class="actions"><button class="btn sm" onclick="createCampaignQuick()">+ Nova</button></div></div>
         <div class="grid4">
           <div class="card"><div class="k">Rascunhos</div><div class="v">7</div></div>
           <div class="card"><div class="k" style="color:#60a5fa">Na fila</div><div class="v">2</div></div>
@@ -371,10 +372,10 @@ tbody tr:hover td{background:#181820}
       <section class="views" id="v-automations">
         <div class="page-head"><div><h1>Automações</h1><p>Construtor visual · validação de grafo · execução idempotente</p></div><div class="actions"><button class="btn ghost sm" onclick="toast('Simulação rodou em dry-run')">▶ Simular</button><button class="btn sm" onclick="toast('Novo fluxo em rascunho')">+ Fluxo</button></div></div>
         <div class="grid4">
-          <div class="card"><div class="k"><span class="dot"></span>Fluxos ativos</div><div class="v">3</div><div class="delta up">2 pausados</div></div>
-          <div class="card"><div class="k" style="color:#4ade80">Runs hoje</div><div class="v">18</div><div class="delta up">94% sucesso</div></div>
-          <div class="card"><div class="k" style="color:var(--amber)">Aguardando</div><div class="v">1</div><div class="delta down">ação crítica pendente</div></div>
-          <div class="card"><div class="k" style="color:#f87171">Falhas 24h</div><div class="v" style="color:#f87171">2</div><div class="delta down">retry automático</div></div>
+          <div class="card"><div class="k"><span class="dot"></span>Fluxos ativos</div><div class="v" id="auActive">0</div><div class="delta up" id="auPaused">0 pausados</div></div>
+          <div class="card"><div class="k" style="color:#4ade80">Runs hoje</div><div class="v" id="auRuns">0</div><div class="delta up" id="auRate">0% sucesso</div></div>
+          <div class="card"><div class="k" style="color:var(--amber)">Em revisão</div><div class="v" id="auReview">0</div><div class="delta down">campanhas aguardando</div></div>
+          <div class="card"><div class="k" style="color:#f87171">Falhas 24h</div><div class="v" style="color:#f87171" id="auFails">0</div><div class="delta down">eventos críticos</div></div>
         </div>
         <div class="grid32">
           <div class="panel"><div class="ph"><b>Prospecção diária</b><span class="tag g" style="margin-left:10px">v3 · ativo</span><span class="r">última run há 4h</span></div>
@@ -401,16 +402,17 @@ tbody tr:hover td{background:#181820}
             </div>
           </div>
         </div>
+        <div class="panel"><div class="ph"><b>Fluxos configurados</b><span class="r">clique para ativar/pausar</span></div><div style="padding:12px 18px" id="automationsList"></div></div>
       </section>
 
       <!-- ANALYTICS -->
       <section class="views" id="v-analytics">
         <div class="page-head"><div><h1>Analytics</h1><p>Encontrados → elegíveis → entregues → respostas → vendas</p></div></div>
         <div class="grid4">
-          <div class="card"><div class="k">Encontrados</div><div class="v">1.284</div></div>
-          <div class="card"><div class="k">Elegíveis</div><div class="v">660</div></div>
-          <div class="card"><div class="k" style="color:var(--green)">Vendas</div><div class="v" style="color:var(--green)">13</div></div>
-          <div class="card"><div class="k">CAC</div><div class="v">R$ 42</div></div>
+          <div class="card"><div class="k">Encontrados</div><div class="v" id="anFound">0</div></div>
+          <div class="card"><div class="k">Elegíveis</div><div class="v" id="anEligible">0</div></div>
+          <div class="card"><div class="k" style="color:var(--green)">Fechados</div><div class="v" style="color:var(--green)" id="anClosed">0</div></div>
+          <div class="card"><div class="k">Resposta</div><div class="v" id="anReply">0%</div></div>
         </div>
         <div class="panel"><div class="ph"><b>Projeção financeira</b><span class="r">hipotética · não é resultado real</span></div>
           <div style="padding:20px 18px;font-size:13px;line-height:2;color:var(--gray)">
@@ -429,16 +431,16 @@ tbody tr:hover td{background:#181820}
           <div class="panel"><div class="ph"><b>Postura de segurança</b><span class="r">categorias ASVS</span></div><div style="padding:18px" id="asvsGrid"></div></div>
           <div class="panel" style="border-color:rgba(239,68,68,.3)"><div class="ph"><b style="color:#f87171">Modo emergência</b><span class="tag r" style="margin-left:auto">kill-switch</span></div>
             <div style="padding:18px">
-              <p style="color:var(--gray);font-size:12.5px;line-height:1.7;margin-bottom:14px">Pausa campanhas e workers, revoga sessões e tokens, bloqueia novos envios. Auditado.</p>
+              <p style="color:var(--gray);font-size:12.5px;line-height:1.7;margin-bottom:14px">Pausa campanhas, invalida sessões anteriores e registra auditoria. Use apenas em emergência.</p>
               <button class="btn danger" style="width:100%;justify-content:center" onclick="openModal('killModal')">Acionar kill-switch</button>
             </div>
           </div>
         </div>
         <div class="grid4">
-          <div class="card"><div class="k">Sessões ativas</div><div class="v">4</div><div class="delta up">todas com MFA</div></div>
-          <div class="card"><div class="k">Logins 24h</div><div class="v">12</div><div class="delta up">3 dispositivos</div></div>
-          <div class="card"><div class="k" style="color:#f87171">Falhas auth</div><div class="v" style="color:#f87171">2</div><div class="delta down">rate-limit ativo</div></div>
-          <div class="card"><div class="k" style="color:var(--amber)">Bloqueios RLS</div><div class="v" style="color:var(--amber)">7</div><div class="delta up">isolamento ok</div></div>
+          <div class="card"><div class="k">Sessões ativas</div><div class="v" id="secSessions">1</div><div class="delta up">MFA obrigatório</div></div>
+          <div class="card"><div class="k">Logins 24h</div><div class="v" id="secLogins">0</div><div class="delta up">eventos registrados</div></div>
+          <div class="card"><div class="k" style="color:#f87171">Falhas auth</div><div class="v" style="color:#f87171" id="secFails">0</div><div class="delta down">monitorado</div></div>
+          <div class="card"><div class="k" style="color:var(--amber)">Eventos críticos</div><div class="v" style="color:var(--amber)" id="secCrit">0</div><div class="delta up">auditoria ativa</div></div>
         </div>
         <div class="panel"><div class="ph"><b>Eventos de segurança</b><div class="r"><div class="seg"><span class="on">24h</span><span>7d</span><span>30d</span></div></div></div>
           <div class="tbl-wrap"><table><thead><tr><th>Tipo</th><th>Severidade</th><th>Detalhe</th><th>Ator</th><th>Quando</th></tr></thead><tbody id="securityTable"></tbody></table></div>
@@ -469,6 +471,39 @@ tbody tr:hover td{background:#181820}
           </tbody></table></div>
         </div>
       </section>
+
+      <!-- SETTINGS -->
+      <section class="views" id="v-settings">
+        <div class="page-head"><div><h1>Configurações</h1><p>Perfil, segurança da conta e preferências</p></div></div>
+        <div class="grid2">
+          <div class="panel"><div class="ph"><b>Perfil</b><span class="r">sessão atual</span></div>
+            <div style="padding:18px">
+              <div class="kv"><span class="kk">Nome</span><span class="vv" id="setName">-</span></div>
+              <div class="kv"><span class="kk">Usuário</span><span class="vv" id="setUser">-</span></div>
+              <div class="kv"><span class="kk">E-mail</span><span class="vv" id="setEmail">-</span></div>
+              <div class="kv"><span class="kk">Papel</span><span class="vv" id="setRole">-</span></div>
+              <div class="kv"><span class="kk">Organização</span><span class="vv">SVR Agência</span></div>
+              <div class="kv"><span class="kk">MFA</span><span class="vv"><span class="tag g">ativo</span></span></div>
+            </div>
+          </div>
+          <div class="panel"><div class="ph"><b>Alterar senha</b><span class="r">mínimo 8 caracteres</span></div>
+            <div style="padding:18px">
+              <div class="field"><label>Senha atual</label><input id="setCurPass" type="password" autocomplete="current-password"/></div>
+              <div class="field"><label>Nova senha</label><input id="setNewPass" type="password" autocomplete="new-password"/></div>
+              <div class="field"><label>Confirmar nova senha</label><input id="setNewPass2" type="password" autocomplete="new-password"/></div>
+              <button class="btn" id="btnChangePass" onclick="changePassword()">Alterar senha</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel"><div class="ph"><b>Sessão & dados</b></div>
+          <div style="padding:18px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn ghost" onclick="refreshData().then(()=>toast('Dados atualizados'))">Recarregar dados</button>
+            <button class="btn ghost" onclick="localStorage.removeItem('svr_state_v2');toast('Cache local limpo');">Limpar cache local</button>
+            <button class="btn danger" onclick="doLogout()">Encerrar sessão</button>
+          </div>
+          <div style="padding:0 18px 18px;color:var(--gray2);font-size:12px">Estado do servidor é a fonte de verdade. O cache local acelera a abertura, mas não substitui o backend.</div>
+        </div>
+      </section>
     </div>
   </div>
 </div>
@@ -496,8 +531,9 @@ tbody tr:hover td{background:#181820}
     <div class="kv"><span class="kk">WhatsApp</span><span class="vv" id="dWa"><span class="tag g">válido</span></span></div>
   </div>
   <div class="drawer-f">
-    <button class="btn ghost" style="flex:1" onclick="toast('Lead arquivado');closeDrawer()">Arquivar</button>
-    <button class="btn" style="flex:1" onclick="toast('Lead movido para Contatados');closeDrawer()">Criar abordagem</button>
+    <button class="btn ghost" onclick="archiveLead()">Remover</button>
+    <button class="btn ghost" onclick="editLead()">Editar</button>
+    <button class="btn" style="flex:1" onclick="approachLead()">Criar abordagem</button>
   </div>
 </div>
 
@@ -511,12 +547,31 @@ tbody tr:hover td{background:#181820}
     <div class="field"><label>Filtro</label><input id="sFilter" value="Sem site" /></div>
     <div class="kbd-hint">A pesquisa cria um job e registra no histórico.</div>
   </div>
-  <div class="mf"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" onclick="runSearch()">Criar pesquisa</button></div>
+  <div class="mf"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" id="btnRunSearch" onclick="runSearch()">Criar pesquisa</button></div>
+</div>
+<div class="modal" id="companyModal">
+  <div class="mh"><b id="companyModalTitle">Adicionar empresa</b><div class="icon-btn" style="margin-left:auto" onclick="closeModal()">✕</div></div>
+  <div class="mb">
+    <div class="field"><label>Nome *</label><input id="acName" placeholder="Nome da empresa"/></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="field"><label>Segmento</label><input id="acSegment" placeholder="Ex: Barbearia"/></div>
+      <div class="field"><label>Cidade</label><input id="acCity" placeholder="Colombo"/></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="field"><label>Status</label><select id="acStatus" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:#fff;font-size:13.5px;font-family:inherit"><option>Sem site</option><option>Fora do ar</option><option>Redes sociais</option><option>Desatualizado</option><option>Site ok</option></select></div>
+      <div class="field"><label>Score (0-100)</label><input id="acScore" type="number" min="0" max="100" value="50"/></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end">
+      <div class="field"><label>Telefone</label><input id="acPhone" placeholder="(41) 9...."/></div>
+      <div class="field"><label style="display:flex;gap:8px;align-items:center"><input id="acWa" type="checkbox" style="width:auto"/> WhatsApp</label></div>
+    </div>
+  </div>
+  <div class="mf"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" id="companyModalSubmit" onclick="addCompany()">Adicionar</button></div>
 </div>
 <div class="modal" id="killModal">
   <div class="mh"><b style="color:#f87171">Confirmar kill-switch</b><div class="icon-btn" style="margin-left:auto" onclick="closeModal()">✕</div></div>
   <div class="mb">
-    <p style="color:var(--gray);font-size:13px;line-height:1.7">Isso pausa campanhas e workers, revoga sessões ativas e bloqueia novos envios. A ação será auditada.</p>
+    <p style="color:var(--gray);font-size:13px;line-height:1.7">Isso pausa campanhas ativas/em fila, invalida sessões anteriores e registra auditoria. Você precisará fazer login novamente.</p>
     <div class="field" style="margin-top:14px"><label>Digite CONFIRMAR para prosseguir</label><input id="killConfirm" placeholder="CONFIRMAR"/></div>
   </div>
   <div class="mf"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn danger" onclick="confirmKill()">Acionar</button></div>
@@ -533,6 +588,34 @@ let mfaChallenge = '';
 let activeConv = 0;
 let companies = [];
 let conversations = [];
+let campaigns = [];
+let kanbanCols = [];
+let securityEvents = [];
+let integrations = [];
+let automations = [];
+
+/* ========== Persistence (cache) ========== */
+const SK = 'svr_state_v2';
+function saveState(){
+  try { localStorage.setItem(SK, JSON.stringify({companies, conversations, campaigns, kanbanCols, securityEvents, integrations, automations, activeConv})); } catch {}
+}
+function loadState(){
+  try {
+    const s = JSON.parse(localStorage.getItem(SK)||'null');
+    if (s && typeof s === 'object') {
+      companies = Array.isArray(s.companies) ? s.companies : companies;
+      conversations = Array.isArray(s.conversations) ? s.conversations : conversations;
+      campaigns = Array.isArray(s.campaigns) ? s.campaigns : campaigns;
+      kanbanCols = Array.isArray(s.kanbanCols) ? s.kanbanCols : kanbanCols;
+      securityEvents = Array.isArray(s.securityEvents) ? s.securityEvents : securityEvents;
+      integrations = Array.isArray(s.integrations) ? s.integrations : integrations;
+      automations = Array.isArray(s.automations) ? s.automations : automations;
+      activeConv = typeof s.activeConv === 'number' ? s.activeConv : 0;
+      return true;
+    }
+  } catch {}
+  return false;
+}
 
 /* ========== Helpers ========== */
 const $ = (s) => document.querySelector(s);
@@ -556,13 +639,26 @@ async function api(path, opts = {}){
   if (sessionToken) headers['Authorization'] = 'Bearer ' + sessionToken;
   const res = await fetch(API + path, { ...opts, headers });
   const text = await res.text();
-  let data = {}; try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text }; }
-  if (res.status === 401 && !path.startsWith('/api/auth/')) { forceLogout('Sessão expirada. Faça login novamente.'); throw Object.assign(new Error('unauthorized'), {status:401,data}); }
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text }; }
+  if (res.status === 401 && !path.startsWith('/api/auth/')) {
+    forceLogout('Sessão expirada. Faça login novamente.');
+    throw Object.assign(new Error('unauthorized'), {status:401,data});
+  }
   if (!res.ok) throw Object.assign(new Error(data.message || 'Erro na requisição'), { status: res.status, data });
   return data;
 }
 
 /* ========== Auth ========== */
+function renderProfile(user){
+  const u = user || sessionUser; if(!u) return;
+  const set = (id,v)=>{ const el=$(id); if(el) el.textContent=v; };
+  set('#setName', u.name || '-');
+  set('#setUser', u.username || u.email || '-');
+  set('#setEmail', u.email || '-');
+  const role = (u.role||'').replace('_',' ');
+  set('#setRole', role ? role.charAt(0).toUpperCase()+role.slice(1) : '-');
+}
 function showApp(user){
   sessionUser = user;
   $('#login').classList.add('hide');
@@ -571,6 +667,7 @@ function showApp(user){
   $('#userName').textContent = name;
   $('#userRole').textContent = role ? role.charAt(0).toUpperCase() + role.slice(1) + ' · SVR Agência' : 'SVR Agência';
   $('#userAv').textContent = name.split(/\s+/).map(p => p[0]).slice(0,2).join('').toUpperCase();
+  renderProfile(user);
   loadData();
 }
 function showLogin(){ $('#login').classList.remove('hide'); $('#stepCreds').style.display=''; $('#stepMfa').style.display='none'; showErr(''); }
@@ -611,7 +708,10 @@ async function doVerifyMfa(){
 }
 
 function backToCreds(){ mfaChallenge=''; $('#stepMfa').style.display='none'; $('#stepCreds').style.display=''; showErr(''); }
-async function doLogout(){ try{ await api('/api/auth/logout',{method:'POST'}); }catch{} sessionToken=''; sessionUser=null; localStorage.removeItem('svr_token'); $('#userMenu').classList.remove('on'); showLogin(); toast('Sessão encerrada'); }
+async function doLogout(){
+  try{ await api('/api/auth/logout',{method:'POST'}); }catch{}
+  sessionToken=''; sessionUser=null; localStorage.removeItem('svr_token'); $('#userMenu').classList.remove('on'); showLogin(); toast('Sessão encerrada');
+}
 function toggleUserMenu(){ $('#userMenu').classList.toggle('on'); }
 function togglePassword(){ const i=$('#loginPass'); const show=i.type==='password'; i.type=show?'text':'password'; $('#togglePass').textContent=show?'ocultar':'mostrar'; }
 document.addEventListener('click', (e) => { if (!e.target.closest('.user-menu')) $('#userMenu').classList.remove('on'); });
@@ -631,197 +731,380 @@ document.addEventListener('keydown', (e) => {
   if (e.key==='Escape') { closeModal(); closeDrawer(); closeSide(); }
 });
 
-/* ========== Navigation ========== */
-$$('#nav a').forEach(a => {
-  a.addEventListener('click', () => {
-    $$('#nav a').forEach(x => x.classList.remove('on')); a.classList.add('on');
-    $$('.views').forEach(v => v.classList.remove('on'));
-    const t = document.getElementById('v-' + a.dataset.v); if (t) t.classList.add('on');
-    document.querySelector('.content').scrollTop = 0; closeSide();
-  });
-});
+/* ========== Navigation + hash routing ========== */
+function goTab(v, push=true){
+  $$('#nav a').forEach(x => x.classList.toggle('on', x.dataset.v===v));
+  $$('.views').forEach(vw => vw.classList.toggle('on', vw.id==='v-'+v));
+  document.querySelector('.content').scrollTop = 0; closeSide();
+  if (push) location.hash = '#' + v;
+}
+$$('#nav a').forEach(a => a.addEventListener('click', () => goTab(a.dataset.v)));
+window.addEventListener('hashchange', () => { const v=(location.hash||'').replace('#',''); if (v && document.getElementById('v-'+v)) goTab(v,false); });
 function openSide(){ $('#side').classList.add('open'); $('#sideOverlay').classList.add('on'); }
 function closeSide(){ $('#side').classList.remove('open'); $('#sideOverlay').classList.remove('on'); }
 
-/* ========== Data & rendering ========== */
-const defaultCompanies = [
-  ['Barbearia Nobre','Beleza','Colombo','Sem site','94','95','h','CNPJ aberto','(41) 9xxxx-xxxx',true],
-  ['Studio Forma','Academia','Curitiba','Fora do ar','88','91','h','OSM','(41) 9xxxx-xxxx',true],
-  ['Oficina Prime','Automotivo','Colombo','Redes sociais','81','87','m','CNPJ aberto','(41) 9xxxx-xxxx',true],
-  ['Padaria Trigo','Alimentação','Curitiba','Site ok','97','18','l','OSM','(41) 9xxxx-xxxx',false],
-  ['Clínica Vida','Saúde','Colombo','Sem site','76','93','h','CNPJ aberto','(41) 9xxxx-xxxx',true],
-  ['Pet Amigo','Pet shop','Curitiba','Desatualizado','69','62','m','OSM','(41) 9xxxx-xxxx',true],
-  ['Auto Center Sul','Automotivo','São José dos Pinhais','Fora do ar','83','90','h','CNPJ aberto','(41) 9xxxx-xxxx',true],
-  ['Café Aroma','Alimentação','Colombo','Redes sociais','72','85','m','OSM','(41) 9xxxx-xxxx',true],
-  ['Studio Pilates','Fitness','Curitiba','Sem site','80','89','m','CNPJ aberto','(41) 9xxxx-xxxx',true],
-  ['Mecânica Rápida','Automotivo','Colombo','Fora do ar','66','88','m','CNPJ aberto','(41) 9xxxx-xxxx',false],
-];
-const stMap = {'Sem site':'o','Fora do ar':'o','Redes sociais':'b','Site ok':'g','Desatualizado':'a'};
-function normalizeCompanies(items){
-  if (!items || !items.length) return defaultCompanies;
-  return items.map(c => [c.name,c.segment,c.city,c.status,String(c.confidence??94),String(c.score??50),(c.score>=90?'h':c.score>=70?'m':'l'),c.source||'—',c.phone||'—',!!c.hasWhatsapp]);
+
+/* ========== Data normalization ========== */
+function scoreBucket(score){ const s=Number(score||0); return s>=90?'h':s>=70?'m':'l'; }
+function normalizeCompany(c){
+  if (!c) return null;
+  if (Array.isArray(c)) {
+    return { id: c[10] || ('c_' + Math.random().toString(36).slice(2,9)), name:c[0], segment:c[1], city:c[2], state:'PR', status:c[3], confidence:Number(c[4]||0), score:Number(c[5]||0), bucket:c[6]||scoreBucket(c[5]), source:c[7]||'-', phone:c[8]||'-', hasWhatsapp:!!c[9] };
+  }
+  return {
+    id: c.id || ('c_' + Math.random().toString(36).slice(2,9)),
+    name: c.name || 'Empresa',
+    segment: c.segment || '-',
+    city: c.city || '-',
+    state: c.state || 'PR',
+    status: c.status || 'Sem site',
+    confidence: Number(c.confidence ?? 0),
+    score: Number(c.score ?? 0),
+    bucket: scoreBucket(c.score),
+    source: c.source || '-',
+    phone: c.phone || '-',
+    hasWhatsapp: !!c.hasWhatsapp,
+  };
+}
+function normalizeCompanies(items){ return (Array.isArray(items)?items:[]).map(normalizeCompany).filter(Boolean); }
+
+function normalizeKanban(cols){
+  if (!Array.isArray(cols)) return [];
+  return cols.map(col => ({
+    id: col.id || col.stage || col.label,
+    label: col.label || col.id,
+    color: col.color || '#71717a',
+    items: (col.items||[]).map(it => ({ id: it.id || ('k_'+Math.random().toString(36).slice(2,9)), companyId: it.companyId || it.id, name: it.name, score: Number(it.score||0), segment: it.segment || '-' }))
+  }));
+}
+function normalizeConversations(items){
+  if (!Array.isArray(items)) return [];
+  return items.map(c => ({
+    id: c.id || ('cv_'+Math.random().toString(36).slice(2,9)),
+    companyId: c.companyId,
+    name: c.name,
+    channel: c.channel || 'WhatsApp',
+    preview: c.preview || '',
+    unread: !!c.unread,
+    stage: c.stage || 'Lead',
+    messages: Array.isArray(c.messages) ? c.messages.map(m=>({id:m.id, from:m.from, text:m.text, at:m.at})) : [],
+  }));
 }
 
+const ST_MAP = {'Sem site':'o','Fora do ar':'o','Redes sociais':'b','Site ok':'g','Desatualizado':'a'};
+
+/* ========== Rendering ========== */
 function renderCompanies(list){
-  const tb = $('#companiesBody'); tb.innerHTML='';
-  if (!list.length){ tb.innerHTML='<tr><td colspan="6" class="empty">Nenhuma empresa encontrada.</td></tr>'; return; }
-  list.forEach(c => {
+  const tb = $('#companiesBody'); if(!tb) return;
+  tb.innerHTML='';
+  const arr = list || companies;
+  if (!arr.length){ tb.innerHTML='<tr><td colspan="6" class="empty">Nenhuma empresa encontrada. <button class="btn ghost sm" style="margin-left:8px" onclick="openAddCompany()">Adicionar</button></td></tr>'; return; }
+  arr.forEach(c => {
     const tr = document.createElement('tr');
     tr.onclick = () => openDrawer(c);
-    tr.innerHTML = `<td><div class="co"><div class="cav">${c[0].slice(0,2).toUpperCase()}</div><div><b>${c[0]}</b><small>${c[1]}</small></div></div></td><td>${c[1]}</td><td>${c[2]}</td><td><span class="tag ${stMap[c[3]]||'n'}">${c[3]}</span></td><td><div class="conf"><div class="b"><i style="width:${c[4]}%"></i></div><small>${c[4]}%</small></div></td><td class="score ${c[6]}">${c[5]}</td>`;
+    tr.innerHTML = `<td><div class="co"><div class="cav">${c.name.slice(0,2).toUpperCase()}</div><div><b>${esc(c.name)}</b><small>${esc(c.segment)}</small></div></div></td><td>${esc(c.segment)}</td><td>${esc(c.city)}</td><td><span class="tag ${ST_MAP[c.status]||'n'}">${esc(c.status)}</span></td><td><div class="conf"><div class="b"><i style="width:${Math.max(0,Math.min(100,c.confidence))}%"></i></div><small>${c.confidence}%</small></div></td><td class="score ${scoreBucket(c.score)}">${c.score}</td>`;
     tb.appendChild(tr);
   });
 }
+function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
 function filterCompanies(){
   const q = ($('#companySearch')?.value || '').toLowerCase().trim();
-  const list = !q ? companies : companies.filter(c => c[0].toLowerCase().includes(q) || c[1].toLowerCase().includes(q) || c[2].toLowerCase().includes(q) || c[3].toLowerCase().includes(q));
+  const list = !q ? companies : companies.filter(c => c.name.toLowerCase().includes(q) || c.segment.toLowerCase().includes(q) || c.city.toLowerCase().includes(q) || c.status.toLowerCase().includes(q));
   renderCompanies(list);
 }
 function onGlobalSearch(v){
   const q = (v||'').toLowerCase().trim();
   if (!q) return;
-  // jump to companies and filter
-  $$('#nav a').forEach(x => x.classList.toggle('on', x.dataset.v==='companies'));
-  $$('.views').forEach(vw => vw.classList.toggle('on', vw.id==='v-companies'));
-  $('#companySearch').value = v;
+  goTab('companies');
+  const cs = $('#companySearch'); if(cs){ cs.value = v; }
   filterCompanies();
 }
 
-const defaultKanban = [
-  ['Descobertos','#71717a',[['Barbearia Nobre','95','Beleza'],['Clínica Vida','93','Saúde'],['Pet Amigo','62','Pet shop']]],
-  ['Contatados','#60a5fa',[['Studio Forma','91','Academia'],['Café Aroma','85','Alimentação']]],
-  ['Interessados','#fbbf24',[['Oficina Prime','87','Automotivo'],['Studio Pilates','89','Fitness']]],
-  ['Propostas','#fb923c',[['Auto Center Sul','90','Automotivo']]],
-  ['Fechados','#22C55E',[['Padaria Trigo','18','Alimentação']]],
-];
-function renderKanban(cols){
-  const kan = $('#kanban'); kan.innerHTML='';
-  (cols||defaultKanban).forEach(col => {
-    const name = col.label || col[0]; const color = col.color || col[1]; const items = col.items ? col.items.map(i=>[i.name,String(i.score),i.segment]) : col[2];
+function renderKanban(){
+  const kan = $('#kanban'); if(!kan) return;
+  kan.innerHTML='';
+  kanbanCols.forEach((col, ci) => {
     const d = document.createElement('div'); d.className='col-k';
-    d.innerHTML = `<div class="kh"><span class="cdot" style="background:${color}"></span>${name}<span class="n">${items.length}</span></div>`;
-    items.forEach(l => {
+    d.innerHTML = `<div class="kh"><span class="cdot" style="background:${col.color}"></span>${esc(col.label)}<span class="n">${col.items.length}</span></div>`;
+    col.items.forEach((l, li) => {
       const c = document.createElement('div'); c.className='leadc';
-      c.innerHTML = `<div class="top"><div class="lav">${l[0].slice(0,2).toUpperCase()}</div><b>${l[0]}</b></div><div class="meta">${l[2]} · score ${l[1]}</div><div class="bar"><i style="width:${l[1]}%"></i></div><div class="foot"><span>💬 2</span><span style="margin-left:auto" class="v">${l[1]}</span></div>`;
+      const opts = kanbanCols.map((k,i)=>`<option value="${i}" ${i===ci?'selected':''}>${esc(k.label)}</option>`).join('');
+      c.innerHTML = `<div class="top"><div class="lav">${esc(l.name.slice(0,2).toUpperCase())}</div><b>${esc(l.name)}</b></div><div class="meta">${esc(l.segment)} · score ${l.score}</div><div class="bar"><i style="width:${Math.max(0,Math.min(100,l.score))}%"></i></div><div class="foot"><span>${l.score>=90?'🔥':'📌'} ${l.score>=90?'quente':'lead'}</span><span style="margin-left:auto" class="v">${l.score}</span></div><div style="margin-top:8px"><select data-item="${esc(l.id)}" data-ci="${ci}" style="width:100%;background:#151519;border:1px solid #2d2d36;color:#c4c4cc;border-radius:7px;padding:5px 6px;font-size:11px"> ${opts} </select></div>`;
       d.appendChild(c);
     });
     kan.appendChild(d);
   });
+  kan.querySelectorAll('select[data-item]').forEach(sel => {
+    sel.addEventListener('change', async (e) => {
+      const itemId = sel.dataset.item;
+      const from = Number(sel.dataset.ci);
+      const to = Number(sel.value);
+      if (to === from) return;
+      const toCol = kanbanCols[to];
+      // optimistic
+      const [item] = kanbanCols[from].items.splice(Number(Array.from(sel.closest('.col-k').querySelectorAll('select[data-item]')).indexOf(sel)), 1);
+      if (item) toCol.items.unshift(item);
+      saveState(); renderKanban(); renderDashboardKpis(); renderFunnel();
+      try {
+        const r = await api('/api/crm/kanban/move', { method:'POST', body: JSON.stringify({ itemId, toColumnId: toCol.id }) });
+        if (r.columns) { kanbanCols = normalizeKanban(r.columns); saveState(); renderKanban(); renderDashboardKpis(); renderFunnel(); }
+        toast(`Lead movido para ${toCol.label}`);
+      } catch(err) { toast(err.message || 'Falha ao mover lead', true); await refreshData(); }
+    });
+  });
 }
 
-function renderSparks(){ $$('.spark').forEach(sp => { if(sp.dataset.done) return; const data = sp.dataset.h.split(',').map(Number); const mx=Math.max(...data); data.forEach((h,i)=>{ const b=document.createElement('i'); b.style.height=(h/mx*100)+'%'; if(i>=data.length-3) b.className='hi'; sp.appendChild(b); }); sp.dataset.done='1'; }); }
+function renderSparks(){ $$('.spark').forEach(sp => { if(sp.dataset.done) return; const data = sp.dataset.h.split(',').map(Number); const mx=Math.max(...data,1); data.forEach((h,i)=>{ const b=document.createElement('i'); b.style.height=(h/mx*100)+'%'; if(i>=data.length-3) b.className='hi'; sp.appendChild(b); }); sp.dataset.done='1'; }); }
 function renderChart(){
   const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']; const vals=[40,52,38,65,58,72,68,85,79,92,88,100];
-  const chart=$('#bigchart'); chart.innerHTML='';
+  const chart=$('#bigchart'); if(!chart) return; chart.innerHTML='';
   vals.forEach((v,i)=>{ const c=document.createElement('div'); c.className='col'+(i>=10?' hi':''); c.style.height=v+'%'; c.innerHTML=`<span>${months[i]}</span><em>${Math.round(v*1.3)}</em>`; chart.appendChild(c); });
 }
+
 function renderFunnel(funnel){
-  const fEl=$('#funnel'); fEl.innerHTML='';
-  const f = funnel && funnel.length ? funnel.map(x=>[x.label,x.value]) : [['Descobertos',1284],['Contatados',660],['Interessados',148],['Propostas',42],['Fechados',13]];
+  const fEl=$('#funnel'); if(!fEl) return; fEl.innerHTML='';
+  const counts = kanbanCols.map(c=>c.items.length);
+  const total = counts.reduce((a,b)=>a+b,0) || 1;
+  const funnelData = funnel && funnel.length ? funnel.map(x=>[x.label,x.value]) : [
+    ['Descobertos', total],
+    ['Contatados', counts.slice(1).reduce((a,b)=>a+b,0)],
+    ['Interessados', counts.slice(2).reduce((a,b)=>a+b,0)],
+    ['Propostas', counts.slice(3).reduce((a,b)=>a+b,0)],
+    ['Fechados', counts[4]||0],
+  ];
+  const max = Math.max(funnelData[0][1], 1);
   const colors=['#3f3f46','#52525b','#71717a','#a1a1aa','#F97316'];
-  f.forEach(([n,v],i)=>{ const w=(v/f[0][1])*100; const row=document.createElement('div'); row.style.cssText='margin-bottom:9px'; row.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="color:var(--gray)">${n}</span><b class="mono" style="font-size:12px">${v}</b></div><div style="height:9px;background:#1a1a20;border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.max(w,4)}%;background:${colors[i]||'#71717a'};border-radius:5px"></div></div>`; fEl.appendChild(row); });
-}
-function renderTempLeads(){
-  const tl=$('#tempLeads'); tl.innerHTML='';
-  companies.slice(0,4).forEach(t => { const tr=document.createElement('tr'); tr.innerHTML=`<td><div class="co"><div class="cav">${t[0].slice(0,2).toUpperCase()}</div><b>${t[0]}</b></div></td><td><span class="tag ${stMap[t[3]]||'n'}">${t[3]}</span></td><td class="score ${t[6]}">${t[5]}</td>`; tr.onclick=()=>openDrawer(t); tl.appendChild(tr); });
-}
-function renderActivity(){
-  const af=$('#activity'); af.innerHTML='';
-  const acts=[['Lead contatado','Studio Forma · há 2 min','📤'],['Resposta recebida','Oficina Prime · há 18 min','💬'],['Score atualizado','Clínica Vida · 93','⚖'],['Campanha enviada','Colombo · 42 entregas','✉']];
-  acts.forEach(a=>{ const d=document.createElement('div'); d.style.cssText='display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #1a1a20'; d.innerHTML=`<div style="width:30px;height:30px;border-radius:8px;background:#202028;display:grid;place-items:center;flex:none">${a[2]}</div><div><b style="font-size:12.5px">${a[0]}</b><br><small style="color:var(--gray2);font-size:11px">${a[1]}</small></div>`; af.appendChild(d); });
+  funnelData.forEach(([n,v],i)=>{ const w=(v/max)*100; const row=document.createElement('div'); row.style.cssText='margin-bottom:9px'; row.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="color:var(--gray)">${esc(n)}</span><b class="mono" style="font-size:12px">${v}</b></div><div style="height:9px;background:#1a1a20;border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.max(w,4)}%;background:${colors[i]||'#71717a'};border-radius:5px"></div></div>`; fEl.appendChild(row); });
 }
 
-const defaultConvs = [
-  {name:'Barbearia Nobre',channel:'WhatsApp',preview:'Podemos ver a demonstração?',unread:true,stage:'Interessado',messages:[{from:'them',text:'Oi! Vi que vocês não têm site. Podemos ver a demonstração?',at:'14:22'},{from:'us',text:'Claro! Segue o link privado, sem compromisso.',at:'14:24'},{from:'them',text:'Gostei muito do layout. Quanto fica pra colocar no ar?',at:'14:31'}]},
-  {name:'Studio Forma',channel:'Gmail',preview:'Quanto custa o site?',unread:true,stage:'Contatado',messages:[{from:'them',text:'Quanto custa o site?',at:'13:10'}]},
-  {name:'Oficina Prime',channel:'WhatsApp',preview:'Manda mais exemplos',unread:true,stage:'Interessado',messages:[{from:'them',text:'Manda mais exemplos',at:'12:40'}]},
-  {name:'Padaria Trigo',channel:'WhatsApp',preview:'Já temos site, obrigado.',unread:false,stage:'Fechado',messages:[{from:'them',text:'Já temos site, obrigado.',at:'11:02'}]},
-];
+
+function renderTempLeads(){
+  const tl=$('#tempLeads'); if(!tl) return; tl.innerHTML='';
+  companies.slice(0,4).forEach(t => { const tr=document.createElement('tr'); tr.innerHTML=`<td><div class="co"><div class="cav">${esc(t.name.slice(0,2).toUpperCase())}</div><b>${esc(t.name)}</b></div></td><td><span class="tag ${ST_MAP[t.status]||'n'}">${esc(t.status)}</span></td><td class="score ${scoreBucket(t.score)}">${t.score}</td>`; tr.onclick=()=>openDrawer(t); tl.appendChild(tr); });
+}
+function renderActivity(){
+  const af=$('#activity'); if(!af) return; af.innerHTML='';
+  const recent = securityEvents.slice(0,5);
+  const icon = (t) => t.includes('login')?'🔐':t.includes('campaign')?'✉':t.includes('company')?'🏢':t.includes('automation')?'⚙':t.includes('message')?'💬':t.includes('search')?'🔎':t.includes('kill')?'🛑':'📌';
+  if (!recent.length){ af.innerHTML='<div style="color:var(--gray);padding:12px 0">Sem atividade recente.</div>'; return; }
+  recent.forEach(e=>{ const d=document.createElement('div'); d.style.cssText='display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #1a1a20'; d.innerHTML=`<div style="width:30px;height:30px;border-radius:8px;background:#202028;display:grid;place-items:center;flex:none">${icon(e.type)}</div><div><b style="font-size:12.5px">${esc(e.type.replace(/_/g,' '))}</b><br><small style="color:var(--gray2);font-size:11px">${esc(e.detail)} · ${esc(e.when||'')}</small></div>`; af.appendChild(d); });
+}
+
 function renderConversations(){
-  const list=$('#convList'); list.innerHTML='';
+  const list=$('#convList'); if(!list) return; list.innerHTML='';
   const unread = conversations.filter(c=>c.unread).length;
-  $('#unreadCount').textContent = unread + ' novas';
-  $('#badgeConvs').textContent = String(unread);
+  const uc=$('#unreadCount'); if(uc) uc.textContent = unread + ' novas';
+  const bc=$('#badgeConvs'); if(bc) bc.textContent = String(unread);
+  if (!conversations.length){ list.innerHTML='<div class="empty">Nenhuma conversa.</div>'; return; }
   conversations.forEach((c,i)=>{
     const d=document.createElement('div'); d.className='conv'+(i===activeConv?' on':'');
-    d.innerHTML=`<div class="cav" style="${i===0?'color:#fb923c':''}">${c.name.slice(0,2).toUpperCase()}</div><div class="info"><b>${c.name}<span>${c.messages[c.messages.length-1]?.at||''}</span></b><small>“${c.preview}”</small></div>${c.unread?'<span class="unread"></span>':''}`;
-    d.onclick=()=>{ activeConv=i; c.unread=false; renderConversations(); renderChat(); };
+    const last = c.messages[c.messages.length-1];
+    d.innerHTML=`<div class="cav" style="${i===0?'color:#fb923c':''}">${esc(c.name.slice(0,2).toUpperCase())}</div><div class="info"><b>${esc(c.name)}<span>${esc(last?.at||'')}</span></b><small>“${esc(c.preview||'')}”</small></div>${c.unread?'<span class="unread"></span>':''}`;
+    d.onclick=async ()=>{
+      activeConv=i; c.unread=false; saveState(); renderConversations(); renderChat();
+      try{ await api(`/api/conversations/${encodeURIComponent(c.id)}/read`, {method:'POST'}); }catch{}
+    };
     list.appendChild(d);
   });
 }
 function renderChat(){
-  const c = conversations[activeConv]; if(!c) return;
+  const c = conversations[activeConv]; const box=$('#chatMsgs'); if(!box) return;
+  if(!c){ box.innerHTML='<div class="empty">Selecione uma conversa.</div>'; return; }
   $('#chatAv').textContent = c.name.slice(0,2).toUpperCase();
   $('#chatName').textContent = c.name;
-  $('#chatMeta').textContent = `${c.channel} · ${c.stage||''}`;
+  $('#chatMeta').textContent = `${c.channel} · ${c.stage||'Lead'}`;
   $('#chatStage').textContent = c.stage || 'Lead';
-  const box=$('#chatMsgs'); box.innerHTML='';
-  c.messages.forEach(m=>{ const b=document.createElement('div'); b.className='bubble '+(m.from==='us'?'out':'in'); b.innerHTML=`${m.text}<span class="t">${m.at}</span>`; box.appendChild(b); });
+  box.innerHTML='';
+  c.messages.forEach(m=>{ const b=document.createElement('div'); b.className='bubble '+(m.from==='us'?'out':'in'); b.innerHTML=`${esc(m.text)}<span class="t">${esc(m.at||'')}</span>`; box.appendChild(b); });
   box.scrollTop = box.scrollHeight;
 }
-function sendMsg(){
+async function sendMsg(){
   const inp=$('#chatInput'); const text=inp.value.trim(); if(!text) return;
   const c=conversations[activeConv]; if(!c) return;
   const at = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  c.messages.push({from:'us',text,at}); c.preview=text; c.unread=false; inp.value=''; renderConversations(); renderChat(); toast('Mensagem enviada');
+  const localMsg = {from:'us', text, at};
+  c.messages.push(localMsg); c.preview=text; c.unread=false; inp.value='';
+  saveState(); renderConversations(); renderChat();
+  try {
+    const r = await api(`/api/conversations/${encodeURIComponent(c.id)}/messages`, { method:'POST', body: JSON.stringify({ text }) });
+    if (r.conversation) {
+      const idx = conversations.findIndex(x=>x.id===c.id);
+      if (idx>=0) conversations[idx] = normalizeConversations([r.conversation])[0];
+      saveState(); renderConversations(); renderChat();
+    }
+    toast('Mensagem enviada');
+  } catch(err){ toast(err.message || 'Falha ao enviar mensagem', true); }
 }
 
-function renderCampaigns(items){
-  const tb=$('#campaignsBody'); tb.innerHTML='';
-  (items||[]).forEach(c=>{
-    const st = c.status==='sent'?'g':c.status==='queued'?'b':'a';
-    const label = c.status==='sent'?'Enviada':c.status==='queued'?'Na fila':'Revisão';
+function renderCampaigns(){
+  const tb=$('#campaignsBody'); if(!tb) return; tb.innerHTML='';
+  if(!campaigns.length){ tb.innerHTML='<tr><td colspan="6" class="empty">Nenhuma campanha.</td></tr>'; return; }
+  campaigns.forEach((c, i)=>{
+    const st = c.status==='sent'?'g':c.status==='queued'?'b':c.status==='paused'?'r':'a';
+    const label = c.status==='sent'?'Enviada':c.status==='queued'?'Na fila':c.status==='paused'?'Pausada':c.status==='draft'?'Rascunho':'Revisão';
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td><b>${c.name}</b></td><td><span class="tag n">${c.channel}</span></td><td><span class="tag ${st}">${label}</span></td><td>${c.delivered}</td><td>${c.replies}</td><td>${c.rate?'<span class="score h">'+c.rate+'%</span>':'—'}</td>`;
+    tr.innerHTML=`<td><b>${esc(c.name)}</b></td><td><span class="tag n">${esc(c.channel)}</span></td><td><span class="tag ${st}">${label}</span></td><td>${c.delivered}</td><td>${c.replies}</td><td>${c.rate?'<span class="score h">'+c.rate+'%</span>':'—'}</td>`;
+    tr.title = 'Clique para alternar status';
+    tr.onclick = () => toggleCampaign(i);
     tb.appendChild(tr);
   });
 }
+async function toggleCampaign(i){
+  const c = campaigns[i]; if(!c) return;
+  let action = null;
+  let patch = {};
+  if (c.status === 'queued' || c.status === 'review' || c.status === 'draft') { action = 'start'; }
+  else if (c.status === 'sent') { action = 'pause'; }
+  else if (c.status === 'paused') { action = 'start'; }
+  if (!action) return;
+  try {
+    const r = await api(`/api/campaigns/${encodeURIComponent(c.id)}/${action}`, { method:'POST' });
+    if (r.item) { campaigns[i] = r.item; saveState(); renderCampaigns(); renderDashboardKpis(); toast(action==='start'?'Campanha enviada':'Campanha pausada'); await refreshSecurity(); }
+  } catch(err){ toast(err.message || 'Falha ao atualizar campanha', true); }
+}
+async function createCampaignQuick(){
+  const name = prompt('Nome da campanha:', 'Nova campanha · Colombo');
+  if (!name) return;
+  const channel = prompt('Canal (WhatsApp/Gmail/Instagram):', 'WhatsApp') || 'WhatsApp';
+  try {
+    const r = await api('/api/campaigns', { method:'POST', body: JSON.stringify({ name, channel, status:'review' }) });
+    if (r.item) { campaigns.unshift(r.item); saveState(); renderCampaigns(); renderDashboardKpis(); toast('Campanha criada'); await refreshSecurity(); }
+  } catch(err){ toast(err.message || 'Falha ao criar campanha', true); }
+}
 
-function renderSecurity(items){
-  const stBody=$('#securityTable'); stBody.innerHTML='';
-  (items||[]).forEach(e=>{
-    const sev = e.severity==='info'?'g':e.severity==='medium'?'a':'r';
+
+function renderSecurity(){
+  const stBody=$('#securityTable'); if(!stBody) return; stBody.innerHTML='';
+  if(!securityEvents.length){ stBody.innerHTML='<tr><td colspan="5" class="empty">Nenhum evento registrado.</td></tr>'; return; }
+  securityEvents.forEach(e=>{
+    const sev = e.severity==='info'?'g':e.severity==='medium'?'a':e.severity==='critical'?'r':'r';
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td class="mono">${e.type}</td><td><span class="tag ${sev}">${e.severity}</span></td><td>${e.detail}</td><td>${e.actor}</td><td>${e.when}</td>`;
+    tr.innerHTML=`<td class="mono">${esc(e.type)}</td><td><span class="tag ${sev}">${esc(e.severity)}</span></td><td>${esc(e.detail)}</td><td>${esc(e.actor)}</td><td>${esc(e.when||'')}</td>`;
     stBody.appendChild(tr);
   });
 }
-
 function renderAsvs(){
-  const ag=$('#asvsGrid'); ag.innerHTML='';
+  const ag=$('#asvsGrid'); if(!ag) return; ag.innerHTML='';
   const asvs=[['Autenticação','A',95],['Autorização','A',100],['Sessões','A',92],['Validação de entrada','A',88],['Criptografia','B',90],['Erros & logs','B',86],['Dados','B',94],['Comunicação','A',97],['Lógica de negócio','C',80],['Arquivos','C',85],['API','B',89],['Configuração','B',91]];
   asvs.forEach(a=>{ const color=a[2]>=90?'var(--green)':a[2]>=82?'var(--amber)':'#f87171'; const d=document.createElement('div'); d.style.cssText='display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #1a1a20;font-size:12.5px'; d.innerHTML=`<span style="color:var(--gray2);font-size:10px;font-weight:700;width:14px">${a[1]}</span><span style="flex:1;color:#c4c4cc">${a[0]}</span><span style="width:120px;height:5px;border-radius:3px;background:#1a1a20;overflow:hidden"><i style="display:block;height:100%;width:${a[2]}%;background:${color};border-radius:3px"></i></span><b class="mono" style="width:34px;text-align:right;color:${color};font-size:11.5px">${a[2]}</b>`; ag.appendChild(d); });
 }
 
-function renderIntegrations(items){
-  const g=$('#integrationsGrid'); g.innerHTML='';
-  (items||[]).forEach(it=>{
+function renderIntegrations(){
+  const g=$('#integrationsGrid'); if(!g) return; g.innerHTML='';
+  integrations.forEach((it, i)=>{
     const st = it.status==='connected'?'g':it.status==='pending'?'a':'n';
     const label = it.status==='connected'?'Conectado':it.status==='pending'?'Pendente':'Desconectado';
     const d=document.createElement('div'); d.className='panel'; d.style.margin='0';
-    d.innerHTML=`<div class="ph"><b>${it.name}</b><span class="tag ${st}" style="margin-left:auto">${label}</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px">${it.detail}</div>`;
+    d.innerHTML=`<div class="ph"><b>${esc(it.name)}</b><span class="tag ${st}" style="margin-left:auto">${label}</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px;display:flex;align-items:center;gap:10px"><span style="flex:1">${esc(it.detail)}</span><button class="btn ghost sm" data-i="${i}">${it.status==='connected'?'Desconectar':'Conectar'}</button></div>`;
     g.appendChild(d);
+  });
+  g.querySelectorAll('button[data-i]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const i=Number(btn.dataset.i); const it=integrations[i];
+      const nextStatus = it.status==='connected' ? 'disconnected' : 'connected';
+      const nextDetail = nextStatus==='connected' ? 'Marcado como conectado — configure credenciais para ativação real' : 'Desconectado pelo usuário';
+      try {
+        const r = await api(`/api/integrations/${encodeURIComponent(it.id)}`, { method:'PATCH', body: JSON.stringify({ status: nextStatus, detail: nextDetail }) });
+        if (r.item) { integrations[i] = r.item; saveState(); renderIntegrations(); toast(`${it.name}: ${nextStatus==='connected'?'marcado como conectado':'desconectado'}`); await refreshSecurity(); }
+      } catch(err){ toast(err.message || 'Falha ao atualizar integração', true); }
+    });
   });
 }
 
-function renderDashboard(d){
-  if (!d) return;
-  if (d.kpis){ $('#kCompanies').textContent = d.kpis.companies.toLocaleString('pt-BR'); $('#kNoSite').textContent = d.kpis.noSite.toLocaleString('pt-BR'); $('#kInterested').textContent = d.kpis.interested; $('#kPipeline').textContent = 'R$ ' + (d.kpis.pipeline/1000).toFixed(1).replace('.',',') + 'k'; $('#cTotal').textContent = d.kpis.companies.toLocaleString('pt-BR'); $('#cNoSite').textContent = d.kpis.noSite.toLocaleString('pt-BR'); }
-  renderFunnel(d.funnel);
+function renderAutomations(){
+  const wrap = $('#automationsList');
+  if (!wrap) return;
+  wrap.innerHTML='';
+  automations.forEach((a,i)=>{
+    const d=document.createElement('div');
+    d.style.cssText='display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1a1a20;flex-wrap:wrap';
+    d.innerHTML=`<div style="flex:1;min-width:200px"><b style="font-size:13px">${esc(a.name)}</b><div style="font-size:11px;color:var(--gray2)">${esc(a.lastRun)} · ${a.runsToday} runs hoje · ${a.successRate}% sucesso</div></div><span class="tag ${a.status==='active'?'g':'n'}">${a.status==='active'?'ativo':'pausado'}</span><button class="btn ghost sm" data-ai="${i}">${a.status==='active'?'Pausar':'Ativar'}</button><button class="btn ghost sm" data-run="${i}">Rodar</button>`;
+    wrap.appendChild(d);
+  });
+  wrap.querySelectorAll('button[data-ai]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const i=Number(btn.dataset.ai); const a=automations[i];
+      const next = a.status==='active'?'paused':'active';
+      try {
+        const r = await api(`/api/automations/${encodeURIComponent(a.id)}`, { method:'PATCH', body: JSON.stringify({ status: next }) });
+        if (r.item) { automations[i] = r.item; saveState(); renderAutomations(); toast(`Automação ${next==='active'?'ativada':'pausada'}`); await refreshSecurity(); }
+      } catch(err){ toast(err.message || 'Falha ao atualizar automação', true); }
+    });
+  });
+  wrap.querySelectorAll('button[data-run]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const i=Number(btn.dataset.run); const a=automations[i];
+      try {
+        const r = await api(`/api/automations/${encodeURIComponent(a.id)}/run`, { method:'POST' });
+        if (r.item) { automations[i] = r.item; saveState(); renderAutomations(); toast('Execução registrada'); await refreshSecurity(); }
+      } catch(err){ toast(err.message || 'Falha ao executar', true); }
+    });
+  });
 }
 
-async function loadData(){
-  companies = normalizeCompanies();
-  conversations = JSON.parse(JSON.stringify(defaultConvs));
-  renderSparks(); renderChart(); renderFunnel(); renderTempLeads(); renderActivity(); renderKanban(); renderAsvs();
-  renderCompanies(companies); renderConversations(); renderChat();
-  renderCampaigns([{name:'Colombo · Barbearias',channel:'WhatsApp',status:'sent',delivered:42,replies:9,rate:21},{name:'Curitiba · Academias',channel:'Gmail',status:'queued',delivered:0,replies:0,rate:null},{name:'Automotivo · Sul',channel:'Instagram',status:'review',delivered:0,replies:0,rate:null}]);
-  renderSecurity([{type:'login_success',severity:'info',detail:'MFA validado · IP autorizado',actor:'marcos',when:'há 12 min'},{type:'auth_failure',severity:'medium',detail:'senha incorreta · 3 tentativas',actor:'desconhecido',when:'há 40 min'},{type:'rls_denied',severity:'medium',detail:'acesso cross-org bloqueado',actor:'user·b2c1',when:'há 1h'},{type:'session_revoked',severity:'info',detail:'dispositivo removido',actor:'marcos',when:'há 2h'},{type:'permission_change',severity:'medium',detail:'role: viewer → operator',actor:'admin',when:'há 3h'},{type:'webhook_replay_blocked',severity:'info',detail:'evento duplicado descartado',actor:'sistema',when:'há 5h'}]);
-  renderIntegrations([{name:'WhatsApp Business',status:'connected',detail:'Webhooks ativos · modelos aprovados'},{name:'Gmail',status:'connected',detail:'gmail.send · refresh token rotativo'},{name:'Instagram Profissional',status:'pending',detail:'Aguardando aprovação de permissões'},{name:'Supabase',status:'connected',detail:'RLS ativo · 30 tabelas'}]);
+function renderDashboardKpis(){
+  const total = companies.length;
+  const noSite = companies.filter(c=>c.status!=='Site ok').length;
+  const interested = kanbanCols.find(k=>k.id==='interested')?.items.length || 0;
+  const proposals = kanbanCols.find(k=>k.id==='proposal')?.items.length || 0;
+  const closed = kanbanCols.find(k=>k.id==='closed')?.items.length || 0;
+  const pipeline = proposals * 3500 + interested * 800;
+  const el = (id,v)=>{ const e=document.querySelector(id); if(e) e.textContent=v; };
+  el('#kCompanies', total.toLocaleString('pt-BR'));
+  el('#kNoSite', noSite.toLocaleString('pt-BR'));
+  el('#kInterested', String(interested));
+  el('#kPipeline', 'R$ ' + (pipeline/1000).toFixed(1).replace('.',',') + 'k');
+  el('#cTotal', total.toLocaleString('pt-BR'));
+  el('#cNoSite', noSite.toLocaleString('pt-BR'));
+  const verif = companies.filter(c=>c.status==='Desatualizado' || c.confidence < 70).length;
+  el('#cVerify', String(verif));
+  el('#cContact', String(companies.filter(c=>c.hasWhatsapp || c.phone).length));
+  el('#badgeCompanies', String(noSite));
 
-  // fetch from API (best-effort, keeps baked data on failure)
+  // Campaign KPIs
+  el('#cpDraft', String(campaigns.filter(c=>c.status==='draft'||c.status==='review').length));
+  el('#cpQueue', String(campaigns.filter(c=>c.status==='queued').length));
+  el('#cpSent', String(campaigns.filter(c=>c.status==='sent').length));
+  const replies = campaigns.reduce((a,c)=>a+Number(c.replies||0),0);
+  el('#cpReplies', String(replies));
+
+  // Automation KPIs
+  const active = automations.filter(a=>a.status==='active').length;
+  const paused = automations.filter(a=>a.status!=='active').length;
+  const runs = automations.reduce((a,x)=>a+Number(x.runsToday||0),0);
+  const rate = automations.length ? Math.round(automations.reduce((a,x)=>a+Number(x.successRate||0),0)/automations.length) : 0;
+  el('#auActive', String(active));
+  el('#auPaused', paused + ' pausados');
+  el('#auRuns', String(runs));
+  el('#auRate', rate + '% sucesso');
+  el('#auReview', String(campaigns.filter(c=>c.status==='review').length));
+  const fails = securityEvents.filter(e=>['critical','high'].includes(e.severity) || e.type.includes('fail')).length;
+  el('#auFails', String(Math.min(fails, 99)));
+
+  // Analytics KPIs
+  el('#anFound', total.toLocaleString('pt-BR'));
+  el('#anEligible', String(noSite));
+  el('#anClosed', String(closed));
+  const delivered = campaigns.reduce((a,c)=>a+Number(c.delivered||0),0);
+  const replyRate = delivered > 0 ? Math.round((replies/delivered)*100) : 0;
+  el('#anReply', replyRate + '%');
+
+  // Security KPIs
+  const logins = securityEvents.filter(e=>e.type==='login_success').length;
+  const fails = securityEvents.filter(e=>String(e.type).includes('fail') || String(e.type).includes('invalid')).length;
+  const crit = securityEvents.filter(e=>['critical','high'].includes(e.severity)).length;
+  el('#secLogins', String(logins));
+  el('#secFails', String(fails));
+  el('#secCrit', String(crit));
+  el('#secSessions', sessionToken ? '1' : '0');
+}
+
+
+/* ========== Data loading ========== */
+async function refreshData(){
   try {
-    const [dash, comps, kanban, camps, convs, sec, ints] = await Promise.all([
+    const [dash, comps, kanban, camps, convs, sec, ints, autos] = await Promise.all([
       api('/api/dashboard').catch(()=>null),
       api('/api/companies').catch(()=>null),
       api('/api/crm/kanban').catch(()=>null),
@@ -829,26 +1112,233 @@ async function loadData(){
       api('/api/conversations').catch(()=>null),
       api('/api/security/events').catch(()=>null),
       api('/api/integrations').catch(()=>null),
+      api('/api/automations').catch(()=>null),
     ]);
-    if (dash) renderDashboard(dash);
-    if (comps?.items) { companies = normalizeCompanies(comps.items); renderCompanies(companies); renderTempLeads(); }
-    if (kanban?.columns) renderKanban(kanban.columns);
-    if (camps?.items) renderCampaigns(camps.items);
-    if (convs?.items) { conversations = convs.items.map(c=>({name:c.name,channel:c.channel,preview:c.preview,unread:c.unread,stage:'Lead',messages:c.messages||[]})); renderConversations(); renderChat(); }
-    if (sec?.items) renderSecurity(sec.items);
-    if (ints?.items) renderIntegrations(ints.items);
-  } catch(e){ /* keep baked-in data */ }
+    if (comps?.items) companies = normalizeCompanies(comps.items);
+    if (kanban?.columns) kanbanCols = normalizeKanban(kanban.columns);
+    if (camps?.items) campaigns = camps.items;
+    if (convs?.items) conversations = normalizeConversations(convs.items);
+    if (sec?.items) securityEvents = sec.items;
+    if (ints?.items) integrations = ints.items;
+    if (autos?.items) automations = autos.items;
+    if (activeConv >= conversations.length) activeConv = Math.max(0, conversations.length - 1);
+    saveState();
+    renderAll(dash?.funnel);
+    return true;
+  } catch(e) {
+    console.warn('refreshData failed', e);
+    return false;
+  }
+}
+async function refreshSecurity(){
+  try { const sec = await api('/api/security/events'); if (sec?.items) { securityEvents = sec.items; saveState(); renderSecurity(); renderActivity(); } } catch{}
 }
 
-/* ========== Drawer/Modal ========== */
-function openDrawer(c){ $('#dAv').textContent=c[0].slice(0,2).toUpperCase(); $('#dName').textContent=c[0]; $('#dSeg').textContent=`${c[1]} · ${c[2]}`; $('#dStatus').textContent=c[3]; $('#dScore').textContent=c[5]; $('#dConf').textContent=c[4]+'%'; $('#dSource').textContent=c[7]||'—'; $('#dPhone').textContent=c[8]||'—'; $('#dWa').innerHTML=c[9]?'<span class="tag g">válido</span>':'<span class="tag n">não verificado</span>'; $('#drawer').classList.add('on'); $('#drawerBg').classList.add('on'); }
+async function loadData(){
+  // 1) paint from cache for speed
+  const hadCache = loadState();
+  if (hadCache) { companies = normalizeCompanies(companies); renderAll(); }
+  // 2) always try server (source of truth)
+  const ok = await refreshData();
+  if (!ok && !hadCache) {
+    // offline fallback defaults
+    companies = normalizeCompanies([]);
+    renderAll();
+  }
+  // hash routing
+  const v = (location.hash||'').replace('#','');
+  if (v && document.getElementById('v-'+v)) goTab(v,false);
+}
+
+function renderAll(funnel){
+  renderDashboardKpis();
+  renderFunnel(funnel);
+  renderTempLeads();
+  renderCompanies();
+  renderKanban();
+  renderCampaigns();
+  renderConversations();
+  renderChat();
+  renderSecurity();
+  renderIntegrations();
+  renderAutomations();
+  renderAsvs();
+  renderSparks();
+  renderChart();
+  renderActivity();
+}
+
+/* ========== Actions ========== */
+function openDrawer(c){
+  window._drawerCompany = c;
+  $('#dAv').textContent = c.name.slice(0,2).toUpperCase();
+  $('#dName').textContent = c.name;
+  $('#dSeg').textContent = `${c.segment} · ${c.city}`;
+  $('#dStatus').textContent = c.status;
+  $('#dScore').textContent = c.score;
+  $('#dConf').textContent = c.confidence + '%';
+  $('#dSource').textContent = c.source || '-';
+  $('#dPhone').textContent = c.phone || '-';
+  $('#dWa').innerHTML = c.hasWhatsapp ? '<span class="tag g">válido</span>' : '<span class="tag n">não verificado</span>';
+  $('#drawer').classList.add('on'); $('#drawerBg').classList.add('on');
+}
 function closeDrawer(){ $('#drawer').classList.remove('on'); $('#drawerBg').classList.remove('on'); }
-function openModal(id){ $('#modalBg').classList.add('on'); $$('#'+id).forEach?$('#'+id).classList.add('on'):document.getElementById(id).classList.add('on'); }
+
+async function archiveLead(){
+  const c = window._drawerCompany; if(!c) return;
+  if (!confirm(`Remover ${c.name} da base?`)) return;
+  try {
+    await api(`/api/companies/${encodeURIComponent(c.id)}`, { method:'DELETE' });
+    companies = companies.filter(x=>x.id!==c.id);
+    kanbanCols.forEach(col=>{ col.items = col.items.filter(i=>i.companyId!==c.id && i.name!==c.name); });
+    conversations = conversations.filter(cv=>cv.companyId!==c.id);
+    saveState(); renderAll(); closeDrawer(); toast('Empresa removida'); await refreshSecurity();
+  } catch(err){ toast(err.message || 'Falha ao remover', true); }
+}
+
+async function approachLead(){
+  const c = window._drawerCompany; if(!c) return;
+  try {
+    const r = await api('/api/crm/leads', { method:'POST', body: JSON.stringify({ companyId: c.id, columnId: 'contacted' }) });
+    if (r.columns) kanbanCols = normalizeKanban(r.columns);
+    if (r.conversation) {
+      const idx = conversations.findIndex(x=>x.id===r.conversation.id);
+      const cv = normalizeConversations([r.conversation])[0];
+      if (idx>=0) conversations[idx]=cv; else conversations.unshift(cv);
+    }
+    saveState(); renderAll(); closeDrawer(); toast('Lead movido para Contatados');
+    await refreshSecurity();
+  } catch(err){ toast(err.message || 'Falha ao mover lead', true); }
+}
+
+function openModal(id){ $('#modalBg').classList.add('on'); const m=document.getElementById(id); if(m) m.classList.add('on'); }
 function closeModal(){ $('#modalBg').classList.remove('on'); $$('.modal').forEach(m=>m.classList.remove('on')); }
-function confirmKill(){ const v=$('#killConfirm').value.trim().toUpperCase(); if(v!=='CONFIRMAR'){ toast('Digite CONFIRMAR para prosseguir', true); return; } closeModal(); $('#killConfirm').value=''; toast('Kill-switch acionado. Campanhas pausadas.'); }
-function runSearch(){ const city=$('#sCity').value.trim(); const seg=$('#sSeg').value.trim(); closeModal(); toast(`Pesquisa criada: ${seg||'todos segmentos'} · ${city||'Brasil'}`); }
-function exportCompanies(){ const rows=[['Empresa','Segmento','Cidade','Status','Confiança','Score'], ...companies.map(c=>[c[0],c[1],c[2],c[3],c[4],c[5]])]; const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'); const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='svr-prospect-empresas.csv'; a.click(); toast('CSV exportado'); }
-function exportSecurity(){ toast('Log de segurança exportado'); }
+
+async function confirmKill(){
+  const v=$('#killConfirm').value.trim().toUpperCase();
+  if(v!=='CONFIRMAR'){ toast('Digite CONFIRMAR para prosseguir', true); return; }
+  try {
+    const r = await api('/api/security/kill-switch', { method:'POST' });
+    campaigns.forEach(c=>{ if(c.status==='sent'||c.status==='queued') c.status='paused'; });
+    saveState(); renderCampaigns(); renderDashboardKpis();
+    closeModal(); $('#killConfirm').value='';
+    toast(`Kill-switch acionado. ${r.paused||0} campanha(s) pausada(s).`);
+    await refreshSecurity();
+  } catch(err){ toast(err.message || 'Falha ao acionar kill-switch', true); }
+}
+
+async function runSearch(){
+  const city=$('#sCity').value.trim() || 'Colombo, PR';
+  const seg=$('#sSeg').value.trim() || 'Serviços';
+  const filter=$('#sFilter').value.trim() || 'Sem site';
+  const btn = $('#btnRunSearch');
+  if(btn){ btn.disabled=true; btn.textContent='Pesquisando…'; }
+  try {
+    const r = await api('/api/searches', { method:'POST', body: JSON.stringify({ city, segment: seg, status: filter }) });
+    closeModal();
+    toast(`Pesquisa concluída: ${seg} · ${city} (${r.item?.resultCount ?? 0} novos)`);
+    await refreshData();
+  } catch(err){ toast(err.message || 'Falha na pesquisa', true); }
+  finally { if(btn){ btn.disabled=false; btn.textContent='Criar pesquisa'; } }
+}
+
+function openAddCompany(){
+  window._editingCompanyId = null;
+  const t=document.querySelector('#companyModalTitle'); if(t) t.textContent='Adicionar empresa';
+  const b=document.querySelector('#companyModalSubmit'); if(b) b.textContent='Adicionar';
+  $('#acName').value=''; $('#acSegment').value=''; $('#acCity').value=''; $('#acPhone').value=''; $('#acScore').value='50'; $('#acWa').checked=false;
+  $('#acStatus').value='Sem site';
+  openModal('companyModal');
+}
+function editLead(){
+  const c = window._drawerCompany; if(!c) return;
+  window._editingCompanyId = c.id;
+  const t=document.querySelector('#companyModalTitle'); if(t) t.textContent='Editar empresa';
+  const b=document.querySelector('#companyModalSubmit'); if(b) b.textContent='Salvar';
+  $('#acName').value=c.name||''; $('#acSegment').value=c.segment||''; $('#acCity').value=c.city||'';
+  $('#acStatus').value=c.status||'Sem site'; $('#acScore').value=String(c.score??50);
+  $('#acPhone').value=c.phone||''; $('#acWa').checked=!!c.hasWhatsapp;
+  closeDrawer();
+  openModal('companyModal');
+}
+async function addCompany(){
+  const name = $('#acName').value.trim();
+  if(!name){ toast('Nome é obrigatório', true); return; }
+  const payload = {
+    name,
+    segment: $('#acSegment').value.trim() || 'Outros',
+    city: $('#acCity').value.trim() || 'Colombo',
+    state: 'PR',
+    status: $('#acStatus').value || 'Sem site',
+    score: Number($('#acScore').value || 50),
+    confidence: editId ? Number(window._drawerCompany?.confidence ?? 70) : 70,
+    phone: $('#acPhone').value.trim() || '-',
+    hasWhatsapp: $('#acWa').checked,
+    source: editId ? (window._drawerCompany?.source || 'Manual') : 'Manual',
+  };
+  const editId = window._editingCompanyId;
+  try {
+    if (editId) {
+      const r = await api('/api/companies/' + encodeURIComponent(editId), { method:'PATCH', body: JSON.stringify(payload) });
+      if (r.item) {
+        const idx = companies.findIndex(x=>x.id===editId);
+        const nc = normalizeCompany(r.item);
+        if (idx>=0) companies[idx]=nc; else companies.unshift(nc);
+        kanbanCols.forEach(col=>col.items.forEach(it=>{ if(it.companyId===editId){ it.name=nc.name; it.score=nc.score; it.segment=nc.segment; } }));
+        conversations.forEach(cv=>{ if(cv.companyId===editId){ cv.name=nc.name; } });
+        saveState(); renderAll(); closeModal(); toast('Empresa atualizada'); await refreshSecurity();
+      }
+    } else {
+      const r = await api('/api/companies', { method:'POST', body: JSON.stringify(payload) });
+      if (r.item) {
+        companies.unshift(normalizeCompany(r.item));
+        saveState(); renderAll(); closeModal(); toast('Empresa adicionada'); await refreshSecurity();
+      }
+    }
+    window._editingCompanyId = null;
+  } catch(err){ toast(err.message || 'Falha ao salvar empresa', true); }
+}
+
+function exportCompanies(){
+  const rows=[['Empresa','Segmento','Cidade','Status','Confiança','Score','Telefone','WhatsApp','Fonte'], ...companies.map(c=>[c.name,c.segment,c.city,c.status,c.confidence,c.score,c.phone,c.hasWhatsapp?'sim':'não',c.source])];
+  const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='svr-prospect-empresas.csv'; a.click();
+  toast('CSV exportado');
+}
+function exportSecurity(){
+  const rows=[['Tipo','Severidade','Detalhe','Ator','Quando'], ...securityEvents.map(e=>[e.type,e.severity,e.detail,e.actor,e.when])];
+  const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='svr-prospect-seguranca.csv'; a.click();
+  toast('Log de segurança exportado');
+}
+
+async function changePassword(){
+  const cur = $('#setCurPass').value;
+  const nw = $('#setNewPass').value;
+  const cf = $('#setNewPass2').value;
+  if (!cur || !nw) { toast('Preencha as senhas', true); return; }
+  if (nw.length < 8) { toast('Nova senha deve ter ao menos 8 caracteres', true); return; }
+  if (nw !== cf) { toast('Confirmação não confere', true); return; }
+  const btn = $('#btnChangePass'); if(btn){ btn.disabled=true; btn.textContent='Salvando…'; }
+  try {
+    await api('/api/auth/change-password', { method:'POST', body: JSON.stringify({ currentPassword: cur, newPassword: nw }) });
+    $('#setCurPass').value=''; $('#setNewPass').value=''; $('#setNewPass2').value='';
+    toast('Senha alterada com sucesso');
+    await refreshSecurity();
+  } catch(err){ toast(err.message || 'Falha ao alterar senha', true); }
+  finally { if(btn){ btn.disabled=false; btn.textContent='Alterar senha'; } }
+}
+
+async function createAutomationFlow(){
+  const name = prompt('Nome do fluxo:', 'Novo fluxo');
+  if (!name) return;
+  try {
+    const r = await api('/api/automations', { method:'POST', body: JSON.stringify({ name }) });
+    if (r.item) { automations.unshift(r.item); saveState(); renderAutomations(); renderDashboardKpis(); toast('Fluxo criado (pausado)'); await refreshSecurity(); }
+  } catch(err){ toast(err.message || 'Falha ao criar fluxo', true); }
+}
 
 /* Boot */
 boot();

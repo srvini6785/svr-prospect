@@ -6,6 +6,7 @@ export interface AuthContext {
   email: string;
   name: string;
   role: string;
+  username?: string;
 }
 
 export interface SeedUser {
