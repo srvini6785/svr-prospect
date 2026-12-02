@@ -1092,10 +1092,10 @@ function renderDashboardKpis(){
 
   // Security KPIs
   const logins = securityEvents.filter(e=>e.type==='login_success').length;
-  const fails = securityEvents.filter(e=>String(e.type).includes('fail') || String(e.type).includes('invalid')).length;
+  const authFails = securityEvents.filter(e=>String(e.type).includes('fail') || String(e.type).includes('invalid')).length;
   const crit = securityEvents.filter(e=>['critical','high'].includes(e.severity)).length;
   el('#secLogins', String(logins));
-  el('#secFails', String(fails));
+  el('#secFails', String(authFails));
   el('#secCrit', String(crit));
   el('#secSessions', sessionToken ? '1' : '0');
 }
