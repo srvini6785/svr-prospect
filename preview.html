@@ -4,6 +4,8 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>SVR Prospect</title>
+<meta name="theme-color" content="#0C0C0F"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F97316'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='18' font-family='Arial' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -21,12 +23,12 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--w
 ::-webkit-scrollbar-thumb{background:#2a2a32;border-radius:9px;border:2px solid var(--bg)}
 .mono{font-family:'JetBrains Mono',monospace}
 .app{display:grid;grid-template-columns:248px 1fr;height:100vh}
-.side{background:#0F0F13;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.side{background:#0F0F13;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:40}
 .brand{display:flex;align-items:center;gap:11px;padding:16px}
 .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(140deg,#F97316,#B4410B);display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;box-shadow:0 4px 14px rgba(249,115,22,.35)}
 .brand b{font-size:14.5px;display:block}
 .brand small{color:var(--gray2);font-size:10.5px}
-.org-switch{margin:6px 12px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;align-items:center;gap:9px;cursor:pointer}
+.org-switch{margin:6px 12px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;align-items:center;gap:9px}
 .org-switch .oav{width:22px;height:22px;border-radius:6px;background:linear-gradient(140deg,#F97316,#B4410B);display:grid;place-items:center;font-size:10px;font-weight:800}
 .org-switch b{font-size:12px;display:block}.org-switch small{color:var(--gray2);font-size:9.5px}
 .nav{padding:4px 10px;flex:1;overflow-y:auto}
@@ -41,13 +43,17 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--w
 .status{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--gray);padding:5px 4px}
 .status .led{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2.4s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.user{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:9px;margin-top:4px}
+.user{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:9px;margin-top:4px;cursor:pointer}
+.user:hover{background:#181820}
 .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(140deg,#3f3f46,#27272a);display:grid;place-items:center;font-size:11px;font-weight:700;border:1px solid var(--line2)}
 .user b{font-size:12px;display:block}.user small{color:var(--gray2);font-size:10px}
 .main{display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(1200px 400px at 70% -10%,rgba(249,115,22,.05),transparent 70%),var(--bg)}
 .topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 22px;flex:none;background:rgba(12,12,15,.7);backdrop-filter:blur(10px)}
+.menu-btn{display:none;width:34px;height:34px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--gray);align-items:center;justify-content:center;cursor:pointer}
 .search{flex:1;max-width:440px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 13px;color:var(--gray);font-size:13px;display:flex;gap:9px;align-items:center}
-.search svg{width:15px;height:15px;stroke:var(--gray2)}
+.search svg{width:15px;height:15px;stroke:var(--gray2);flex:none}
+.search input{background:none;border:none;outline:none;color:#fff;font:inherit;width:100%}
+.search input::placeholder{color:var(--gray)}
 .search kbd{margin-left:auto;background:#26262d;border:1px solid var(--line2);border-radius:5px;padding:1px 6px;font-size:10px;color:#9a9aa3;font-family:'JetBrains Mono',monospace}
 .topright{margin-left:auto;display:flex;gap:9px;align-items:center}
 .chip{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:11.5px;color:var(--gray);font-weight:500}
@@ -91,7 +97,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--w
 .panel .ph .seg span{padding:4px 10px;font-size:11px;color:var(--gray);cursor:pointer;font-weight:600}
 .panel .ph .seg span.on{background:#2a2a32;color:#fff}
 .chart{padding:22px 18px 14px;height:230px;display:flex;align-items:flex-end;gap:9px}
-.chart .col{flex:1;border-radius:5px 5px 0 0;position:relative;background:linear-gradient(180deg,#2a2a32,#1a1a20);cursor:pointer}
+.chart .col{flex:1;border-radius:5px 5px 0 0;position:relative;background:linear-gradient(180deg,#2a2a32,#1a1a20);cursor:pointer;min-height:4px}
 .chart .col.hi{background:linear-gradient(180deg,var(--orange2),var(--orange))}
 .chart .col span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--gray2);font-weight:600}
 .chart .col em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:4px;background:#000;color:#fff;font-size:10px;padding:2px 7px;border-radius:4px;opacity:0;transition:.15s;white-space:nowrap;font-style:normal;font-weight:600}
@@ -157,9 +163,10 @@ tbody tr:hover td{background:#181820}
 .bubble.out{background:linear-gradient(140deg,#2a1a10,#241609);border-radius:12px 12px 3px 12px;align-self:flex-end;color:#fed7aa;border:1px solid rgba(249,115,22,.18)}
 .bubble .t{font-size:10px;color:var(--gray2);margin-top:5px;display:block}
 .composer{margin-top:auto;display:flex;gap:9px;padding-top:12px;border-top:1px solid var(--line)}
-.composer .inp{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 14px;color:var(--gray);font-size:13px}
+.composer input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 14px;color:#fff;font-size:13px;font-family:inherit}
+.composer input:focus{outline:none;border-color:var(--orange)}
 .flow{padding:26px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.node{background:linear-gradient(180deg,#1f1f26,#181820);border:1px solid var(--line2);border-radius:11px;padding:11px 15px;display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;cursor:grab}
+.node{background:linear-gradient(180deg,#1f1f26,#181820);border:1px solid var(--line2);border-radius:11px;padding:11px 15px;display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600}
 .node .ni{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px}
 .node.trigger .ni{background:rgba(59,130,246,.15);color:#60a5fa}
 .node.cond .ni{background:rgba(245,158,11,.15);color:#fbbf24}
@@ -194,6 +201,8 @@ tbody tr:hover td{background:#181820}
 .field label{font-size:12px;color:var(--gray);font-weight:600;display:block;margin-bottom:6px}
 .field input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:#fff;font-size:13.5px;font-family:inherit}
 .field input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+.input-wrap{position:relative}
+.input-wrap button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gray);cursor:pointer;font-size:12px;padding:4px 6px}
 .mfa-input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:14px 13px;color:#fff;font-size:22px;letter-spacing:8px;text-align:center;font-family:'JetBrains Mono',monospace}
 .mfa-input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(249,115,22,.12)}
 .login-card .btn{width:100%;justify-content:center;margin-top:6px}
@@ -205,8 +214,19 @@ tbody tr:hover td{background:#181820}
 .user-menu .menu.on{display:block}
 .user-menu .menu button{width:100%;background:none;border:none;color:#d4d4d8;padding:9px 10px;text-align:left;border-radius:7px;cursor:pointer;font-size:12.5px;font-family:inherit}
 .user-menu .menu button:hover{background:#26262e;color:#fff}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.25s;z-index:70}
+.modal-bg.on{opacity:1;visibility:visible}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-46%) scale(.98);width:480px;max-width:92vw;background:#151519;border:1px solid var(--line2);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:.25s;z-index:71}
+.modal.on{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.modal .mh{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.modal .mh b{font-size:15px}
+.modal .mb{padding:20px}
+.modal .mf{padding:16px 20px;border-top:1px solid var(--line);display:flex;gap:9px;justify-content:flex-end}
+.empty{padding:40px 20px;text-align:center;color:var(--gray);font-size:13px}
+.kbd-hint{font-size:11px;color:var(--gray2);margin-top:10px}
+.side-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35}
 @media(max-width:1100px){.grid4{grid-template-columns:repeat(2,1fr)}.grid32,.grid2{grid-template-columns:1fr}.kanban{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}.inbox{grid-template-columns:1fr}.grid4{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{position:fixed;left:0;top:0;bottom:0;width:260px;transform:translateX(-100%);transition:.25s}.side.open{transform:none}.side-overlay.on{display:block}.menu-btn{display:inline-flex}.inbox{grid-template-columns:1fr}.grid4{grid-template-columns:1fr}.search kbd{display:none}.chip{display:none}}
 </style>
 </head>
 <body>
@@ -216,52 +236,53 @@ tbody tr:hover td{background:#181820}
   <div class="login-card">
     <div class="logo">S</div>
     <h2>Entrar na SVR Prospect</h2>
-    <p>Acesso seguro Ã  plataforma. Use suas credenciais.</p>
+    <p>Acesso seguro à plataforma. Use suas credenciais.</p>
     <div class="login-err" id="loginErr"></div>
 
     <div id="stepCreds">
-      <div class="field"><label>UsuÃ¡rio ou e-mail</label><input id="loginUser" autocomplete="username" placeholder="marcos ou thaynan"/></div>
-      <div class="field"><label>Senha</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Sua senha"/></div>
+      <div class="field"><label>Usuário ou e-mail</label><input id="loginUser" autocomplete="username" placeholder="marcos ou thaynan"/></div>
+      <div class="field"><label>Senha</label><div class="input-wrap"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Sua senha"/><button type="button" id="togglePass" onclick="togglePassword()">mostrar</button></div></div>
       <button class="btn" id="btnLogin" onclick="doLogin()">Continuar</button>
     </div>
 
     <div id="stepMfa" style="display:none">
       <div style="background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);border-radius:10px;padding:12px;margin-bottom:16px;font-size:12.5px;color:#fed7aa">
-        <b id="mfaUserName" style="color:#fff"></b>, digite o cÃ³digo de 6 dÃ­gitos do seu autenticador.
+        <b id="mfaUserName" style="color:#fff"></b>, digite o código de 6 dígitos do seu autenticador (ou código de backup).
       </div>
-      <div class="field"><label>CÃ³digo MFA</label><input id="mfaCode" class="mfa-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"/></div>
+      <div class="field"><label>Código MFA</label><input id="mfaCode" class="mfa-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"/></div>
       <button class="btn" id="btnMfa" onclick="doVerifyMfa()">Verificar e entrar</button>
       <button class="btn ghost" style="margin-top:8px" onclick="backToCreds()">Voltar</button>
     </div>
 
-    <div class="login-foot">SVR Prospect Â· acesso restrito Â· MFA obrigatÃ³rio</div>
+    <div class="login-foot">SVR Prospect · acesso restrito · MFA obrigatório</div>
   </div>
 </div>
 
 <!-- APP -->
 <div class="app">
-  <aside class="side">
-    <div class="brand"><div class="logo">S</div><div><b>SVR Prospect</b><small>InteligÃªncia comercial</small></div></div>
-    <div class="org-switch"><div class="oav">S</div><div style="flex:1"><b>SVR AgÃªncia</b><small>Plano Agency</small></div><span style="color:var(--gray2);font-size:9px">â–¼</span></div>
+  <div class="side-overlay" id="sideOverlay" onclick="closeSide()"></div>
+  <aside class="side" id="side">
+    <div class="brand"><div class="logo">S</div><div><b>SVR Prospect</b><small>Inteligência comercial</small></div></div>
+    <div class="org-switch"><div class="oav">S</div><div style="flex:1"><b>SVR Agência</b><small>Plano Agency</small></div><span style="color:var(--gray2);font-size:9px">▼</span></div>
     <nav class="nav" id="nav">
-      <div class="sec">OperaÃ§Ã£o</div>
-      <a class="on" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>VisÃ£o geral</a>
-      <a data-v="companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>Empresas<span class="badge">486</span></a>
+      <div class="sec">Operação</div>
+      <a class="on" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Visão geral</a>
+      <a data-v="companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>Empresas<span class="badge" id="badgeCompanies">486</span></a>
       <a data-v="crm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>CRM</a>
       <a data-v="campaigns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 11l18-8-8 18-2.5-7.5L3 11z"/></svg>Campanhas</a>
-      <a data-v="conversations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.4 8.4 0 01-9 8.4L3 21l1.1-4.6A8.4 8.4 0 0121 11.5z"/></svg>Conversas<span class="badge">3</span></a>
-      <div class="sec">InteligÃªncia</div>
-      <a data-v="automations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>AutomaÃ§Ãµes</a>
+      <a data-v="conversations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.4 8.4 0 01-9 8.4L3 21l1.1-4.6A8.4 8.4 0 0121 11.5z"/></svg>Conversas<span class="badge" id="badgeConvs">3</span></a>
+      <div class="sec">Inteligência</div>
+      <a data-v="automations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>Automações</a>
       <a data-v="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18M7 16l4-6 3 3 5-8"/></svg>Analytics</a>
       <div class="sec">Sistema</div>
-      <a data-v="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>SeguranÃ§a</a>
-      <a data-v="integrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 12h8M4 8h4v8H4zM16 8h4v8h-4z"/></svg>IntegraÃ§Ãµes</a>
+      <a data-v="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>Segurança</a>
+      <a data-v="integrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 12h8M4 8h4v8H4zM16 8h4v8h-4z"/></svg>Integrações</a>
       <a data-v="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Faturamento</a>
     </nav>
     <div class="side-foot">
-      <div class="status"><span class="led"></span> OrÃ§amento zero Â· worker online</div>
+      <div class="status"><span class="led"></span> Worker online</div>
       <div class="user-menu">
-        <div class="user" onclick="toggleUserMenu()"><div class="av" id="userAv">U</div><div style="flex:1"><b id="userName">UsuÃ¡rio</b><small id="userRole">â€”</small></div><span style="color:var(--gray2);font-size:10px">â‹¯</span></div>
+        <div class="user" onclick="toggleUserMenu()"><div class="av" id="userAv">U</div><div style="flex:1"><b id="userName">Usuário</b><small id="userRole">—</small></div><span style="color:var(--gray2);font-size:10px">⋯</span></div>
         <div class="menu" id="userMenu"><button onclick="doLogout()">Sair da conta</button></div>
       </div>
     </div>
@@ -269,11 +290,12 @@ tbody tr:hover td{background:#181820}
 
   <div class="main">
     <div class="topbar">
-      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Buscar empresas, leads, conversasâ€¦<kbd>âŒ˜K</kbd></div>
+      <button class="menu-btn" onclick="openSide()">☰</button>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="globalSearch" placeholder="Buscar empresas, leads, conversas…" oninput="onGlobalSearch(this.value)"/><kbd>Ctrl K</kbd></div>
       <div class="topright">
         <div class="chip"><span class="led"></span>Online</div>
-        <div class="icon-btn" onclick="toast('Nenhuma notificaÃ§Ã£o nova')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><span class="ding"></span></div>
-        <button class="btn ghost" onclick="toast('Nova pesquisa criada â€” job enfileirado')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
+        <div class="icon-btn" onclick="toast('Nenhuma notificação crítica')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><span class="ding"></span></div>
+        <button class="btn ghost" onclick="openModal('searchModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Pesquisar</button>
         <button class="btn" onclick="toast('Campanha criada em rascunho')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>Nova campanha</button>
       </div>
     </div>
@@ -281,34 +303,34 @@ tbody tr:hover td{background:#181820}
     <div class="content">
       <!-- OVERVIEW -->
       <section class="views on" id="v-overview">
-        <div class="page-head"><div><h1>VisÃ£o geral</h1><p>Painel operacional da SVR Prospect</p></div></div>
+        <div class="page-head"><div><h1>Visão geral</h1><p>Painel operacional da SVR Prospect</p></div></div>
         <div class="grid4">
-          <div class="card"><div class="k"><span class="dot"></span>Empresas</div><div class="v">1.284</div><div class="delta up">â–² 8,2% vs mÃªs anterior</div><div class="spark" data-h="30,40,35,50,45,60,55,70,65,80,75,88"></div></div>
-          <div class="card"><div class="k" style="color:var(--orange2)">Sem site</div><div class="v" style="color:var(--orange2)">486</div><div class="delta up">â–² 11,4% vs mÃªs anterior</div><div class="spark" data-h="50,55,48,62,60,70,66,75,72,85,80,92"></div></div>
-          <div class="card"><div class="k" style="color:#4ade80">Interessados</div><div class="v">32 <small style="color:var(--green)">+12%</small></div><div class="delta up">â–² 4 novos esta semana</div><div class="spark" data-h="10,20,18,30,28,40,36,48,44,55,52,62"></div></div>
-          <div class="card"><div class="k" style="color:#60a5fa">Pipeline</div><div class="v">R$ 24,5k</div><div class="delta up">â–² 6 propostas ativas</div><div class="spark" data-h="20,30,45,40,55,60,58,72,68,90,85,98"></div></div>
+          <div class="card"><div class="k"><span class="dot"></span>Empresas</div><div class="v" id="kCompanies">1.284</div><div class="delta up">▲ 8,2% vs mês anterior</div><div class="spark" data-h="30,40,35,50,45,60,55,70,65,80,75,88"></div></div>
+          <div class="card"><div class="k" style="color:var(--orange2)">Sem site</div><div class="v" style="color:var(--orange2)" id="kNoSite">486</div><div class="delta up">▲ 11,4% vs mês anterior</div><div class="spark" data-h="50,55,48,62,60,70,66,75,72,85,80,92"></div></div>
+          <div class="card"><div class="k" style="color:#4ade80">Interessados</div><div class="v" id="kInterested">32</div><div class="delta up">▲ 4 novos esta semana</div><div class="spark" data-h="10,20,18,30,28,40,36,48,44,55,52,62"></div></div>
+          <div class="card"><div class="k" style="color:#60a5fa">Pipeline</div><div class="v" id="kPipeline">R$ 24,5k</div><div class="delta up">▲ 6 propostas ativas</div><div class="spark" data-h="20,30,45,40,55,60,58,72,68,90,85,98"></div></div>
         </div>
         <div class="grid32">
-          <div class="panel"><div class="ph"><b>Oportunidades por perÃ­odo</b><div class="r"><div class="seg"><span class="on">12m</span><span>6m</span><span>30d</span></div></div></div><div class="chart" id="bigchart"></div></div>
-          <div class="panel"><div class="ph"><b>Funil de conversÃ£o</b><span class="r">todos os canais</span></div><div style="padding:20px 18px" id="funnel"></div></div>
+          <div class="panel"><div class="ph"><b>Oportunidades por período</b><div class="r"><div class="seg"><span class="on">12m</span><span>6m</span><span>30d</span></div></div></div><div class="chart" id="bigchart"></div></div>
+          <div class="panel"><div class="ph"><b>Funil de conversão</b><span class="r">todos os canais</span></div><div style="padding:20px 18px" id="funnel"></div></div>
         </div>
         <div class="grid2">
-          <div class="panel"><div class="ph"><b>Temperatura dos leads</b><span class="r">score &amp; confianÃ§a</span></div><div class="tbl-wrap"><table><thead><tr><th>Empresa</th><th>Status</th><th>Score</th></tr></thead><tbody id="tempLeads"></tbody></table></div></div>
+          <div class="panel"><div class="ph"><b>Temperatura dos leads</b><span class="r">score &amp; confiança</span></div><div class="tbl-wrap"><table><thead><tr><th>Empresa</th><th>Status</th><th>Score</th></tr></thead><tbody id="tempLeads"></tbody></table></div></div>
           <div class="panel"><div class="ph"><b>Atividade recente</b><span class="r">tempo real</span></div><div style="padding:8px 18px" id="activity"></div></div>
         </div>
       </section>
 
       <!-- COMPANIES -->
       <section class="views" id="v-companies">
-        <div class="page-head"><div><h1>Empresas</h1><p>Colombo Â· todos os segmentos Â· sem site localizado</p></div><div class="actions"><button class="btn ghost sm" onclick="toast('Filtros salvos')">Salvar filtro</button><button class="btn sm" onclick="toast('ImportaÃ§Ã£o CSV enfileirada')">Importar</button></div></div>
+        <div class="page-head"><div><h1>Empresas</h1><p id="companiesSub">Leads qualificados para prospecção</p></div><div class="actions"><button class="btn ghost sm" onclick="exportCompanies()">Exportar</button><button class="btn sm" onclick="openModal('searchModal')">Nova pesquisa</button></div></div>
         <div class="grid4">
-          <div class="card"><div class="k">Total</div><div class="v">1.284</div></div>
-          <div class="card"><div class="k" style="color:var(--orange2)">Sem site</div><div class="v" style="color:var(--orange2)">486</div></div>
-          <div class="card"><div class="k" style="color:var(--amber)">Em verificaÃ§Ã£o</div><div class="v">94</div></div>
-          <div class="card"><div class="k" style="color:#4ade80">ContatÃ¡veis</div><div class="v">312</div></div>
+          <div class="card"><div class="k">Total</div><div class="v" id="cTotal">1.284</div></div>
+          <div class="card"><div class="k" style="color:var(--orange2)">Sem site</div><div class="v" style="color:var(--orange2)" id="cNoSite">486</div></div>
+          <div class="card"><div class="k" style="color:var(--amber)">Em verificação</div><div class="v" id="cVerify">94</div></div>
+          <div class="card"><div class="k" style="color:#4ade80">Contatáveis</div><div class="v" id="cContact">312</div></div>
         </div>
-        <div class="panel"><div class="ph"><b>Resultados</b><span class="r">cursor Â· 100/pÃ¡gina Â· clique para detalhe</span></div>
-          <div class="tbl-wrap"><table id="companiesTable"><thead><tr><th>Empresa</th><th>Segmento</th><th>Cidade</th><th>Status do site</th><th>ConfianÃ§a</th><th>Score</th></tr></thead><tbody></tbody></table></div>
+        <div class="panel"><div class="ph"><b>Resultados</b><div class="r"><input id="companySearch" placeholder="Filtrar empresas..." oninput="filterCompanies()" style="background:var(--panel2);border:1px solid var(--line);color:#fff;border-radius:7px;padding:6px 10px;font:inherit;font-size:12px;width:220px"/></div></div>
+          <div class="tbl-wrap"><table id="companiesTable"><thead><tr><th>Empresa</th><th>Segmento</th><th>Cidade</th><th>Status do site</th><th>Confiança</th><th>Score</th></tr></thead><tbody id="companiesBody"></tbody></table></div>
         </div>
       </section>
 
@@ -320,164 +342,129 @@ tbody tr:hover td{background:#181820}
 
       <!-- CAMPAIGNS -->
       <section class="views" id="v-campaigns">
-        <div class="page-head"><div><h1>Campanhas</h1><p>Somente contatos elegÃ­veis e autorizados Â· idempotÃªncia ativa</p></div><div class="actions"><button class="btn sm" onclick="toast('Campanha criada em rascunho')">+ Nova</button></div></div>
+        <div class="page-head"><div><h1>Campanhas</h1><p>Somente contatos elegíveis e autorizados · idempotência ativa</p></div><div class="actions"><button class="btn sm" onclick="toast('Campanha criada em rascunho')">+ Nova</button></div></div>
         <div class="grid4">
           <div class="card"><div class="k">Rascunhos</div><div class="v">7</div></div>
           <div class="card"><div class="k" style="color:#60a5fa">Na fila</div><div class="v">2</div></div>
           <div class="card"><div class="k">Enviadas</div><div class="v">148</div></div>
           <div class="card"><div class="k" style="color:#4ade80">Respostas +</div><div class="v">23</div></div>
         </div>
-        <div class="panel"><div class="ph"><b>Campanhas</b><span class="r">canal Â· status</span></div>
-          <div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Canal</th><th>Estado</th><th>Entregues</th><th>Respostas</th><th>Taxa</th></tr></thead><tbody>
-            <tr><td><b>Colombo Â· Barbearias</b></td><td><span class="tag n">WhatsApp</span></td><td><span class="tag g">Enviada</span></td><td>42</td><td>9</td><td><span class="score h">21%</span></td></tr>
-            <tr><td><b>Curitiba Â· Academias</b></td><td><span class="tag n">Gmail</span></td><td><span class="tag b">Na fila</span></td><td>0</td><td>0</td><td>â€”</td></tr>
-            <tr><td><b>Automotivo Â· Sul</b></td><td><span class="tag n">Instagram</span></td><td><span class="tag a">RevisÃ£o</span></td><td>0</td><td>0</td><td>â€”</td></tr>
-          </tbody></table></div>
+        <div class="panel"><div class="ph"><b>Campanhas</b><span class="r">canal · status</span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Canal</th><th>Estado</th><th>Entregues</th><th>Respostas</th><th>Taxa</th></tr></thead><tbody id="campaignsBody"></tbody></table></div>
         </div>
       </section>
 
       <!-- CONVERSATIONS -->
       <section class="views" id="v-conversations">
-        <div class="page-head"><div><h1>Conversas</h1><p>Smart Inbox Â· respostas dentro das regras de cada canal</p></div></div>
+        <div class="page-head"><div><h1>Conversas</h1><p>Smart Inbox · respostas dentro das regras de cada canal</p></div></div>
         <div class="panel" style="margin:0"><div class="inbox">
-          <div class="list">
-            <div class="lh">Inbox <span class="tag o" style="margin-left:auto">3 novas</span></div>
-            <div class="conv on"><div class="cav" style="color:#fb923c">BN</div><div class="info"><b>Barbearia Nobre<span>2 min</span></b><small>â€œPodemos ver a demonstraÃ§Ã£o ðŸ‘€â€</small></div><span class="unread"></span></div>
-            <div class="conv"><div class="cav">SF</div><div class="info"><b>Studio Forma<span>18 min</span></b><small>â€œQuanto custa o site?â€</small></div><span class="unread"></span></div>
-            <div class="conv"><div class="cav">OP</div><div class="info"><b>Oficina Prime<span>1h</span></b><small>â€œManda mais exemplosâ€</small></div><span class="unread"></span></div>
-            <div class="conv"><div class="cav">PT</div><div class="info"><b>Padaria Trigo<span>3h</span></b><small>â€œJÃ¡ temos site, obrigado.â€</small></div></div>
-          </div>
-          <div class="chat">
-            <div class="chat-h"><div class="cav" style="width:36px;height:36px;border-radius:10px">BN</div><div><b>Barbearia Nobre</b><br><small style="color:var(--gray)">WhatsApp Â· Colombo</small></div><span class="tag o" style="margin-left:auto">Interessado</span></div>
-            <div class="bubble in">Oi! Vi que vocÃªs nÃ£o tÃªm site. Podemos ver a demonstraÃ§Ã£o? <span class="t">14:22</span></div>
-            <div class="bubble out">Claro! Segue o link privado, sem compromisso. ðŸ™‚ <span class="t">14:24</span></div>
-            <div class="bubble in">Gostei muito do layout. Quanto fica pra colocar no ar? <span class="t">14:31</span></div>
-            <div class="composer"><div class="inp">Responderâ€¦</div><button class="btn" onclick="toast('Rascunho salvo para revisÃ£o')">Enviar</button></div>
+          <div class="list"><div class="lh">Inbox <span class="tag o" style="margin-left:auto" id="unreadCount">3 novas</span></div><div id="convList"></div></div>
+          <div class="chat" id="chatPane">
+            <div class="chat-h"><div class="cav" id="chatAv" style="width:36px;height:36px;border-radius:10px">BN</div><div><b id="chatName">Barbearia Nobre</b><br><small style="color:var(--gray)" id="chatMeta">WhatsApp · Colombo</small></div><span class="tag o" style="margin-left:auto" id="chatStage">Interessado</span></div>
+            <div id="chatMsgs" style="display:flex;flex-direction:column;gap:11px;flex:1;overflow-y:auto"></div>
+            <div class="composer"><input id="chatInput" placeholder="Responder…" onkeydown="if(event.key==='Enter')sendMsg()"/><button class="btn" onclick="sendMsg()">Enviar</button></div>
           </div>
         </div></div>
       </section>
 
       <!-- AUTOMATIONS -->
       <section class="views" id="v-automations">
-        <div class="page-head"><div><h1>AutomaÃ§Ãµes</h1><p>Construtor visual Â· validaÃ§Ã£o de grafo Â· execuÃ§Ã£o idempotente</p></div><div class="actions"><button class="btn ghost sm" onclick="toast('SimulaÃ§Ã£o rodou em dry-run')">â–¶ Simular</button><button class="btn sm" onclick="toast('Novo fluxo em rascunho')">+ Fluxo</button></div></div>
+        <div class="page-head"><div><h1>Automações</h1><p>Construtor visual · validação de grafo · execução idempotente</p></div><div class="actions"><button class="btn ghost sm" onclick="toast('Simulação rodou em dry-run')">▶ Simular</button><button class="btn sm" onclick="toast('Novo fluxo em rascunho')">+ Fluxo</button></div></div>
         <div class="grid4">
           <div class="card"><div class="k"><span class="dot"></span>Fluxos ativos</div><div class="v">3</div><div class="delta up">2 pausados</div></div>
           <div class="card"><div class="k" style="color:#4ade80">Runs hoje</div><div class="v">18</div><div class="delta up">94% sucesso</div></div>
-          <div class="card"><div class="k" style="color:var(--amber)">Aguardando</div><div class="v">1</div><div class="delta down">aÃ§Ã£o crÃ­tica pendente</div></div>
-          <div class="card"><div class="k" style="color:#f87171">Falhas 24h</div><div class="v" style="color:#f87171">2</div><div class="delta down">retry automÃ¡tico</div></div>
+          <div class="card"><div class="k" style="color:var(--amber)">Aguardando</div><div class="v">1</div><div class="delta down">ação crítica pendente</div></div>
+          <div class="card"><div class="k" style="color:#f87171">Falhas 24h</div><div class="v" style="color:#f87171">2</div><div class="delta down">retry automático</div></div>
         </div>
         <div class="grid32">
-          <div class="panel">
-            <div class="ph"><b>ProspecÃ§Ã£o diÃ¡ria</b><span class="tag g" style="margin-left:10px">v3 Â· ativo</span><span class="r">Ãºltima run hÃ¡ 4h</span></div>
+          <div class="panel"><div class="ph"><b>Prospecção diária</b><span class="tag g" style="margin-left:10px">v3 · ativo</span><span class="r">última run há 4h</span></div>
             <div class="flow">
-              <div class="node trigger"><span class="ni">â°</span><div><b>Agendar</b><small>diÃ¡rio Â· 9h</small></div></div><span class="arrow">â†’</span>
-              <div class="node action"><span class="ni">ðŸ”</span><div><b>Pesquisar</b><small>colombo Â· sem site</small></div></div><span class="arrow">â†’</span>
-              <div class="node cond"><span class="ni">âš–</span><div><b>Score &gt; 80</b><small>condiÃ§Ã£o</small></div></div><span class="arrow">â†’</span>
-              <div class="node approve"><span class="ni">âœ…</span><div><b>Validar</b><small>elegibilidade</small></div></div><span class="arrow">â†’</span>
-              <div class="node action"><span class="ni">ðŸ“¨</span><div><b>Preparar</b><small>abordagem</small></div></div><span class="arrow">â†’</span>
-              <div class="node action"><span class="ni">ðŸ“</span><div><b>Registrar</b><small>CRM</small></div></div>
-            </div>
-            <div style="padding:0 20px 18px;display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn ghost sm" onclick="toast('NÃ³ de condiÃ§Ã£o adicionado')">+ CondiÃ§Ã£o</button>
-              <button class="btn ghost sm" onclick="toast('NÃ³ de aÃ§Ã£o adicionado')">+ AÃ§Ã£o</button>
-              <button class="btn ghost sm" onclick="toast('NÃ³ de aprovaÃ§Ã£o adicionado')">+ AprovaÃ§Ã£o</button>
-              <span style="margin-left:auto;color:var(--gray2);font-size:11px;align-self:center">grafo vÃ¡lido Â· sem ciclos</span>
+              <div class="node trigger"><span class="ni">⏰</span><div><b>Agendar</b><small>diário · 9h</small></div></div><span class="arrow">→</span>
+              <div class="node action"><span class="ni">🔍</span><div><b>Pesquisar</b><small>colombo · sem site</small></div></div><span class="arrow">→</span>
+              <div class="node cond"><span class="ni">⚖</span><div><b>Score &gt; 80</b><small>condição</small></div></div><span class="arrow">→</span>
+              <div class="node approve"><span class="ni">✅</span><div><b>Validar</b><small>elegibilidade</small></div></div><span class="arrow">→</span>
+              <div class="node action"><span class="ni">📨</span><div><b>Preparar</b><small>abordagem</small></div></div><span class="arrow">→</span>
+              <div class="node action"><span class="ni">📝</span><div><b>Registrar</b><small>CRM</small></div></div>
             </div>
           </div>
-          <div class="panel"><div class="ph"><b>ConfiguraÃ§Ã£o</b><span class="r">nÃ³: Validar</span></div>
+          <div class="panel"><div class="ph"><b>Configuração</b><span class="r">nó: Validar</span></div>
             <div style="padding:16px 18px">
               <div class="sect-title" style="margin-top:0">Gatilho</div>
-              <div class="kv"><span class="kk">Tipo</span><span class="vv">HorÃ¡rio</span></div>
+              <div class="kv"><span class="kk">Tipo</span><span class="vv">Horário</span></div>
               <div class="kv"><span class="kk">Cron</span><span class="vv mono">0 9 * * *</span></div>
               <div class="kv"><span class="kk">Fuso</span><span class="vv">America/Sao_Paulo</span></div>
               <div class="sect-title">Limites</div>
-              <div class="kv"><span class="kk">MÃ¡x./execuÃ§Ã£o</span><span class="vv">50 leads</span></div>
+              <div class="kv"><span class="kk">Máx./execução</span><span class="vv">50 leads</span></div>
               <div class="kv"><span class="kk">Quota msg/dia</span><span class="vv">30</span></div>
-              <div class="kv"><span class="kk">Timeout/nÃ³</span><span class="vv">30s</span></div>
-              <div class="kv"><span class="kk">Retries</span><span class="vv">3 Â· backoff</span></div>
-              <div class="sect-title">AprovaÃ§Ã£o humana</div>
-              <div class="kv"><span class="kk">ObrigatÃ³ria</span><span class="vv"><span class="tag g">sim</span></span></div>
-              <div class="kv"><span class="kk">Aprovador</span><span class="vv">Owner</span></div>
+              <div class="sect-title">Aprovação humana</div>
+              <div class="kv"><span class="kk">Obrigatória</span><span class="vv"><span class="tag g">sim</span></span></div>
             </div>
           </div>
-        </div>
-        <div class="panel"><div class="ph"><b>ExecuÃ§Ãµes</b><div class="r"><div class="seg"><span class="on">Todas</span><span>Sucesso</span><span>Falhas</span></div></div></div>
-          <div class="tbl-wrap"><table><thead><tr><th>Run</th><th>Fluxo</th><th>Estado</th><th>InÃ­cio</th><th>DuraÃ§Ã£o</th><th>Tentativas</th><th>Detalhe</th></tr></thead><tbody>
-            <tr onclick="toast('Abrindo trace')"><td class="mono">wf_a91f</td><td>ProspecÃ§Ã£o diÃ¡ria</td><td><span class="tag g">succeeded</span></td><td>hoje 09:00</td><td>2,4s</td><td>1</td><td style="color:var(--gray2)">12 leads Â· 8 elegÃ­veis</td></tr>
-            <tr onclick="toast('Abrindo trace')"><td class="mono">wf_a91e</td><td>ProspecÃ§Ã£o diÃ¡ria</td><td><span class="tag g">succeeded</span></td><td>ontem 09:00</td><td>2,1s</td><td>1</td><td style="color:var(--gray2)">9 leads Â· 5 elegÃ­veis</td></tr>
-            <tr onclick="toast('AprovaÃ§Ã£o aberta')"><td class="mono">wf_a91d</td><td>ProspecÃ§Ã£o diÃ¡ria</td><td><span class="tag a">waiting_approval</span></td><td>ontem 09:00</td><td>â€”</td><td>1</td><td style="color:var(--gray2)">1 aÃ§Ã£o aguardando owner</td></tr>
-            <tr onclick="toast('Trace de falha')"><td class="mono">wf_a91c</td><td>ReavaliaÃ§Ã£o semanal</td><td><span class="tag r">failed</span></td><td>2 dias</td><td>0,3s</td><td>3</td><td style="color:var(--gray2)">provedor indisponÃ­vel</td></tr>
-          </tbody></table></div>
         </div>
       </section>
 
       <!-- ANALYTICS -->
       <section class="views" id="v-analytics">
-        <div class="page-head"><div><h1>Analytics</h1><p>Encontrados â†’ elegÃ­veis â†’ entregues â†’ respostas â†’ vendas</p></div></div>
+        <div class="page-head"><div><h1>Analytics</h1><p>Encontrados → elegíveis → entregues → respostas → vendas</p></div></div>
         <div class="grid4">
           <div class="card"><div class="k">Encontrados</div><div class="v">1.284</div></div>
-          <div class="card"><div class="k">ElegÃ­veis</div><div class="v">660</div></div>
+          <div class="card"><div class="k">Elegíveis</div><div class="v">660</div></div>
           <div class="card"><div class="k" style="color:var(--green)">Vendas</div><div class="v" style="color:var(--green)">13</div></div>
           <div class="card"><div class="k">CAC</div><div class="v">R$ 42</div></div>
         </div>
-        <div class="panel"><div class="ph"><b>ProjeÃ§Ã£o financeira</b><span class="r">hipotÃ©tica Â· nÃ£o Ã© resultado real</span></div>
+        <div class="panel"><div class="ph"><b>Projeção financeira</b><span class="r">hipotética · não é resultado real</span></div>
           <div style="padding:20px 18px;font-size:13px;line-height:2;color:var(--gray)">
-            30 contatos/dia Ã— 22 dias = <b style="color:#fff">660</b><br>
-            conversÃ£o 2% = <b style="color:#fff">13,2 vendas</b> esperadas<br>
+            30 contatos/dia × 22 dias = <b style="color:#fff">660</b><br>
+            conversão 2% = <b style="color:#fff">13,2 vendas</b> esperadas<br>
             ticket R$ 797 = <b style="color:var(--orange2)">R$ 10.520,40</b> brutos<br>
-            manutenÃ§Ã£o R$ 79,90 = <b style="color:var(--green)">R$ 1.054,68/mÃªs</b> recorrente
+            manutenção R$ 79,90 = <b style="color:var(--green)">R$ 1.054,68/mês</b> recorrente
           </div>
         </div>
       </section>
 
       <!-- SECURITY -->
       <section class="views" id="v-security">
-        <div class="page-head"><div><h1>SeguranÃ§a</h1><p>Security Center Â· OWASP ASVS 5.0 L2 Â· RLS deny-by-default</p></div><div class="actions"><button class="btn ghost sm" onclick="toast('RelatÃ³rio exportado')">Exportar log</button></div></div>
+        <div class="page-head"><div><h1>Segurança</h1><p>Security Center · OWASP ASVS 5.0 L2 · RLS deny-by-default</p></div><div class="actions"><button class="btn ghost sm" onclick="exportSecurity()">Exportar log</button></div></div>
         <div class="grid32">
-          <div class="panel"><div class="ph"><b>Postura de seguranÃ§a</b><span class="r">categorias ASVS</span></div><div style="padding:18px" id="asvsGrid"></div></div>
-          <div class="panel" style="border-color:rgba(239,68,68,.3)"><div class="ph"><b style="color:#f87171">Modo emergÃªncia</b><span class="tag r" style="margin-left:auto">kill-switch</span></div>
+          <div class="panel"><div class="ph"><b>Postura de segurança</b><span class="r">categorias ASVS</span></div><div style="padding:18px" id="asvsGrid"></div></div>
+          <div class="panel" style="border-color:rgba(239,68,68,.3)"><div class="ph"><b style="color:#f87171">Modo emergência</b><span class="tag r" style="margin-left:auto">kill-switch</span></div>
             <div style="padding:18px">
-              <p style="color:var(--gray);font-size:12.5px;line-height:1.7;margin-bottom:14px">Pausa campanhas e workers, revoga sessÃµes e tokens, bloqueia novos envios. Auditado.</p>
-              <button class="btn danger" style="width:100%;justify-content:center" onclick="toast('MODO EMERGÃŠNCIA ativado')">Acionar kill-switch</button>
+              <p style="color:var(--gray);font-size:12.5px;line-height:1.7;margin-bottom:14px">Pausa campanhas e workers, revoga sessões e tokens, bloqueia novos envios. Auditado.</p>
+              <button class="btn danger" style="width:100%;justify-content:center" onclick="openModal('killModal')">Acionar kill-switch</button>
             </div>
           </div>
         </div>
         <div class="grid4">
-          <div class="card"><div class="k">SessÃµes ativas</div><div class="v">4</div><div class="delta up">todas com MFA</div></div>
+          <div class="card"><div class="k">Sessões ativas</div><div class="v">4</div><div class="delta up">todas com MFA</div></div>
           <div class="card"><div class="k">Logins 24h</div><div class="v">12</div><div class="delta up">3 dispositivos</div></div>
           <div class="card"><div class="k" style="color:#f87171">Falhas auth</div><div class="v" style="color:#f87171">2</div><div class="delta down">rate-limit ativo</div></div>
           <div class="card"><div class="k" style="color:var(--amber)">Bloqueios RLS</div><div class="v" style="color:var(--amber)">7</div><div class="delta up">isolamento ok</div></div>
         </div>
-        <div class="panel"><div class="ph"><b>Eventos de seguranÃ§a</b><div class="r"><div class="seg"><span class="on">24h</span><span>7d</span><span>30d</span></div></div></div>
+        <div class="panel"><div class="ph"><b>Eventos de segurança</b><div class="r"><div class="seg"><span class="on">24h</span><span>7d</span><span>30d</span></div></div></div>
           <div class="tbl-wrap"><table><thead><tr><th>Tipo</th><th>Severidade</th><th>Detalhe</th><th>Ator</th><th>Quando</th></tr></thead><tbody id="securityTable"></tbody></table></div>
         </div>
       </section>
 
       <!-- INTEGRATIONS -->
       <section class="views" id="v-integrations">
-        <div class="page-head"><div><h1>IntegraÃ§Ãµes</h1><p>OAuth oficial Â· escopos mÃ­nimos Â· tokens criptografados</p></div></div>
-        <div class="grid2">
-          <div class="panel"><div class="ph"><b>WhatsApp Business</b><span class="tag g" style="margin-left:auto">Conectado</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px">Webhooks ativos Â· modelos aprovados Â· janela de atendimento ok.</div></div>
-          <div class="panel"><div class="ph"><b>Gmail</b><span class="tag g" style="margin-left:auto">Conectado</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px">Escopo: gmail.send Â· refresh token rotativo.</div></div>
-          <div class="panel"><div class="ph"><b>Instagram Profissional</b><span class="tag a" style="margin-left:auto">Pendente</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px">Aguardando aprovaÃ§Ã£o de permissÃµes Meta.</div></div>
-          <div class="panel"><div class="ph"><b>Supabase</b><span class="tag g" style="margin-left:auto">Conectado</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px">RLS ativo Â· 30 tabelas Â· backup diÃ¡rio.</div></div>
-        </div>
+        <div class="page-head"><div><h1>Integrações</h1><p>OAuth oficial · escopos mínimos · tokens criptografados</p></div></div>
+        <div class="grid2" id="integrationsGrid"></div>
       </section>
 
       <!-- BILLING -->
       <section class="views" id="v-billing">
-        <div class="page-head"><div><h1>Faturamento</h1><p>Plano Agency Â· preÃ§os hipotÃ©ticos</p></div></div>
+        <div class="page-head"><div><h1>Faturamento</h1><p>Plano Agency · preços hipotéticos</p></div></div>
         <div class="grid4">
-          <div class="card"><div class="k">Plano atual</div><div class="v" style="font-size:22px">Agency</div><div class="delta up">R$ 249,90/mÃªs</div></div>
-          <div class="card"><div class="k">PrÃ³xima cobranÃ§a</div><div class="v" style="font-size:20px">01 jan</div></div>
-          <div class="card"><div class="k">Uso â€” buscas</div><div class="v">4.2k</div></div>
-          <div class="card"><div class="k">Uso â€” mensagens</div><div class="v">148</div></div>
+          <div class="card"><div class="k">Plano atual</div><div class="v" style="font-size:22px">Agency</div><div class="delta up">R$ 249,90/mês</div></div>
+          <div class="card"><div class="k">Próxima cobrança</div><div class="v" style="font-size:20px">01 jan</div></div>
+          <div class="card"><div class="k">Uso — buscas</div><div class="v">4.2k</div></div>
+          <div class="card"><div class="k">Uso — mensagens</div><div class="v">148</div></div>
         </div>
-        <div class="panel"><div class="ph"><b>Planos</b><span class="r">valores hipotÃ©ticos</span></div>
-          <div class="tbl-wrap"><table><thead><tr><th>Plano</th><th>PreÃ§o</th><th>Perfil</th><th>Estado</th></tr></thead><tbody>
-            <tr><td>Free</td><td>R$ 0</td><td>avaliaÃ§Ã£o limitada</td><td><span class="tag n">disponÃ­vel</span></td></tr>
-            <tr><td>Starter</td><td>R$ 39,90</td><td>freelancer</td><td><span class="tag n">disponÃ­vel</span></td></tr>
-            <tr><td>Professional</td><td>R$ 99,90</td><td>automaÃ§Ãµes</td><td><span class="tag n">disponÃ­vel</span></td></tr>
+        <div class="panel"><div class="ph"><b>Planos</b><span class="r">valores hipotéticos</span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Plano</th><th>Preço</th><th>Perfil</th><th>Estado</th></tr></thead><tbody>
+            <tr><td>Free</td><td>R$ 0</td><td>avaliação limitada</td><td><span class="tag n">disponível</span></td></tr>
+            <tr><td>Starter</td><td>R$ 39,90</td><td>freelancer</td><td><span class="tag n">disponível</span></td></tr>
+            <tr><td>Professional</td><td>R$ 99,90</td><td>automações</td><td><span class="tag n">disponível</span></td></tr>
             <tr><td>Agency</td><td>R$ 249,90</td><td>equipes</td><td><span class="tag g">atual</span></td></tr>
           </tbody></table></div>
         </div>
@@ -491,65 +478,87 @@ tbody tr:hover td{background:#181820}
 <div class="drawer" id="drawer">
   <div class="drawer-h">
     <div class="cav" id="dAv">BN</div>
-    <div style="flex:1"><b id="dName">Barbearia Nobre</b><small id="dSeg">Beleza Â· Colombo</small></div>
-    <div class="icon-btn" onclick="closeDrawer()">âœ•</div>
+    <div style="flex:1"><b id="dName">Barbearia Nobre</b><small id="dSeg">Beleza · Colombo</small></div>
+    <div class="icon-btn" onclick="closeDrawer()">✕</div>
   </div>
   <div class="drawer-b">
-    <div class="sect-title">DiagnÃ³stico</div>
-    <div class="kv"><span class="kk">Status do site</span><span class="vv" id="dStatus">NÃ£o localizado</span></div>
+    <div class="sect-title">Diagnóstico</div>
+    <div class="kv"><span class="kk">Status do site</span><span class="vv" id="dStatus">Não localizado</span></div>
     <div class="kv"><span class="kk">Score comercial</span><span class="vv"><span class="score h" id="dScore">95</span> /100</span></div>
-    <div class="kv"><span class="kk">ConfianÃ§a</span><span class="vv" id="dConf">94%</span></div>
+    <div class="kv"><span class="kk">Confiança</span><span class="vv" id="dConf">94%</span></div>
     <div class="kv"><span class="kk">Fonte</span><span class="vv" id="dSource">CNPJ aberto</span></div>
-    <div class="sect-title">EvidÃªncias</div>
-    <div class="evidence"><span class="ei">ðŸŒ</span><div>Sem domÃ­nio em 3 fontes autorizadas</div></div>
-    <div class="evidence"><span class="ei">ðŸ“±</span><div>Instagram ativo Â· presenÃ§a social verificada</div></div>
-    <div class="evidence"><span class="ei">ðŸ“</span><div>EndereÃ§o confirmado Â· cadastro consistente</div></div>
+    <div class="sect-title">Evidências</div>
+    <div class="evidence"><span class="ei">🌐</span><div>Sem domínio em 3 fontes autorizadas</div></div>
+    <div class="evidence"><span class="ei">📱</span><div>Instagram ativo · presença social verificada</div></div>
+    <div class="evidence"><span class="ei">📍</span><div>Endereço confirmado · cadastro consistente</div></div>
     <div class="sect-title">Contatos</div>
     <div class="kv"><span class="kk">Telefone</span><span class="vv mono" id="dPhone">(41) 9xxxx-xxxx</span></div>
-    <div class="kv"><span class="kk">WhatsApp</span><span class="vv" id="dWa"><span class="tag g">vÃ¡lido</span></span></div>
+    <div class="kv"><span class="kk">WhatsApp</span><span class="vv" id="dWa"><span class="tag g">válido</span></span></div>
   </div>
   <div class="drawer-f">
-    <button class="btn ghost" style="flex:1" onclick="toast('Lead arquivado')">Arquivar</button>
+    <button class="btn ghost" style="flex:1" onclick="toast('Lead arquivado');closeDrawer()">Arquivar</button>
     <button class="btn" style="flex:1" onclick="toast('Lead movido para Contatados');closeDrawer()">Criar abordagem</button>
   </div>
 </div>
 
-<div class="toast" id="toast"><span class="ti">âœ“</span><span id="toastMsg"></span></div>
+<!-- Modals -->
+<div class="modal-bg" id="modalBg" onclick="closeModal()"></div>
+<div class="modal" id="searchModal">
+  <div class="mh"><b>Nova pesquisa</b><div class="icon-btn" style="margin-left:auto" onclick="closeModal()">✕</div></div>
+  <div class="mb">
+    <div class="field"><label>Região</label><input id="sCity" value="Colombo, PR"/></div>
+    <div class="field"><label>Segmento</label><input id="sSeg" placeholder="Ex: barbearias, academias"/></div>
+    <div class="field"><label>Filtro</label><input id="sFilter" value="Sem site" /></div>
+    <div class="kbd-hint">A pesquisa cria um job e registra no histórico.</div>
+  </div>
+  <div class="mf"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" onclick="runSearch()">Criar pesquisa</button></div>
+</div>
+<div class="modal" id="killModal">
+  <div class="mh"><b style="color:#f87171">Confirmar kill-switch</b><div class="icon-btn" style="margin-left:auto" onclick="closeModal()">✕</div></div>
+  <div class="mb">
+    <p style="color:var(--gray);font-size:13px;line-height:1.7">Isso pausa campanhas e workers, revoga sessões ativas e bloqueia novos envios. A ação será auditada.</p>
+    <div class="field" style="margin-top:14px"><label>Digite CONFIRMAR para prosseguir</label><input id="killConfirm" placeholder="CONFIRMAR"/></div>
+  </div>
+  <div class="mf"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn danger" onclick="confirmKill()">Acionar</button></div>
+</div>
+
+<div class="toast" id="toast"><span class="ti">✓</span><span id="toastMsg"></span></div>
 
 <script>
 /* ========== State ========== */
-const API = ''; // same origin
+const API = '';
 let sessionToken = localStorage.getItem('svr_token') || '';
 let sessionUser = null;
 let mfaChallenge = '';
+let activeConv = 0;
+let companies = [];
+let conversations = [];
 
 /* ========== Helpers ========== */
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
-function toast(msg){
+function toast(msg, bad){
   const el = $('#toast');
   $('#toastMsg').textContent = msg;
+  el.querySelector('.ti').textContent = bad ? '!' : '✓';
+  el.querySelector('.ti').style.background = bad ? 'rgba(239,68,68,.15)' : 'rgba(34,197,94,.15)';
+  el.querySelector('.ti').style.color = bad ? '#f87171' : 'var(--green)';
+  el.style.borderLeftColor = bad ? 'var(--red)' : 'var(--orange)';
   el.classList.add('on');
   clearTimeout(window._ttd);
   window._ttd = setTimeout(() => el.classList.remove('on'), 2800);
 }
-function showErr(msg){
-  const el = $('#loginErr');
-  el.textContent = msg;
-  el.classList.toggle('on', !!msg);
-}
-function setLoading(btn, on, label){
-  btn.disabled = on;
-  btn.textContent = on ? 'Aguardeâ€¦' : label;
-}
+function showErr(msg){ const el=$('#loginErr'); el.textContent=msg; el.classList.toggle('on', !!msg); }
+function setLoading(btn, on, label){ btn.disabled=on; btn.textContent=on?'Aguarde…':label; }
+
 async function api(path, opts = {}){
   const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
   if (sessionToken) headers['Authorization'] = 'Bearer ' + sessionToken;
   const res = await fetch(API + path, { ...opts, headers });
   const text = await res.text();
-  let data = {};
-  try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text }; }
-  if (!res.ok) throw Object.assign(new Error(data.message || 'Erro na requisiÃ§Ã£o'), { status: res.status, data });
+  let data = {}; try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text }; }
+  if (res.status === 401 && !path.startsWith('/api/auth/')) { forceLogout('Sessão expirada. Faça login novamente.'); throw Object.assign(new Error('unauthorized'), {status:401,data}); }
+  if (!res.ok) throw Object.assign(new Error(data.message || 'Erro na requisição'), { status: res.status, data });
   return data;
 }
 
@@ -557,221 +566,292 @@ async function api(path, opts = {}){
 function showApp(user){
   sessionUser = user;
   $('#login').classList.add('hide');
-  const name = user?.name || 'UsuÃ¡rio';
+  const name = user?.name || 'Usuário';
   const role = (user?.role || '').replace('_', ' ');
   $('#userName').textContent = name;
-  $('#userRole').textContent = role ? role.charAt(0).toUpperCase() + role.slice(1) + ' Â· SVR AgÃªncia' : 'SVR AgÃªncia';
+  $('#userRole').textContent = role ? role.charAt(0).toUpperCase() + role.slice(1) + ' · SVR Agência' : 'SVR Agência';
   $('#userAv').textContent = name.split(/\s+/).map(p => p[0]).slice(0,2).join('').toUpperCase();
+  loadData();
 }
-function showLogin(){
-  $('#login').classList.remove('hide');
-  $('#stepCreds').style.display = '';
-  $('#stepMfa').style.display = 'none';
-  showErr('');
-}
+function showLogin(){ $('#login').classList.remove('hide'); $('#stepCreds').style.display=''; $('#stepMfa').style.display='none'; showErr(''); }
+function forceLogout(msg){ sessionToken=''; sessionUser=null; localStorage.removeItem('svr_token'); showLogin(); if(msg) showErr(msg); }
 
 async function doLogin(){
   showErr('');
   const login = $('#loginUser').value.trim();
   const password = $('#loginPass').value;
-  if (!login || !password) { showErr('Informe usuÃ¡rio e senha.'); return; }
-  const btn = $('#btnLogin');
-  setLoading(btn, true, 'Continuar');
+  if (!login || !password) { showErr('Informe usuário e senha.'); return; }
+  localStorage.setItem('svr_last_user', login);
+  const btn = $('#btnLogin'); setLoading(btn, true, 'Continuar');
   try {
-    const data = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ login, password }) });
+    const data = await api('/api/auth/login', { method:'POST', body: JSON.stringify({ login, password }) });
     if (data.mfa_required && data.challenge) {
       mfaChallenge = data.challenge;
-      $('#stepCreds').style.display = 'none';
-      $('#stepMfa').style.display = '';
+      $('#stepCreds').style.display='none'; $('#stepMfa').style.display='';
       $('#mfaUserName').textContent = data.user?.name || login;
-      $('#mfaCode').value = '';
-      $('#mfaCode').focus();
+      $('#mfaCode').value=''; $('#mfaCode').focus();
     } else if (data.token) {
-      sessionToken = data.token;
-      localStorage.setItem('svr_token', sessionToken);
-      showApp(data.user);
-      toast('Login realizado');
-    } else {
-      showErr('Resposta inesperada do servidor.');
-    }
-  } catch (e) {
-    showErr(e.message || 'Falha no login.');
-  } finally {
-    setLoading(btn, false, 'Continuar');
-  }
+      sessionToken = data.token; localStorage.setItem('svr_token', sessionToken); showApp(data.user); toast('Login realizado');
+    } else { showErr(data.message || 'Resposta inesperada do servidor.'); }
+  } catch(e){ if(e.status!==401) showErr(e.message || 'Falha no login.'); else showErr(e.message); }
+  finally { setLoading(btn,false,'Continuar'); }
 }
 
 async function doVerifyMfa(){
   showErr('');
-  const code = $('#mfaCode').value.replace(/\D/g, '').slice(0,6);
-  if (code.length < 6) { showErr('Informe o cÃ³digo MFA de 6 dÃ­gitos.'); return; }
-  const btn = $('#btnMfa');
-  setLoading(btn, true, 'Verificar e entrar');
+  const code = $('#mfaCode').value.replace(/\D/g,'').slice(0,6);
+  if (code.length < 6) { showErr('Informe o código MFA de 6 dígitos.'); return; }
+  const btn = $('#btnMfa'); setLoading(btn, true, 'Verificar e entrar');
   try {
-    const data = await api('/api/auth/mfa/verify', { method: 'POST', body: JSON.stringify({ challenge: mfaChallenge, code }) });
-    if (data.token) {
-      sessionToken = data.token;
-      localStorage.setItem('svr_token', sessionToken);
-      showApp(data.user);
-      toast('Bem-vindo, ' + (data.user?.name || 'usuÃ¡rio'));
-    } else {
-      showErr('CÃ³digo MFA invÃ¡lido.');
-    }
-  } catch (e) {
-    showErr(e.message || 'CÃ³digo MFA invÃ¡lido.');
-  } finally {
-    setLoading(btn, false, 'Verificar e entrar');
-  }
+    const data = await api('/api/auth/mfa/verify', { method:'POST', body: JSON.stringify({ challenge: mfaChallenge, code }) });
+    if (data.token) { sessionToken=data.token; localStorage.setItem('svr_token', sessionToken); showApp(data.user); toast('Bem-vindo, ' + (data.user?.name||'usuário')); }
+    else { showErr(data.message || 'Código MFA inválido.'); }
+  } catch(e){ showErr(e.message || 'Código MFA inválido.'); }
+  finally { setLoading(btn,false,'Verificar e entrar'); }
 }
 
-function backToCreds(){
-  mfaChallenge = '';
-  $('#stepMfa').style.display = 'none';
-  $('#stepCreds').style.display = '';
-  showErr('');
-}
-
-async function doLogout(){
-  try { await api('/api/auth/logout', { method: 'POST' }); } catch {}
-  sessionToken = '';
-  sessionUser = null;
-  localStorage.removeItem('svr_token');
-  $('#userMenu').classList.remove('on');
-  showLogin();
-  toast('SessÃ£o encerrada');
-}
-
+function backToCreds(){ mfaChallenge=''; $('#stepMfa').style.display='none'; $('#stepCreds').style.display=''; showErr(''); }
+async function doLogout(){ try{ await api('/api/auth/logout',{method:'POST'}); }catch{} sessionToken=''; sessionUser=null; localStorage.removeItem('svr_token'); $('#userMenu').classList.remove('on'); showLogin(); toast('Sessão encerrada'); }
 function toggleUserMenu(){ $('#userMenu').classList.toggle('on'); }
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('.user-menu')) $('#userMenu').classList.remove('on');
-});
+function togglePassword(){ const i=$('#loginPass'); const show=i.type==='password'; i.type=show?'text':'password'; $('#togglePass').textContent=show?'ocultar':'mostrar'; }
+document.addEventListener('click', (e) => { if (!e.target.closest('.user-menu')) $('#userMenu').classList.remove('on'); });
 
 async function boot(){
+  const last = localStorage.getItem('svr_last_user'); if (last) $('#loginUser').value = last;
   if (!sessionToken) { showLogin(); return; }
-  try {
-    const data = await api('/api/auth/me');
-    if (data.user) { showApp(data.user); }
-    else { showLogin(); }
-  } catch {
-    sessionToken = '';
-    localStorage.removeItem('svr_token');
-    showLogin();
-  }
+  try { const data = await api('/api/auth/me'); if (data.user) showApp(data.user); else showLogin(); }
+  catch { sessionToken=''; localStorage.removeItem('svr_token'); showLogin(); }
 }
 
-/* Enter key support */
-$('#loginPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
-$('#loginUser').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#loginPass').focus(); });
-$('#mfaCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') doVerifyMfa(); });
+$('#loginPass').addEventListener('keydown', (e) => { if (e.key==='Enter') doLogin(); });
+$('#loginUser').addEventListener('keydown', (e) => { if (e.key==='Enter') $('#loginPass').focus(); });
+$('#mfaCode').addEventListener('keydown', (e) => { if (e.key==='Enter') doVerifyMfa(); });
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k') { e.preventDefault(); $('#globalSearch').focus(); }
+  if (e.key==='Escape') { closeModal(); closeDrawer(); closeSide(); }
+});
 
 /* ========== Navigation ========== */
 $$('#nav a').forEach(a => {
   a.addEventListener('click', () => {
-    $$('#nav a').forEach(x => x.classList.remove('on'));
-    a.classList.add('on');
+    $$('#nav a').forEach(x => x.classList.remove('on')); a.classList.add('on');
     $$('.views').forEach(v => v.classList.remove('on'));
-    const t = document.getElementById('v-' + a.dataset.v);
-    if (t) t.classList.add('on');
-    document.querySelector('.content').scrollTop = 0;
+    const t = document.getElementById('v-' + a.dataset.v); if (t) t.classList.add('on');
+    document.querySelector('.content').scrollTop = 0; closeSide();
   });
 });
+function openSide(){ $('#side').classList.add('open'); $('#sideOverlay').classList.add('on'); }
+function closeSide(){ $('#side').classList.remove('open'); $('#sideOverlay').classList.remove('on'); }
 
-/* ========== Demo data render ========== */
-const companies = [
+/* ========== Data & rendering ========== */
+const defaultCompanies = [
   ['Barbearia Nobre','Beleza','Colombo','Sem site','94','95','h','CNPJ aberto','(41) 9xxxx-xxxx',true],
   ['Studio Forma','Academia','Curitiba','Fora do ar','88','91','h','OSM','(41) 9xxxx-xxxx',true],
   ['Oficina Prime','Automotivo','Colombo','Redes sociais','81','87','m','CNPJ aberto','(41) 9xxxx-xxxx',true],
-  ['Padaria Trigo','AlimentaÃ§Ã£o','Curitiba','Site ok','97','18','l','OSM','(41) 9xxxx-xxxx',false],
-  ['ClÃ­nica Vida','SaÃºde','Colombo','Sem site','76','93','h','CNPJ aberto','(41) 9xxxx-xxxx',true],
+  ['Padaria Trigo','Alimentação','Curitiba','Site ok','97','18','l','OSM','(41) 9xxxx-xxxx',false],
+  ['Clínica Vida','Saúde','Colombo','Sem site','76','93','h','CNPJ aberto','(41) 9xxxx-xxxx',true],
   ['Pet Amigo','Pet shop','Curitiba','Desatualizado','69','62','m','OSM','(41) 9xxxx-xxxx',true],
-  ['Auto Center Sul','Automotivo','SÃ£o JosÃ© dos Pinhais','Fora do ar','83','90','h','CNPJ aberto','(41) 9xxxx-xxxx',true],
-  ['CafÃ© Aroma','AlimentaÃ§Ã£o','Colombo','Redes sociais','72','85','m','OSM','(41) 9xxxx-xxxx',true],
+  ['Auto Center Sul','Automotivo','São José dos Pinhais','Fora do ar','83','90','h','CNPJ aberto','(41) 9xxxx-xxxx',true],
+  ['Café Aroma','Alimentação','Colombo','Redes sociais','72','85','m','OSM','(41) 9xxxx-xxxx',true],
   ['Studio Pilates','Fitness','Curitiba','Sem site','80','89','m','CNPJ aberto','(41) 9xxxx-xxxx',true],
-  ['MecÃ¢nica RÃ¡pida','Automotivo','Colombo','Fora do ar','66','88','m','CNPJ aberto','(41) 9xxxx-xxxx',false],
+  ['Mecânica Rápida','Automotivo','Colombo','Fora do ar','66','88','m','CNPJ aberto','(41) 9xxxx-xxxx',false],
 ];
 const stMap = {'Sem site':'o','Fora do ar':'o','Redes sociais':'b','Site ok':'g','Desatualizado':'a'};
-const tb = document.querySelector('#companiesTable tbody');
-companies.forEach(c => {
-  const tr = document.createElement('tr');
-  tr.onclick = () => openDrawer(c);
-  tr.innerHTML = `<td><div class="co"><div class="cav">${c[0].slice(0,2).toUpperCase()}</div><div><b>${c[0]}</b><small>${c[1]}</small></div></div></td><td>${c[1]}</td><td>${c[2]}</td><td><span class="tag ${stMap[c[3]]||'n'}">${c[3]}</span></td><td><div class="conf"><div class="b"><i style="width:${c[4]}%"></i></div><small>${c[4]}%</small></div></td><td class="score ${c[6]}">${c[5]}</td>`;
-  tb.appendChild(tr);
-});
+function normalizeCompanies(items){
+  if (!items || !items.length) return defaultCompanies;
+  return items.map(c => [c.name,c.segment,c.city,c.status,String(c.confidence??94),String(c.score??50),(c.score>=90?'h':c.score>=70?'m':'l'),c.source||'—',c.phone||'—',!!c.hasWhatsapp]);
+}
 
-const kb = [
-  ['Descobertos','#71717a',[['Barbearia Nobre','95','Beleza'],['ClÃ­nica Vida','93','SaÃºde'],['Pet Amigo','62','Pet shop']]],
-  ['Contatados','#60a5fa',[['Studio Forma','91','Academia'],['CafÃ© Aroma','85','AlimentaÃ§Ã£o']]],
+function renderCompanies(list){
+  const tb = $('#companiesBody'); tb.innerHTML='';
+  if (!list.length){ tb.innerHTML='<tr><td colspan="6" class="empty">Nenhuma empresa encontrada.</td></tr>'; return; }
+  list.forEach(c => {
+    const tr = document.createElement('tr');
+    tr.onclick = () => openDrawer(c);
+    tr.innerHTML = `<td><div class="co"><div class="cav">${c[0].slice(0,2).toUpperCase()}</div><div><b>${c[0]}</b><small>${c[1]}</small></div></div></td><td>${c[1]}</td><td>${c[2]}</td><td><span class="tag ${stMap[c[3]]||'n'}">${c[3]}</span></td><td><div class="conf"><div class="b"><i style="width:${c[4]}%"></i></div><small>${c[4]}%</small></div></td><td class="score ${c[6]}">${c[5]}</td>`;
+    tb.appendChild(tr);
+  });
+}
+function filterCompanies(){
+  const q = ($('#companySearch')?.value || '').toLowerCase().trim();
+  const list = !q ? companies : companies.filter(c => c[0].toLowerCase().includes(q) || c[1].toLowerCase().includes(q) || c[2].toLowerCase().includes(q) || c[3].toLowerCase().includes(q));
+  renderCompanies(list);
+}
+function onGlobalSearch(v){
+  const q = (v||'').toLowerCase().trim();
+  if (!q) return;
+  // jump to companies and filter
+  $$('#nav a').forEach(x => x.classList.toggle('on', x.dataset.v==='companies'));
+  $$('.views').forEach(vw => vw.classList.toggle('on', vw.id==='v-companies'));
+  $('#companySearch').value = v;
+  filterCompanies();
+}
+
+const defaultKanban = [
+  ['Descobertos','#71717a',[['Barbearia Nobre','95','Beleza'],['Clínica Vida','93','Saúde'],['Pet Amigo','62','Pet shop']]],
+  ['Contatados','#60a5fa',[['Studio Forma','91','Academia'],['Café Aroma','85','Alimentação']]],
   ['Interessados','#fbbf24',[['Oficina Prime','87','Automotivo'],['Studio Pilates','89','Fitness']]],
   ['Propostas','#fb923c',[['Auto Center Sul','90','Automotivo']]],
-  ['Fechados','#22C55E',[['Padaria Trigo','18','AlimentaÃ§Ã£o']]],
+  ['Fechados','#22C55E',[['Padaria Trigo','18','Alimentação']]],
 ];
-const kan = document.getElementById('kanban');
-kb.forEach(col => {
-  const d = document.createElement('div'); d.className = 'col-k';
-  d.innerHTML = `<div class="kh"><span class="cdot" style="background:${col[1]}"></span>${col[0]}<span class="n">${col[2].length}</span></div>`;
-  col[2].forEach(l => {
-    const c = document.createElement('div'); c.className = 'leadc';
-    c.innerHTML = `<div class="top"><div class="lav">${l[0].slice(0,2).toUpperCase()}</div><b>${l[0]}</b></div><div class="meta">${l[2]} Â· score ${l[1]}</div><div class="bar"><i style="width:${l[1]}%"></i></div><div class="foot"><span>ðŸ’¬ 2</span><span style="margin-left:auto" class="v">${l[1]}</span></div>`;
-    d.appendChild(c);
+function renderKanban(cols){
+  const kan = $('#kanban'); kan.innerHTML='';
+  (cols||defaultKanban).forEach(col => {
+    const name = col.label || col[0]; const color = col.color || col[1]; const items = col.items ? col.items.map(i=>[i.name,String(i.score),i.segment]) : col[2];
+    const d = document.createElement('div'); d.className='col-k';
+    d.innerHTML = `<div class="kh"><span class="cdot" style="background:${color}"></span>${name}<span class="n">${items.length}</span></div>`;
+    items.forEach(l => {
+      const c = document.createElement('div'); c.className='leadc';
+      c.innerHTML = `<div class="top"><div class="lav">${l[0].slice(0,2).toUpperCase()}</div><b>${l[0]}</b></div><div class="meta">${l[2]} · score ${l[1]}</div><div class="bar"><i style="width:${l[1]}%"></i></div><div class="foot"><span>💬 2</span><span style="margin-left:auto" class="v">${l[1]}</span></div>`;
+      d.appendChild(c);
+    });
+    kan.appendChild(d);
   });
-  kan.appendChild(d);
-});
-
-$$('.spark').forEach(sp => {
-  const data = sp.dataset.h.split(',').map(Number); const mx = Math.max(...data);
-  data.forEach((h,i) => { const b = document.createElement('i'); b.style.height = (h/mx*100)+'%'; if (i >= data.length-3) b.className='hi'; sp.appendChild(b); });
-});
-
-const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const vals=[40,52,38,65,58,72,68,85,79,92,88,100];
-const chart = document.getElementById('bigchart');
-vals.forEach((v,i) => { const c = document.createElement('div'); c.className = 'col'+(i>=10?' hi':''); c.style.height = v+'%'; c.innerHTML = `<span>${months[i]}</span><em>${Math.round(v*1.3)}</em>`; chart.appendChild(c); });
-
-const funnel=[['Descobertos',1284,'#3f3f46'],['Contatados',660,'#52525b'],['Interessados',148,'#71717a'],['Propostas',42,'#a1a1aa'],['Fechados',13,'#F97316']];
-const fEl = document.getElementById('funnel');
-funnel.forEach(([n,v,c]) => { const w=(v/funnel[0][1])*100; const row=document.createElement('div'); row.style.cssText='margin-bottom:9px'; row.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="color:var(--gray)">${n}</span><b class="mono" style="font-size:12px">${v}</b></div><div style="height:9px;background:#1a1a20;border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.max(w,4)}%;background:${c};border-radius:5px"></div></div>`; fEl.appendChild(row); });
-
-const temps=[['Barbearia Nobre','Sem site','95','h'],['Studio Forma','Fora do ar','91','h'],['Oficina Prime','Redes sociais','87','m'],['ClÃ­nica Vida','Sem site','93','h']];
-const tl = document.getElementById('tempLeads');
-temps.forEach(t => { const tr=document.createElement('tr'); tr.innerHTML=`<td><div class="co"><div class="cav">${t[0].slice(0,2).toUpperCase()}</div><b>${t[0]}</b></div></td><td><span class="tag o">${t[1]}</span></td><td class="score ${t[3]}">${t[2]}</td>`; tl.appendChild(tr); });
-
-const acts=[['Lead contatado','Studio Forma Â· hÃ¡ 2 min','ðŸ“¤'],['Resposta recebida','Oficina Prime Â· hÃ¡ 18 min','ðŸ’¬'],['Score atualizado','ClÃ­nica Vida Â· 93','âš–'],['Campanha enviada','Colombo Â· 42 entregas','âœ‰']];
-const af = document.getElementById('activity');
-acts.forEach(a => { const d=document.createElement('div'); d.style.cssText='display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #1a1a20'; d.innerHTML=`<div style="width:30px;height:30px;border-radius:8px;background:#202028;display:grid;place-items:center;flex:none">${a[2]}</div><div><b style="font-size:12.5px">${a[0]}</b><br><small style="color:var(--gray2);font-size:11px">${a[1]}</small></div>`; af.appendChild(d); });
-
-const asvs=[['AutenticaÃ§Ã£o','A',95],['AutorizaÃ§Ã£o','A',100],['SessÃµes','A',92],['ValidaÃ§Ã£o de entrada','A',88],['Criptografia','B',90],['Erros & logs','B',86],['Dados','B',94],['ComunicaÃ§Ã£o','A',97],['LÃ³gica de negÃ³cio','C',80],['Arquivos','C',85],['API','B',89],['ConfiguraÃ§Ã£o','B',91]];
-const ag = document.getElementById('asvsGrid');
-if (ag) asvs.forEach(a => { const color=a[2]>=90?'var(--green)':a[2]>=82?'var(--amber)':'#f87171'; const d=document.createElement('div'); d.style.cssText='display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #1a1a20;font-size:12.5px'; d.innerHTML=`<span style="color:var(--gray2);font-size:10px;font-weight:700;width:14px">${a[1]}</span><span style="flex:1;color:#c4c4cc">${a[0]}</span><span style="width:120px;height:5px;border-radius:3px;background:#1a1a20;overflow:hidden"><i style="display:block;height:100%;width:${a[2]}%;background:${color};border-radius:3px"></i></span><b class="mono" style="width:34px;text-align:right;color:${color};font-size:11.5px">${a[2]}</b>`; ag.appendChild(d); });
-
-const secEvents = [
-  ['login_success','g','info','MFA validado Â· 191.xxx','marcos','hÃ¡ 12 min'],
-  ['auth_failure','a','medium','senha incorreta Â· 3 tentativas','desconhecido','hÃ¡ 40 min'],
-  ['rls_denied','a','medium','acesso cross-org bloqueado','userÂ·b2c1','hÃ¡ 1h'],
-  ['session_revoked','b','info','dispositivo removido','marcos','hÃ¡ 2h'],
-  ['permission_change','a','medium','role: viewer â†’ operator','admin','hÃ¡ 3h'],
-  ['webhook_replay_blocked','g','info','evento duplicado descartado','sistema','hÃ¡ 5h'],
-];
-const stBody = document.getElementById('securityTable');
-secEvents.forEach(e => { const tr=document.createElement('tr'); tr.innerHTML=`<td class="mono">${e[0]}</td><td><span class="tag ${e[1]}">${e[2]}</span></td><td>${e[3]}</td><td>${e[4]}</td><td>${e[5]}</td>`; stBody.appendChild(tr); });
-
-function openDrawer(c){
-  $('#dAv').textContent = c[0].slice(0,2).toUpperCase();
-  $('#dName').textContent = c[0];
-  $('#dSeg').textContent = `${c[1]} Â· ${c[2]}`;
-  $('#dStatus').textContent = c[3];
-  $('#dScore').textContent = c[5];
-  $('#dConf').textContent = c[4]+'%';
-  $('#dSource').textContent = c[7] || 'â€”';
-  $('#dPhone').textContent = c[8] || 'â€”';
-  $('#dWa').innerHTML = c[9] ? '<span class="tag g">vÃ¡lido</span>' : '<span class="tag n">nÃ£o verificado</span>';
-  $('#drawer').classList.add('on');
-  $('#drawerBg').classList.add('on');
 }
+
+function renderSparks(){ $$('.spark').forEach(sp => { if(sp.dataset.done) return; const data = sp.dataset.h.split(',').map(Number); const mx=Math.max(...data); data.forEach((h,i)=>{ const b=document.createElement('i'); b.style.height=(h/mx*100)+'%'; if(i>=data.length-3) b.className='hi'; sp.appendChild(b); }); sp.dataset.done='1'; }); }
+function renderChart(){
+  const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']; const vals=[40,52,38,65,58,72,68,85,79,92,88,100];
+  const chart=$('#bigchart'); chart.innerHTML='';
+  vals.forEach((v,i)=>{ const c=document.createElement('div'); c.className='col'+(i>=10?' hi':''); c.style.height=v+'%'; c.innerHTML=`<span>${months[i]}</span><em>${Math.round(v*1.3)}</em>`; chart.appendChild(c); });
+}
+function renderFunnel(funnel){
+  const fEl=$('#funnel'); fEl.innerHTML='';
+  const f = funnel && funnel.length ? funnel.map(x=>[x.label,x.value]) : [['Descobertos',1284],['Contatados',660],['Interessados',148],['Propostas',42],['Fechados',13]];
+  const colors=['#3f3f46','#52525b','#71717a','#a1a1aa','#F97316'];
+  f.forEach(([n,v],i)=>{ const w=(v/f[0][1])*100; const row=document.createElement('div'); row.style.cssText='margin-bottom:9px'; row.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="color:var(--gray)">${n}</span><b class="mono" style="font-size:12px">${v}</b></div><div style="height:9px;background:#1a1a20;border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.max(w,4)}%;background:${colors[i]||'#71717a'};border-radius:5px"></div></div>`; fEl.appendChild(row); });
+}
+function renderTempLeads(){
+  const tl=$('#tempLeads'); tl.innerHTML='';
+  companies.slice(0,4).forEach(t => { const tr=document.createElement('tr'); tr.innerHTML=`<td><div class="co"><div class="cav">${t[0].slice(0,2).toUpperCase()}</div><b>${t[0]}</b></div></td><td><span class="tag ${stMap[t[3]]||'n'}">${t[3]}</span></td><td class="score ${t[6]}">${t[5]}</td>`; tr.onclick=()=>openDrawer(t); tl.appendChild(tr); });
+}
+function renderActivity(){
+  const af=$('#activity'); af.innerHTML='';
+  const acts=[['Lead contatado','Studio Forma · há 2 min','📤'],['Resposta recebida','Oficina Prime · há 18 min','💬'],['Score atualizado','Clínica Vida · 93','⚖'],['Campanha enviada','Colombo · 42 entregas','✉']];
+  acts.forEach(a=>{ const d=document.createElement('div'); d.style.cssText='display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #1a1a20'; d.innerHTML=`<div style="width:30px;height:30px;border-radius:8px;background:#202028;display:grid;place-items:center;flex:none">${a[2]}</div><div><b style="font-size:12.5px">${a[0]}</b><br><small style="color:var(--gray2);font-size:11px">${a[1]}</small></div>`; af.appendChild(d); });
+}
+
+const defaultConvs = [
+  {name:'Barbearia Nobre',channel:'WhatsApp',preview:'Podemos ver a demonstração?',unread:true,stage:'Interessado',messages:[{from:'them',text:'Oi! Vi que vocês não têm site. Podemos ver a demonstração?',at:'14:22'},{from:'us',text:'Claro! Segue o link privado, sem compromisso.',at:'14:24'},{from:'them',text:'Gostei muito do layout. Quanto fica pra colocar no ar?',at:'14:31'}]},
+  {name:'Studio Forma',channel:'Gmail',preview:'Quanto custa o site?',unread:true,stage:'Contatado',messages:[{from:'them',text:'Quanto custa o site?',at:'13:10'}]},
+  {name:'Oficina Prime',channel:'WhatsApp',preview:'Manda mais exemplos',unread:true,stage:'Interessado',messages:[{from:'them',text:'Manda mais exemplos',at:'12:40'}]},
+  {name:'Padaria Trigo',channel:'WhatsApp',preview:'Já temos site, obrigado.',unread:false,stage:'Fechado',messages:[{from:'them',text:'Já temos site, obrigado.',at:'11:02'}]},
+];
+function renderConversations(){
+  const list=$('#convList'); list.innerHTML='';
+  const unread = conversations.filter(c=>c.unread).length;
+  $('#unreadCount').textContent = unread + ' novas';
+  $('#badgeConvs').textContent = String(unread);
+  conversations.forEach((c,i)=>{
+    const d=document.createElement('div'); d.className='conv'+(i===activeConv?' on':'');
+    d.innerHTML=`<div class="cav" style="${i===0?'color:#fb923c':''}">${c.name.slice(0,2).toUpperCase()}</div><div class="info"><b>${c.name}<span>${c.messages[c.messages.length-1]?.at||''}</span></b><small>“${c.preview}”</small></div>${c.unread?'<span class="unread"></span>':''}`;
+    d.onclick=()=>{ activeConv=i; c.unread=false; renderConversations(); renderChat(); };
+    list.appendChild(d);
+  });
+}
+function renderChat(){
+  const c = conversations[activeConv]; if(!c) return;
+  $('#chatAv').textContent = c.name.slice(0,2).toUpperCase();
+  $('#chatName').textContent = c.name;
+  $('#chatMeta').textContent = `${c.channel} · ${c.stage||''}`;
+  $('#chatStage').textContent = c.stage || 'Lead';
+  const box=$('#chatMsgs'); box.innerHTML='';
+  c.messages.forEach(m=>{ const b=document.createElement('div'); b.className='bubble '+(m.from==='us'?'out':'in'); b.innerHTML=`${m.text}<span class="t">${m.at}</span>`; box.appendChild(b); });
+  box.scrollTop = box.scrollHeight;
+}
+function sendMsg(){
+  const inp=$('#chatInput'); const text=inp.value.trim(); if(!text) return;
+  const c=conversations[activeConv]; if(!c) return;
+  const at = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  c.messages.push({from:'us',text,at}); c.preview=text; c.unread=false; inp.value=''; renderConversations(); renderChat(); toast('Mensagem enviada');
+}
+
+function renderCampaigns(items){
+  const tb=$('#campaignsBody'); tb.innerHTML='';
+  (items||[]).forEach(c=>{
+    const st = c.status==='sent'?'g':c.status==='queued'?'b':'a';
+    const label = c.status==='sent'?'Enviada':c.status==='queued'?'Na fila':'Revisão';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><b>${c.name}</b></td><td><span class="tag n">${c.channel}</span></td><td><span class="tag ${st}">${label}</span></td><td>${c.delivered}</td><td>${c.replies}</td><td>${c.rate?'<span class="score h">'+c.rate+'%</span>':'—'}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function renderSecurity(items){
+  const stBody=$('#securityTable'); stBody.innerHTML='';
+  (items||[]).forEach(e=>{
+    const sev = e.severity==='info'?'g':e.severity==='medium'?'a':'r';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="mono">${e.type}</td><td><span class="tag ${sev}">${e.severity}</span></td><td>${e.detail}</td><td>${e.actor}</td><td>${e.when}</td>`;
+    stBody.appendChild(tr);
+  });
+}
+
+function renderAsvs(){
+  const ag=$('#asvsGrid'); ag.innerHTML='';
+  const asvs=[['Autenticação','A',95],['Autorização','A',100],['Sessões','A',92],['Validação de entrada','A',88],['Criptografia','B',90],['Erros & logs','B',86],['Dados','B',94],['Comunicação','A',97],['Lógica de negócio','C',80],['Arquivos','C',85],['API','B',89],['Configuração','B',91]];
+  asvs.forEach(a=>{ const color=a[2]>=90?'var(--green)':a[2]>=82?'var(--amber)':'#f87171'; const d=document.createElement('div'); d.style.cssText='display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #1a1a20;font-size:12.5px'; d.innerHTML=`<span style="color:var(--gray2);font-size:10px;font-weight:700;width:14px">${a[1]}</span><span style="flex:1;color:#c4c4cc">${a[0]}</span><span style="width:120px;height:5px;border-radius:3px;background:#1a1a20;overflow:hidden"><i style="display:block;height:100%;width:${a[2]}%;background:${color};border-radius:3px"></i></span><b class="mono" style="width:34px;text-align:right;color:${color};font-size:11.5px">${a[2]}</b>`; ag.appendChild(d); });
+}
+
+function renderIntegrations(items){
+  const g=$('#integrationsGrid'); g.innerHTML='';
+  (items||[]).forEach(it=>{
+    const st = it.status==='connected'?'g':it.status==='pending'?'a':'n';
+    const label = it.status==='connected'?'Conectado':it.status==='pending'?'Pendente':'Desconectado';
+    const d=document.createElement('div'); d.className='panel'; d.style.margin='0';
+    d.innerHTML=`<div class="ph"><b>${it.name}</b><span class="tag ${st}" style="margin-left:auto">${label}</span></div><div style="padding:16px 18px;color:var(--gray);font-size:12.5px">${it.detail}</div>`;
+    g.appendChild(d);
+  });
+}
+
+function renderDashboard(d){
+  if (!d) return;
+  if (d.kpis){ $('#kCompanies').textContent = d.kpis.companies.toLocaleString('pt-BR'); $('#kNoSite').textContent = d.kpis.noSite.toLocaleString('pt-BR'); $('#kInterested').textContent = d.kpis.interested; $('#kPipeline').textContent = 'R$ ' + (d.kpis.pipeline/1000).toFixed(1).replace('.',',') + 'k'; $('#cTotal').textContent = d.kpis.companies.toLocaleString('pt-BR'); $('#cNoSite').textContent = d.kpis.noSite.toLocaleString('pt-BR'); }
+  renderFunnel(d.funnel);
+}
+
+async function loadData(){
+  companies = normalizeCompanies();
+  conversations = JSON.parse(JSON.stringify(defaultConvs));
+  renderSparks(); renderChart(); renderFunnel(); renderTempLeads(); renderActivity(); renderKanban(); renderAsvs();
+  renderCompanies(companies); renderConversations(); renderChat();
+  renderCampaigns([{name:'Colombo · Barbearias',channel:'WhatsApp',status:'sent',delivered:42,replies:9,rate:21},{name:'Curitiba · Academias',channel:'Gmail',status:'queued',delivered:0,replies:0,rate:null},{name:'Automotivo · Sul',channel:'Instagram',status:'review',delivered:0,replies:0,rate:null}]);
+  renderSecurity([{type:'login_success',severity:'info',detail:'MFA validado · IP autorizado',actor:'marcos',when:'há 12 min'},{type:'auth_failure',severity:'medium',detail:'senha incorreta · 3 tentativas',actor:'desconhecido',when:'há 40 min'},{type:'rls_denied',severity:'medium',detail:'acesso cross-org bloqueado',actor:'user·b2c1',when:'há 1h'},{type:'session_revoked',severity:'info',detail:'dispositivo removido',actor:'marcos',when:'há 2h'},{type:'permission_change',severity:'medium',detail:'role: viewer → operator',actor:'admin',when:'há 3h'},{type:'webhook_replay_blocked',severity:'info',detail:'evento duplicado descartado',actor:'sistema',when:'há 5h'}]);
+  renderIntegrations([{name:'WhatsApp Business',status:'connected',detail:'Webhooks ativos · modelos aprovados'},{name:'Gmail',status:'connected',detail:'gmail.send · refresh token rotativo'},{name:'Instagram Profissional',status:'pending',detail:'Aguardando aprovação de permissões'},{name:'Supabase',status:'connected',detail:'RLS ativo · 30 tabelas'}]);
+
+  // fetch from API (best-effort, keeps baked data on failure)
+  try {
+    const [dash, comps, kanban, camps, convs, sec, ints] = await Promise.all([
+      api('/api/dashboard').catch(()=>null),
+      api('/api/companies').catch(()=>null),
+      api('/api/crm/kanban').catch(()=>null),
+      api('/api/campaigns').catch(()=>null),
+      api('/api/conversations').catch(()=>null),
+      api('/api/security/events').catch(()=>null),
+      api('/api/integrations').catch(()=>null),
+    ]);
+    if (dash) renderDashboard(dash);
+    if (comps?.items) { companies = normalizeCompanies(comps.items); renderCompanies(companies); renderTempLeads(); }
+    if (kanban?.columns) renderKanban(kanban.columns);
+    if (camps?.items) renderCampaigns(camps.items);
+    if (convs?.items) { conversations = convs.items.map(c=>({name:c.name,channel:c.channel,preview:c.preview,unread:c.unread,stage:'Lead',messages:c.messages||[]})); renderConversations(); renderChat(); }
+    if (sec?.items) renderSecurity(sec.items);
+    if (ints?.items) renderIntegrations(ints.items);
+  } catch(e){ /* keep baked-in data */ }
+}
+
+/* ========== Drawer/Modal ========== */
+function openDrawer(c){ $('#dAv').textContent=c[0].slice(0,2).toUpperCase(); $('#dName').textContent=c[0]; $('#dSeg').textContent=`${c[1]} · ${c[2]}`; $('#dStatus').textContent=c[3]; $('#dScore').textContent=c[5]; $('#dConf').textContent=c[4]+'%'; $('#dSource').textContent=c[7]||'—'; $('#dPhone').textContent=c[8]||'—'; $('#dWa').innerHTML=c[9]?'<span class="tag g">válido</span>':'<span class="tag n">não verificado</span>'; $('#drawer').classList.add('on'); $('#drawerBg').classList.add('on'); }
 function closeDrawer(){ $('#drawer').classList.remove('on'); $('#drawerBg').classList.remove('on'); }
+function openModal(id){ $('#modalBg').classList.add('on'); $$('#'+id).forEach?$('#'+id).classList.add('on'):document.getElementById(id).classList.add('on'); }
+function closeModal(){ $('#modalBg').classList.remove('on'); $$('.modal').forEach(m=>m.classList.remove('on')); }
+function confirmKill(){ const v=$('#killConfirm').value.trim().toUpperCase(); if(v!=='CONFIRMAR'){ toast('Digite CONFIRMAR para prosseguir', true); return; } closeModal(); $('#killConfirm').value=''; toast('Kill-switch acionado. Campanhas pausadas.'); }
+function runSearch(){ const city=$('#sCity').value.trim(); const seg=$('#sSeg').value.trim(); closeModal(); toast(`Pesquisa criada: ${seg||'todos segmentos'} · ${city||'Brasil'}`); }
+function exportCompanies(){ const rows=[['Empresa','Segmento','Cidade','Status','Confiança','Score'], ...companies.map(c=>[c[0],c[1],c[2],c[3],c[4],c[5]])]; const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'); const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='svr-prospect-empresas.csv'; a.click(); toast('CSV exportado'); }
+function exportSecurity(){ toast('Log de segurança exportado'); }
 
 /* Boot */
 boot();
 </script>
 </body>
 </html>
-

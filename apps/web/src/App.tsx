@@ -74,8 +74,11 @@ export default function App() {
   const [err, setErr] = useState('');
   const [loading, setLoading] = useState(false);
   const [booting, setBooting] = useState(true);
+  const [showPass, setShowPass] = useState(false);
 
   useEffect(() => {
+    const last = localStorage.getItem('svr_last_user');
+    if (last) setUsername(last);
     if (!token) { setBooting(false); return; }
     getMe(token).then((d) => {
       if (d?.user) setUser(d.user);
@@ -86,6 +89,7 @@ export default function App() {
 
   async function onLogin() {
     setErr(''); setLoading(true);
+    localStorage.setItem('svr_last_user', username.trim());
     try {
       const d = await login(username, password, true);
       if (d.mfa_required && d.challenge) { setChallenge(d.challenge); setStep('mfa'); }
@@ -125,7 +129,7 @@ export default function App() {
           {step === 'creds' ? (
             <>
               <div className="field"><label>Usuário ou e-mail</label><input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="marcos ou thaynan" autoComplete="username" /></div>
-              <div className="field"><label>Senha</label><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Sua senha" autoComplete="current-password" onKeyDown={(e) => e.key === 'Enter' && onLogin()} /></div>
+              <div className="field"><label>Senha</label><div style={{ position: 'relative' }}><input type={showPass ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Sua senha" autoComplete="current-password" onKeyDown={(e) => e.key === 'Enter' && onLogin()} style={{ paddingRight: 70 }} /><button type="button" onClick={() => setShowPass(v => !v)} style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--gray)', cursor: 'pointer', fontSize: 12 }}>{showPass ? 'ocultar' : 'mostrar'}</button></div></div>
               <button className="btn" style={{ width: '100%', justifyContent: 'center' }} disabled={loading} onClick={onLogin}>{loading ? 'Aguarde…' : 'Continuar'}</button>
             </>
           ) : (
