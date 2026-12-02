@@ -168,18 +168,14 @@ class Store {
       { id: 'm6', from: 'them', text: 'Já temos site, obrigado.', at: '11:02' },
     ]},
   ];
-  securityEvents: SecurityEvent[] = (() => {
-    const t = Date.now();
-    const ago = (min: number) => new Date(t - min * 60000).toISOString();
-    return [
-      { id: uid('se'), type: 'login_success', severity: 'info', detail: 'MFA validado · sessão iniciada', actor: 'marcos', at: ago(12) },
-      { id: uid('se'), type: 'auth_failure', severity: 'medium', detail: 'senha incorreta · 3 tentativas', actor: 'desconhecido', at: ago(40) },
-      { id: uid('se'), type: 'rls_denied', severity: 'medium', detail: 'acesso cross-org bloqueado', actor: 'sistema', at: ago(60) },
-      { id: uid('se'), type: 'session_revoked', severity: 'info', detail: 'dispositivo removido', actor: 'marcos', at: ago(120) },
-      { id: uid('se'), type: 'permission_change', severity: 'medium', detail: 'role: viewer → operator', actor: 'admin', at: ago(180) },
-      { id: uid('se'), type: 'webhook_replay_blocked', severity: 'info', detail: 'evento duplicado descartado', actor: 'sistema', at: ago(300) },
-    ];
-  })();
+  securityEvents: SecurityEvent[] = [
+    { id: 'se_1', type: 'login_success', severity: 'info', detail: 'MFA validado · sessão iniciada', actor: 'marcos', at: '2026-12-01T10:00:00.000Z' },
+    { id: 'se_2', type: 'auth_failure', severity: 'medium', detail: 'senha incorreta · 3 tentativas', actor: 'desconhecido', at: '2026-12-01T09:30:00.000Z' },
+    { id: 'se_3', type: 'rls_denied', severity: 'medium', detail: 'acesso cross-org bloqueado', actor: 'sistema', at: '2026-12-01T09:00:00.000Z' },
+    { id: 'se_4', type: 'session_revoked', severity: 'info', detail: 'dispositivo removido', actor: 'marcos', at: '2026-12-01T08:00:00.000Z' },
+    { id: 'se_5', type: 'permission_change', severity: 'medium', detail: 'role: viewer → operator', actor: 'admin', at: '2026-12-01T07:00:00.000Z' },
+    { id: 'se_6', type: 'webhook_replay_blocked', severity: 'info', detail: 'evento duplicado descartado', actor: 'sistema', at: '2026-12-01T05:00:00.000Z' },
+  ];
   automations: Automation[] = [
     { id: 'a1', name: 'Prospecção diária', status: 'active', lastRun: 'há 4h', runsToday: 18, successRate: 94 },
     { id: 'a2', name: 'Reavaliação semanal', status: 'paused', lastRun: 'há 2 dias', runsToday: 0, successRate: 88 },
