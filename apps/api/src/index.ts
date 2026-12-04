@@ -16,6 +16,7 @@ import {
   type TokenPayload,
 } from './auth';
 import { getStore, type Company } from './store';
+import { discoverCompanies } from './discovery';
 
 type Env = {
   Bindings: {
@@ -327,8 +328,28 @@ app.post('/api/searches', async (c) => {
   const ctx = requireAuth(c); if (ctx instanceof Response) return ctx;
   const body = await c.req.json().catch(() => ({}));
   const filters = body.filters && typeof body.filters === 'object' ? body.filters : body;
-  const run = store.createSearch(filters, eventActor(ctx));
-  return c.json({ item: run, job_id: run.id, status: run.status }, 201);
+  try {
+    const run = await store.createSearch(filters, eventActor(ctx));
+    // Always return the run so the SPA can render history/diagnostics, even on failure.
+    if (run.status === 'failed') {
+      const message = run.error || run.summary || 'Falha na pesquisa.';
+      store.addSecurityEvent({ type: 'search_failed', severity: 'medium', detail: message, actor: eventActor(ctx) });
+    }
+    const httpStatus = run.status === 'failed' ? 200 : 201;
+    return c.json({
+      item: run,
+      job_id: run.id,
+      status: run.status,
+      summary: run.summary,
+      created: run.createdAt,
+      total: run.resultCount,
+      error: run.error || undefined,
+    }, httpStatus);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Falha na pesquisa.';
+    store.addSecurityEvent({ type: 'search_failed', severity: 'medium', detail: message, actor: eventActor(ctx) });
+    return c.json({ code: 'SEARCH_FAILED', message, request_id: rid(c) }, 502);
+  }
 });
 
 /* ---------- CRM / Kanban ---------- */
@@ -569,7 +590,7 @@ app.post('/v1/searches', async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const parsed = searchFilters.safeParse(body);
   if (!parsed.success) return c.json({ code: 'VALIDATION_ERROR', message: parsed.error.message, request_id: rid(c) }, 400);
-  const run = store.createSearch(parsed.data, 'api');
+  const run = await store.createSearch(parsed.data, 'api');
   return c.json({ job_id: run.id, status: run.status }, 202);
 });
 

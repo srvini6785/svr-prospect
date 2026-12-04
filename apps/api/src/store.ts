@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { discoverCompanies, type DiscoveredCompany } from './discovery';
 
 export type Role = 'owner' | 'admin' | 'manager' | 'operator' | 'analyst' | 'viewer';
 
@@ -29,6 +30,20 @@ export interface Company {
   hasWhatsapp: boolean;
   source: string;
   createdAt: string;
+  email?: string;
+  website?: string;
+  sourceId?: string;
+  sourceUrl?: string;
+  sourceDate?: string;
+  evidence?: string[];
+  osmId?: string;
+  address?: string;
+  lat?: number;
+  lon?: number;
+  mapsUrl?: string;
+  instagram?: string;
+  notes?: string;
+  updatedAt?: string;
 }
 
 export interface KanbanItem {
@@ -83,6 +98,7 @@ export interface SecurityEvent {
   detail: string;
   actor: string;
   at: string; // ISO
+  meta?: Record<string, unknown>;
 }
 
 export interface Automation {
@@ -108,6 +124,16 @@ export interface SearchRun {
   createdAt: string;
   completedAt?: string;
   resultCount: number;
+  addedCount?: number;
+  duplicates?: number;
+  source?: string;
+  sources?: string[];
+  warnings?: string[];
+  geo?: { city: string; state: string; lat: number; lon: number; displayName: string };
+  error?: string;
+  summary?: string;
+  note?: string;
+  results?: Array<{ id: string; name: string; segment: string; city: string; status: string; score: number }>;
 }
 
 export interface AuditEntry {
@@ -224,6 +250,7 @@ class Store {
   }
   getCompany(id: string) { return this.companies.find((c) => c.id === id); }
   createCompany(input: Partial<Company>) {
+    const now = isoNow();
     const c: Company = {
       id: uid('c'),
       name: String(input.name || 'Empresa sem nome').slice(0, 120),
@@ -236,7 +263,21 @@ class Store {
       phone: String(input.phone || '(41) 9xxxx-xxxx').slice(0, 30),
       hasWhatsapp: !!input.hasWhatsapp,
       source: String(input.source || 'Manual').slice(0, 60),
-      createdAt: isoNow(),
+      ...(input.email ? { email: String(input.email).slice(0, 120) } : {}),
+      ...(input.website ? { website: String(input.website).slice(0, 300) } : {}),
+      ...(input.instagram ? { instagram: String(input.instagram).slice(0, 300) } : {}),
+      ...(input.sourceId ? { sourceId: String(input.sourceId).slice(0, 200) } : {}),
+      ...(input.sourceUrl ? { sourceUrl: String(input.sourceUrl).slice(0, 400) } : {}),
+      ...(input.sourceDate ? { sourceDate: String(input.sourceDate).slice(0, 40) } : {}),
+      ...(Array.isArray(input.evidence) ? { evidence: input.evidence.slice(0, 12).map(String) } : {}),
+      ...(input.osmId ? { osmId: String(input.osmId).slice(0, 60) } : {}),
+      ...(input.address ? { address: String(input.address).slice(0, 220) } : {}),
+      ...(typeof input.lat === 'number' ? { lat: input.lat } : {}),
+      ...(typeof input.lon === 'number' ? { lon: input.lon } : {}),
+      ...(input.mapsUrl ? { mapsUrl: String(input.mapsUrl).slice(0, 400) } : {}),
+      ...(input.notes ? { notes: String(input.notes).slice(0, 500) } : {}),
+      createdAt: now,
+      updatedAt: now,
     };
     this.companies.unshift(c);
     return c;
@@ -244,11 +285,17 @@ class Store {
   updateCompany(id: string, patch: Partial<Company>) {
     const c = this.getCompany(id);
     if (!c) return null;
-    const allowed: (keyof Company)[] = ['name','segment','city','state','status','confidence','score','phone','hasWhatsapp','source'];
-    for (const k of allowed) { if (k in patch) (c as any)[k] = (patch as any)[k]; }
+    const allowed: (keyof Company)[] = ['name','segment','city','state','status','confidence','score','phone','hasWhatsapp','source','email','website','instagram','address','notes'];
+    for (const k of allowed) {
+      if (!(k in patch)) continue;
+      const v = (patch as any)[k];
+      if (v === undefined) continue;
+      (c as any)[k] = typeof v === 'string' ? v.slice(0, 300) : v;
+    }
     c.name = String(c.name).slice(0,120);
     c.score = Math.max(0, Math.min(100, Number(c.score)));
     c.confidence = Math.max(0, Math.min(100, Number(c.confidence)));
+    c.updatedAt = isoNow();
     return c;
   }
   deleteCompany(id: string) {
@@ -384,38 +431,104 @@ class Store {
   }
 
   /* Searches */
-  createSearch(filters: Record<string, unknown>, actor: string) {
-    const run: SearchRun = { id: uid('sr'), filters, status: 'completed', createdAt: isoNow(), completedAt: isoNow(), resultCount: 0 };
-    // Generate plausible demo leads based on filters - labeled honestly
-    const city = String(filters.city || 'Colombo').split(',')[0]?.trim() || 'Colombo';
+  async createSearch(filters: Record<string, unknown>, actor: string) {
+    const city = String(filters.city || '').trim();
     const segment = String(filters.segment || 'Serviços').trim() || 'Serviços';
     const statusFilter = String(filters.status || 'Sem site').trim() || 'Sem site';
-    const baseNames = ['Central', 'Premium', 'Express', 'Do Bairro', 'Prime', 'Master', 'Local', 'Top'];
-    const count = 3;
-    for (let i = 0; i < count; i++) {
-      const suffix = baseNames[(Date.now() + i) % baseNames.length] ?? 'Central';
-      const name = `${segment} ${suffix} ${city}`.slice(0, 60);
-      // avoid exact dupes by name
-      if (this.companies.some((c) => c.name.toLowerCase() === name.toLowerCase())) continue;
-      const score = 55 + ((i * 13 + segment.length * 3) % 40);
-      this.createCompany({
-        name,
-        segment,
-        city,
-        state: 'PR',
-        status: statusFilter,
-        confidence: 60 + ((i * 7) % 30),
-        score,
-        phone: '(41) 9xxxx-xxxx',
-        hasWhatsapp: i % 2 === 0,
-        source: `Pesquisa interna (demo) · ${new Date().toLocaleDateString('pt-BR')}`,
-      });
-      run.resultCount++;
-    }
+    const limitRaw = Number(filters.limit ?? 30);
+    const limit = Number.isFinite(limitRaw) ? Math.max(5, Math.min(60, Math.round(limitRaw))) : 30;
+
+    const run: SearchRun = {
+      id: uid('sr'),
+      filters: { city, segment, status: statusFilter, limit },
+      status: 'running',
+      createdAt: isoNow(),
+      resultCount: 0,
+      addedCount: 0,
+      duplicates: 0,
+      source: 'OpenStreetMap',
+    };
     this.searches.unshift(run);
-    this.addAudit(actor, 'search.create', 'search', `${segment} em ${city} (${run.resultCount} resultados)`);
-    this.addSecurityEvent({ type: 'search_run', severity: 'info', detail: `Pesquisa: ${segment} · ${city}`, actor });
-    return run;
+    this.addSecurityEvent({ type: 'search_started', severity: 'info', detail: `Pesquisa iniciada: ${segment} em ${city || '—'}`, actor });
+
+    if (!city) {
+      run.status = 'failed';
+      run.completedAt = isoNow();
+      run.error = 'Informe uma cidade para pesquisar.';
+      run.summary = run.error;
+      this.addAudit(actor, 'search.failed', 'search', run.error);
+      return run;
+    }
+
+    try {
+      const discovered = await discoverCompanies({ city, segment, status: statusFilter, limit });
+      const items = Array.isArray((discovered as any)?.items) ? discovered.items : Array.isArray(discovered) ? (discovered as any) : [];
+      const added: Company[] = [];
+      let duplicates = 0;
+
+      for (const d of items) {
+        if (this.isDuplicateCompany(d)) { duplicates++; continue; }
+        const company = this.createCompany({
+          name: d.name,
+          segment: d.segment || segment,
+          city: d.city || city,
+          state: d.state || '',
+          status: d.status || statusFilter,
+          confidence: Number(d.confidence || 70),
+          score: Number(d.score || 60),
+          phone: d.phone || '',
+          email: d.email || '',
+          website: d.website || '',
+          instagram: d.instagram || '',
+          hasWhatsapp: !!d.hasWhatsapp,
+          source: d.source || discovered.source || 'OpenStreetMap',
+          sourceId: d.sourceId,
+          sourceUrl: d.sourceUrl,
+          lat: d.lat,
+          lon: d.lon,
+          address: d.address,
+          mapsUrl: d.mapsUrl,
+          notes: d.notes,
+        });
+        added.push(company);
+      }
+
+      run.status = 'completed';
+      run.completedAt = isoNow();
+      run.resultCount = items.length;
+      run.addedCount = added.length;
+      run.duplicates = duplicates;
+      run.source = discovered.source || 'OpenStreetMap';
+      run.sources = discovered.sources || [];
+      run.geo = discovered.geo;
+      run.warnings = discovered.warnings || [];
+      run.results = added.slice(0, 12).map((c) => ({ id: c.id, name: c.name, segment: c.segment, city: c.city, status: c.status, score: c.score }));
+      run.note = discovered.warnings?.length ? discovered.warnings.join(' ') : undefined;
+      run.summary = added.length
+        ? `${added.length} empresa(s) nova(s) adicionada(s) de ${items.length} encontrada(s) em ${city}${run.warnings?.length ? ` (${run.warnings.length} aviso(s))` : ''}.`
+        : items.length
+          ? `${items.length} encontrada(s), mas todas já estavam cadastradas para ${city}.`
+          : `Nenhuma empresa encontrada para "${segment}" em ${city}. Tente outro segmento, status ou cidade.`;
+
+      this.addAudit(actor, 'search.create', 'search', `${segment} em ${city} (${run.addedCount} novas, ${run.duplicates} duplicadas)`);
+      this.addSecurityEvent({ type: 'search_completed', severity: 'info', detail: run.summary, actor, meta: { runId: run.id, resultCount: run.resultCount, addedCount: run.addedCount } });
+      return run;
+    } catch (err) {
+      run.status = 'failed';
+      run.completedAt = isoNow();
+      run.error = err instanceof Error ? err.message : 'Falha na pesquisa.';
+      run.summary = run.error;
+      this.addAudit(actor, 'search.failed', 'search', run.error);
+      this.addSecurityEvent({ type: 'search_failed', severity: 'medium', detail: run.error, actor, meta: { runId: run.id } });
+      return run;
+    }
+  }
+
+  private isDuplicateCompany(d: DiscoveredCompany): boolean {
+    if (d.sourceId && this.companies.some((c) => c.sourceId === d.sourceId)) return true;
+    const name = d.name.toLowerCase().trim();
+    const city = d.city.toLowerCase().trim();
+    return this.companies.some((c) => c.name.toLowerCase().trim() === name && c.city.toLowerCase().trim() === city);
   }
 
   /* Dashboard */

@@ -573,15 +573,27 @@ tbody tr:hover td{background:#181820}
 <!-- Modals -->
 <div class="modal-bg" id="modalBg" onclick="closeModal()"></div>
 <div class="modal" id="searchModal">
-  <div class="mh"><b>Nova pesquisa</b><div class="icon-btn" style="margin-left:auto" onclick="closeModal()">✕</div></div>
+  <div class="mh"><b>Nova pesquisa real</b><div class="icon-btn" style="margin-left:auto" onclick="closeModal()">?</div></div>
   <div class="mb">
-    <div class="field"><label>Região</label><input id="sCity" value="Colombo, PR"/></div>
-    <div class="field"><label>Segmento</label><input id="sSeg" placeholder="Ex: barbearias, academias"/></div>
-    <div class="field"><label>Filtro</label><input id="sFilter" value="Sem site" /></div>
-    <div class="kbd-hint">A pesquisa cria um job e registra no histórico.</div>
+    <div class="field"><label>Cidade / Região</label><input id="sCity" value="Colombo, PR" placeholder="Ex: Curitiba, PR"/></div>
+    <div class="fg">
+      <div class="field"><label>Segmento</label><input id="sSeg" value="barbearias" placeholder="Ex: clínicas, restaurantes"/></div>
+      <div class="field"><label>Filtro principal</label><select id="sFilter"><option value="">Todos</option><option value="Sem site" selected>Sem site</option><option value="Fora do ar">Fora do ar</option><option value="Redes sociais">Redes sociais</option><option value="Desatualizado">Desatualizado</option><option value="Site ok">Site ok</option></select></div>
+    </div>
+    <div class="fg">
+      <div class="field"><label>Máximo de resultados</label><select id="sLimit"><option value="10">10</option><option value="20">20</option><option value="30" selected>30</option><option value="40">40</option><option value="60">60</option></select></div>
+      <div class="field"><label>Raio (metros)</label><select id="sRadius"><option value="2000">2 km</option><option value="5000" selected>5 km</option><option value="10000">10 km</option><option value="20000">20 km</option><option value="50000">50 km</option></select></div>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin:2px 0 10px">
+      <label style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--gray);cursor:pointer"><input id="sSave" type="checkbox" checked style="width:auto"/> Salvar no CRM</label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--gray);cursor:pointer"><input id="sEnrich" type="checkbox" checked style="width:auto"/> Enriquecer site/WhatsApp</label>
+    </div>
+    <div class="kbd-hint" id="sHint">A pesquisa consulta OpenStreetMap (Overpass/Nominatim) em tempo real e importa apenas empresas reais encontradas. Sem resultados fictícios.</div>
+    <div id="sResult" style="display:none;margin-top:10px;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:12.5px;line-height:1.7"></div>
   </div>
-  <div class="mf"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" id="btnRunSearch" onclick="runSearch()">Criar pesquisa</button></div>
+  <div class="mf"><button class="btn ghost" onclick="closeModal()">Fechar</button><button class="btn" id="btnRunSearch" onclick="runSearch()">Executar pesquisa</button></div>
 </div>
+
 <div class="modal" id="companyModal">
   <div class="mh"><b id="companyModalTitle">Adicionar empresa</b><div class="icon-btn" style="margin-left:auto" onclick="closeModal()">✕</div></div>
   <div class="mb">
@@ -626,11 +638,12 @@ let kanbanCols = [];
 let securityEvents = [];
 let integrations = [];
 let automations = [];
+let searches = [];
 
 /* ========== Persistence (cache) ========== */
 const SK = 'svr_state_v3';
 function saveState(){
-  try { localStorage.setItem(SK, JSON.stringify({companies, conversations, campaigns, kanbanCols, securityEvents, integrations, automations, activeConv})); } catch {}
+  try { localStorage.setItem(SK, JSON.stringify({companies, conversations, campaigns, kanbanCols, securityEvents, integrations, automations, searches, activeConv})); } catch {}
 }
 function loadState(){
   try {
@@ -643,6 +656,7 @@ function loadState(){
       securityEvents = Array.isArray(s.securityEvents) ? s.securityEvents : securityEvents;
       integrations = Array.isArray(s.integrations) ? s.integrations : integrations;
       automations = Array.isArray(s.automations) ? s.automations : automations;
+      searches = Array.isArray(s.searches) ? s.searches : searches;
       activeConv = typeof s.activeConv === 'number' ? s.activeConv : 0;
       return true;
     }
@@ -1160,7 +1174,7 @@ function renderDashboardKpis(){
 /* ========== Data loading ========== */
 async function refreshData(){
   try {
-    const [dash, comps, kanban, camps, convs, sec, ints, autos] = await Promise.all([
+    const [dash, comps, kanban, camps, convs, sec, ints, autos, srch] = await Promise.all([
       api('/api/dashboard').catch(()=>null),
       api('/api/companies').catch(()=>null),
       api('/api/crm/kanban').catch(()=>null),
@@ -1169,6 +1183,7 @@ async function refreshData(){
       api('/api/security/events').catch(()=>null),
       api('/api/integrations').catch(()=>null),
       api('/api/automations').catch(()=>null),
+      api('/api/searches').catch(()=>null),
     ]);
     if (comps?.items) companies = normalizeCompanies(comps.items);
     if (kanban?.columns) kanbanCols = normalizeKanban(kanban.columns);
@@ -1177,6 +1192,7 @@ async function refreshData(){
     if (sec?.items) securityEvents = sec.items;
     if (ints?.items) integrations = ints.items;
     if (autos?.items) automations = autos.items;
+    if (srch?.items) searches = srch.items;
     if (activeConv >= conversations.length) activeConv = Math.max(0, conversations.length - 1);
     saveState();
     renderAll(dash?.funnel);
@@ -1267,7 +1283,12 @@ async function approachLead(){
   } catch(err){ toast(err.message || 'Falha ao mover lead', true); }
 }
 
-function openModal(id){ $('#modalBg').classList.add('on'); const m=document.getElementById(id); if(m) m.classList.add('on'); }
+function openModal(id){
+  $('#modalBg').classList.add('on');
+  const m=document.getElementById(id);
+  if(m) m.classList.add('on');
+  if(id==='searchModal') renderSearchHistory();
+}
 function closeModal(){ $('#modalBg').classList.remove('on'); $$('.modal').forEach(m=>m.classList.remove('on')); }
 
 async function confirmKill(){
@@ -1283,21 +1304,68 @@ async function confirmKill(){
   } catch(err){ toast(err.message || 'Falha ao acionar kill-switch', true); }
 }
 
-async function runSearch(){
-  const city=$('#sCity').value.trim() || 'Colombo, PR';
-  const seg=$('#sSeg').value.trim() || 'Serviços';
-  const filter=$('#sFilter').value.trim() || 'Sem site';
-  const btn = $('#btnRunSearch');
-  if(btn){ btn.disabled=true; btn.textContent='Pesquisando…'; }
-  try {
-    const r = await api('/api/searches', { method:'POST', body: JSON.stringify({ city, segment: seg, status: filter }) });
-    closeModal();
-    toast(`Pesquisa concluída: ${seg} · ${city} (${r.item?.resultCount ?? 0} novos)`);
-    await refreshData();
-  } catch(err){ toast(err.message || 'Falha na pesquisa', true); }
-  finally { if(btn){ btn.disabled=false; btn.textContent='Criar pesquisa'; } }
+function renderSearchHistory(){
+  const el = document.getElementById('searchHistory');
+  if(!el) return;
+  const items = Array.isArray(searches) ? searches.slice(0,8) : [];
+  if(!items.length){
+    el.innerHTML = '<div class="search-empty">Nenhuma pesquisa ainda. Rode a primeira pesquisa real acima.</div>';
+    return;
+  }
+  const fmt = (d) => { try { return new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); } catch { return ''; } };
+  const statusLabel = (s) => s==='completed' ? '<span class="s-tag site-ok">concluída</span>' : s==='failed' ? '<span class="s-tag no-site">falhou</span>' : s==='running' ? '<span class="s-tag no-wa">rodando</span>' : '<span class="s-tag">'+esc(s||'')+'</span>';
+  el.innerHTML = items.map(r => {
+    const f = r.filters || {};
+    const note = r.note ? `<div class="search-item-note">${esc(r.note)}</div>` : '';
+    const err = r.error ? `<div class="search-item-note" style="color:#f87171">${esc(r.error)}</div>` : '';
+    return `<div class="search-item">
+      <div>
+        <div class="search-item-title">${esc(f.segment||'Pesquisa')} · ${esc(f.city||'')}</div>
+        <div class="search-item-meta">${esc(f.status||'Todos')} · ${fmt(r.createdAt)} ${statusLabel(r.status)}</div>
+        ${note}${err}
+      </div>
+      <div class="search-item-count">${Number(r.resultCount||0)}</div>
+    </div>`;
+  }).join('');
 }
 
+async function runSearch(){
+  const city = $('#sCity').value.trim() || 'Colombo, PR';
+  const seg = $('#sSeg').value.trim() || 'Serviços';
+  const filter = $('#sFilter').value || 'Sem site';
+  const limit = Math.max(5, Math.min(60, Number($('#sLimit')?.value || 30)));
+  const radius = Math.max(500, Math.min(50000, Number($('#sRadius')?.value || 5000)));
+  const save = $('#sSave') ? !!$('#sSave').checked : true;
+  const enrich = $('#sEnrich') ? !!$('#sEnrich').checked : true;
+  const btn = $('#btnRunSearch');
+  const oldLabel = btn?.textContent || 'Iniciar pesquisa';
+  if(btn){ btn.disabled=true; btn.textContent='Pesquisando no mapa...'; }
+  try {
+    const r = await api('/api/searches', { method:'POST', body: JSON.stringify({ city, segment: seg, status: filter, limit, radiusMeters: radius, save, enrich }) });
+    const item = r.item || {};
+    const sources = Array.isArray(item.sources) ? item.sources.join(', ') : 'OpenStreetMap';
+    const count = Number((item.resultCount ?? r.created?.length) || 0);
+    const note = item.note ? ` ${item.note}` : '';
+    const status = item.status || r.status || 'completed';
+    const errMsg = item.error || r.error || r.message || '';
+    closeModal();
+    await refreshData();
+    if (status === 'failed') {
+      toast(errMsg || 'A pesquisa falhou. Tente novamente em instantes.', true);
+    } else if (count > 0) {
+      toast(`Pesquisa concluída: ${count} empresas em ${item.city || city} via ${sources}.`);
+      goTab('prospect', document.querySelector('.nav-item[data-tab="prospect"]'));
+    } else {
+      toast(`Nenhum resultado novo.${note || (errMsg ? ' ' + errMsg : '')}`, true);
+    }
+    renderSearchHistory();
+  } catch(err){
+    console.error('runSearch', err);
+    toast(err.message || 'Falha na pesquisa. Verifique a conexão e tente novamente.', true);
+  } finally {
+    if(btn){ btn.disabled=false; btn.textContent=oldLabel; }
+  }
+}
 function openAddCompany(){
   window._editingCompanyId = null;
   const t=document.querySelector('#companyModalTitle'); if(t) t.textContent='Adicionar empresa';
@@ -1320,6 +1388,7 @@ function editLead(){
 async function addCompany(){
   const name = $('#acName').value.trim();
   if(!name){ toast('Nome é obrigatório', true); return; }
+  const editId = window._editingCompanyId;
   const payload = {
     name,
     segment: $('#acSegment').value.trim() || 'Outros',
@@ -1332,7 +1401,6 @@ async function addCompany(){
     hasWhatsapp: $('#acWa').checked,
     source: editId ? (window._drawerCompany?.source || 'Manual') : 'Manual',
   };
-  const editId = window._editingCompanyId;
   try {
     if (editId) {
       const r = await api('/api/companies/' + encodeURIComponent(editId), { method:'PATCH', body: JSON.stringify(payload) });
